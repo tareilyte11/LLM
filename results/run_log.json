@@ -3,560 +3,560 @@
   {
    "id": 1,
    "retrieved": [
-    "rail.txt#21",
-    "rail.txt#36",
-    "rail.txt#37"
+    "rail.txt#23",
+    "rail.txt#37",
+    "rail.txt#35"
    ],
    "top10": [
     [
-     "rail.txt#21",
-     0.5884
-    ],
-    [
-     "rail.txt#36",
-     0.5852
+     "rail.txt#23",
+     0.7104
     ],
     [
      "rail.txt#37",
-     0.5743
-    ],
-    [
-     "rail.txt#26",
-     0.5725
-    ],
-    [
-     "rail.txt#32",
-     0.5675
-    ],
-    [
-     "rail.txt#22",
-     0.5654
-    ],
-    [
-     "rail.txt#23",
-     0.5624
+     0.709
     ],
     [
      "rail.txt#35",
-     0.5623
+     0.7075
     ],
     [
-     "rail.txt#33",
-     0.5602
+     "rail.txt#27",
+     0.7034
+    ],
+    [
+     "rail.txt#16",
+     0.6915
+    ],
+    [
+     "bus.txt#14",
+     0.6907
+    ],
+    [
+     "rail.txt#21",
+     0.6844
     ],
     [
      "rail.txt#24",
-     0.5577
+     0.6795
+    ],
+    [
+     "rail.txt#22",
+     0.6709
+    ],
+    [
+     "rail.txt#33",
+     0.6671
     ]
    ],
-   "answer": "You can claim 50% of your ticket price as compensation for the 90-minute delay [rail.txt#36]."
+   "answer": "The provided documents do not specify a monetary share or percentage of the fare that can be claimed for a 90-minute delay; they only state that the railway company may reimburse costs incurred for alternative travel arrangements if requested. [rail.txt#23], [rail.txt#35]"
   },
   {
    "id": 2,
    "retrieved": [
-    "roaming.txt#6",
     "roaming.txt#1",
-    "roaming.txt#11"
+    "roaming.txt#6",
+    "roaming.txt#27"
    ],
    "top10": [
     [
-     "roaming.txt#6",
-     0.6254
-    ],
-    [
      "roaming.txt#1",
-     0.6133
+     0.7653
     ],
     [
-     "roaming.txt#11",
-     0.6024
-    ],
-    [
-     "roaming.txt#22",
-     0.5984
-    ],
-    [
-     "roaming.txt#4",
-     0.5896
-    ],
-    [
-     "roaming.txt#25",
-     0.5783
+     "roaming.txt#6",
+     0.7367
     ],
     [
      "roaming.txt#27",
-     0.5737
+     0.7307
     ],
     [
-     "roaming.txt#3",
-     0.5604
+     "roaming.txt#2",
+     0.7303
+    ],
+    [
+     "roaming.txt#25",
+     0.7071
+    ],
+    [
+     "roaming.txt#7",
+     0.7007
     ],
     [
      "roaming.txt#14",
-     0.5447
+     0.6961
+    ],
+    [
+     "roaming.txt#3",
+     0.6885
+    ],
+    [
+     "roaming.txt#11",
+     0.6804
     ],
     [
      "roaming.txt#8",
-     0.5362
+     0.6728
     ]
    ],
-   "answer": "No, your phone bill does not go up when you call home during a trip elsewhere in the EU because calls, texts, and data use are charged at domestic rates [roaming.txt#1]."
+   "answer": "No, your phone bill will not go up because calls to mobile and fixed phones are charged at domestic rates while roaming within the EU [roaming.txt#1]. You are considered to be roaming as long as you spend more time at home than abroad, which means you pay domestic prices for your calls [roaming.txt#6]."
   },
   {
    "id": 3,
    "retrieved": [
     "healthcare.txt#10",
-    "healthcare.txt#9",
+    "healthcare.txt#3",
     "healthcare.txt#1"
    ],
    "top10": [
     [
      "healthcare.txt#10",
-     0.6073
-    ],
-    [
-     "healthcare.txt#9",
-     0.5665
-    ],
-    [
-     "healthcare.txt#1",
-     0.5386
+     0.7514
     ],
     [
      "healthcare.txt#3",
-     0.5181
+     0.6489
+    ],
+    [
+     "healthcare.txt#1",
+     0.6426
+    ],
+    [
+     "healthcare.txt#9",
+     0.6389
     ],
     [
      "healthcare.txt#2",
-     0.5028
-    ],
-    [
-     "healthcare.txt#8",
-     0.4846
-    ],
-    [
-     "healthcare.txt#5",
-     0.4843
+     0.5978
     ],
     [
      "healthcare.txt#4",
-     0.4719
+     0.5923
     ],
     [
      "healthcare.txt#6",
-     0.469
+     0.5908
     ],
     [
-     "healthcare.txt#7",
-     0.4671
+     "healthcare.txt#5",
+     0.5611
+    ],
+    [
+     "bus.txt#19",
+     0.538
+    ],
+    [
+     "healthcare.txt#8",
+     0.5247
     ]
    ],
-   "answer": "No, your EU health card will not pay for the cost of your rescue. The European Health Insurance Card (EHIC) does not cover rescue and repatriation costs [healthcare.txt#9]."
+   "answer": "No, your EU health card will not pay for the rescue because search and rescue costs are not covered by it [healthcare.txt#10]. You may have to pay for the treatment upfront and claim reimbursement later if you do not have a European Health Insurance Card or cannot use it [healthcare.txt#3]."
   },
   {
    "id": 4,
    "retrieved": [
-    "air.txt#35",
-    "air.txt#36",
-    "air.txt#33"
+    "air.txt#17",
+    "air.txt#27",
+    "air.txt#36"
    ],
    "top10": [
     [
-     "air.txt#35",
-     0.6332
+     "air.txt#17",
+     0.7935
+    ],
+    [
+     "air.txt#27",
+     0.7507
     ],
     [
      "air.txt#36",
-     0.6283
-    ],
-    [
-     "air.txt#33",
-     0.6214
-    ],
-    [
-     "air.txt#29",
-     0.6159
-    ],
-    [
-     "air.txt#38",
-     0.571
-    ],
-    [
-     "air.txt#45",
-     0.5573
+     0.7321
     ],
     [
      "air.txt#12",
-     0.5518
+     0.7195
     ],
     [
-     "air.txt#24",
-     0.5492
+     "air.txt#32",
+     0.7155
     ],
     [
-     "air.txt#17",
-     0.5394
+     "air.txt#11",
+     0.6995
+    ],
+    [
+     "rail.txt#15",
+     0.6984
+    ],
+    [
+     "air.txt#28",
+     0.6969
+    ],
+    [
+     "rail.txt#25",
+     0.696
     ],
     [
      "air.txt#37",
-     0.5387
+     0.6949
     ]
    ],
-   "answer": "The compensation for arriving 4 hours late on a 1 200 km flight is 250 EUR [air.txt#35]."
+   "answer": "The provided passages do not contain information regarding the specific compensation amount for a 1,200 km flight. [air.txt#36] only lists compensation amounts for flights longer than 3,500 km."
   },
   {
    "id": 5,
    "retrieved": [
     "delivery.txt#7",
-    "delivery.txt#5",
-    "delivery.txt#8"
+    "delivery.txt#8",
+    "delivery.txt#5"
    ],
    "top10": [
     [
      "delivery.txt#7",
-     0.6884
-    ],
-    [
-     "delivery.txt#5",
-     0.5745
+     0.8885
     ],
     [
      "delivery.txt#8",
-     0.5526
+     0.8225
     ],
     [
-     "delivery.txt#6",
-     0.4969
-    ],
-    [
-     "delivery.txt#16",
-     0.4678
+     "delivery.txt#5",
+     0.805
     ],
     [
      "delivery.txt#3",
-     0.4446
+     0.6774
+    ],
+    [
+     "delivery.txt#16",
+     0.6267
+    ],
+    [
+     "delivery.txt#6",
+     0.6086
     ],
     [
      "delivery.txt#18",
-     0.3954
+     0.5693
     ],
     [
-     "delivery.txt#17",
-     0.3583
+     "air.txt#35",
+     0.5593
     ],
     [
-     "package.txt#3",
-     0.3473
+     "rail.txt#44",
+     0.5449
     ],
     [
-     "roaming.txt#11",
-     0.3185
+     "air.txt#33",
+     0.5403
     ]
    ],
-   "answer": "The EUR 3 customs duty is charged per item, not per parcel [delivery.txt#7]."
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, where an item is defined as a product sharing the same commodity code and country of origin [delivery.txt#7]. This applies to orders up to EUR 150 imported into the EU from outside the EU [delivery.txt#5]."
   },
   {
    "id": 6,
    "retrieved": [
     "returns.txt#3",
     "returns.txt#1",
-    "package.txt#11"
+    "air.txt#9"
    ],
    "top10": [
     [
      "returns.txt#3",
-     0.5182
+     0.6611
     ],
     [
      "returns.txt#1",
-     0.5069
-    ],
-    [
-     "package.txt#11",
-     0.4006
-    ],
-    [
-     "returns.txt#2",
-     0.3939
+     0.6276
     ],
     [
      "air.txt#9",
-     0.392
-    ],
-    [
-     "package.txt#14",
-     0.3834
-    ],
-    [
-     "bus.txt#9",
-     0.382
+     0.5595
     ],
     [
      "package.txt#13",
-     0.3802
+     0.5481
     ],
     [
-     "air.txt#32",
-     0.3317
+     "guarantees.txt#20",
+     0.5374
+    ],
+    [
+     "bus.txt#14",
+     0.5295
     ],
     [
      "rail.txt#11",
-     0.3244
+     0.5288
+    ],
+    [
+     "rail.txt#16",
+     0.5152
+    ],
+    [
+     "bus.txt#8",
+     0.512
+    ],
+    [
+     "rail.txt#21",
+     0.5086
     ]
    ],
-   "answer": "No, you cannot cancel a concert ticket you bought online within 14 days [returns.txt#3]. This is because the 14-day cooling-off period does not apply to concert tickets."
+   "answer": "Yes, you can cancel a concert ticket bought online within 14 days because it falls under distance contracts where a cooling-off period applies [returns.txt#1]. However, this right does not apply if you expressly agreed to lose your right of withdrawal by starting the performance or streaming the content [returns.txt#3]."
   },
   {
    "id": 7,
    "retrieved": [
     "bus.txt#4",
-    "bus.txt#6",
-    "bus.txt#14"
+    "rail.txt#6",
+    "roaming.txt#28"
    ],
    "top10": [
     [
      "bus.txt#4",
-     0.6666
-    ],
-    [
-     "bus.txt#6",
-     0.5588
-    ],
-    [
-     "bus.txt#14",
-     0.5393
+     0.697
     ],
     [
      "rail.txt#6",
-     0.5382
+     0.6473
     ],
     [
-     "rail.txt#7",
-     0.535
-    ],
-    [
-     "bus.txt#13",
-     0.488
-    ],
-    [
-     "bus.txt#9",
-     0.482
+     "roaming.txt#28",
+     0.6144
     ],
     [
      "air.txt#60",
-     0.4721
+     0.5957
     ],
     [
-     "bus.txt#12",
-     0.4609
+     "air.txt#58",
+     0.5955
+    ],
+    [
+     "rail.txt#7",
+     0.5925
+    ],
+    [
+     "bus.txt#6",
+     0.5707
+    ],
+    [
+     "bus.txt#7",
+     0.5498
+    ],
+    [
+     "disputes.txt#7",
+     0.5406
     ],
     [
      "bus.txt#8",
-     0.4495
+     0.5269
     ]
    ],
-   "answer": "You have 3 months from the date of the scheduled service during which the problem occurred to complain to the coach company [bus.txt#4]."
+   "answer": "You must make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred [bus.txt#4]."
   },
   {
    "id": 8,
    "retrieved": [
-    "package.txt#14",
-    "package.txt#13",
-    "air.txt#44"
+    "air.txt#8",
+    "air.txt#30",
+    "package.txt#14"
    ],
    "top10": [
     [
-     "package.txt#14",
-     0.6127
-    ],
-    [
-     "package.txt#13",
-     0.6037
-    ],
-    [
-     "air.txt#44",
-     0.543
+     "air.txt#8",
+     0.7214
     ],
     [
      "air.txt#30",
-     0.5418
+     0.6665
     ],
     [
-     "package.txt#11",
-     0.541
-    ],
-    [
-     "rail.txt#11",
-     0.5382
-    ],
-    [
-     "air.txt#8",
-     0.5134
+     "package.txt#14",
+     0.655
     ],
     [
      "air.txt#9",
-     0.5133
+     0.6257
+    ],
+    [
+     "package.txt#11",
+     0.6254
+    ],
+    [
+     "air.txt#50",
+     0.6234
+    ],
+    [
+     "air.txt#11",
+     0.6191
     ],
     [
      "rail.txt#13",
-     0.5107
+     0.6136
     ],
     [
-     "air.txt#7",
-     0.5092
+     "air.txt#49",
+     0.6045
+    ],
+    [
+     "package.txt#17",
+     0.6029
     ]
    ],
-   "answer": "Yes, you can get a full refund if your trip is cancelled due to exceptional circumstances such as a natural disaster or serious security problems [package.txt#14]. If the cancellation is due to normal circumstances, you may be entitled to a refund and compensation [package.txt#13]."
+   "answer": "Yes, you can get your money back if your flight or package is cancelled due to reasons such as exceptional circumstances like natural disasters or serious security problems [air.txt#30][package.txt#14]. However, you are not entitled to additional compensation in these cases [package.txt#14]."
   },
   {
    "id": 9,
    "retrieved": [
-    "bus.txt#8",
-    "air.txt#9",
-    "bus.txt#17"
+    "air.txt#4",
+    "air.txt#8",
+    "rail.txt#5"
    ],
    "top10": [
     [
-     "bus.txt#8",
-     0.5435
-    ],
-    [
-     "air.txt#9",
-     0.5272
-    ],
-    [
-     "bus.txt#17",
-     0.5171
+     "air.txt#4",
+     0.691
     ],
     [
      "air.txt#8",
-     0.5148
+     0.6819
     ],
     [
-     "rail.txt#11",
-     0.506
+     "rail.txt#5",
+     0.6774
     ],
     [
-     "bus.txt#11",
-     0.5055
+     "air.txt#9",
+     0.6646
     ],
     [
-     "air.txt#7",
-     0.5047
+     "bus.txt#3",
+     0.6571
     ],
     [
-     "bus.txt#10",
-     0.5017
+     "air.txt#18",
+     0.6511
     ],
     [
-     "bus.txt#9",
-     0.4997
+     "bus.txt#17",
+     0.6419
     ],
     [
-     "air.txt#30",
-     0.4918
+     "rail.txt#12",
+     0.6249
+    ],
+    [
+     "rail.txt#13",
+     0.6098
+    ],
+    [
+     "package.txt#24",
+     0.6054
     ]
    ],
-   "answer": "Not in the documents."
+   "answer": "The provided documents do not contain information about the rights of passengers when their ferry is cancelled. Not in the documents."
   },
   {
    "id": 10,
    "retrieved": [
-    "air.txt#38",
-    "air.txt#12",
-    "air.txt#46"
+    "air.txt#27",
+    "air.txt#19",
+    "air.txt#17"
    ],
    "top10": [
     [
-     "air.txt#38",
-     0.5758
+     "air.txt#27",
+     0.7161
     ],
     [
-     "air.txt#12",
-     0.556
+     "air.txt#19",
+     0.7142
     ],
     [
-     "air.txt#46",
-     0.5407
+     "air.txt#17",
+     0.7067
+    ],
+    [
+     "air.txt#32",
+     0.7031
     ],
     [
      "air.txt#37",
-     0.5359
+     0.6873
     ],
     [
-     "air.txt#36",
-     0.5328
+     "air.txt#12",
+     0.6707
     ],
     [
-     "air.txt#35",
-     0.5231
+     "air.txt#18",
+     0.661
     ],
     [
-     "air.txt#52",
-     0.52
+     "air.txt#28",
+     0.6607
     ],
     [
-     "air.txt#47",
-     0.517
+     "rail.txt#15",
+     0.6583
     ],
     [
-     "air.txt#45",
-     0.5097
-    ],
-    [
-     "bus.txt#14",
-     0.5092
+     "rail.txt#25",
+     0.6531
     ]
    ],
-   "answer": "Not in the documents."
+   "answer": "The provided passages do not mention compensation for delays caused by a taxi to the airport; they only address delays at security checks, missed boarding times due to passenger behavior, or delays on the first flight. Not in the documents."
   },
   {
    "id": 11,
    "retrieved": [
-    "delivery.txt#5",
-    "delivery.txt#7",
+    "healthcare.txt#1",
+    "delivery.txt#8",
     "roaming.txt#14"
    ],
    "top10": [
     [
-     "delivery.txt#5",
-     0.3762
-    ],
-    [
-     "delivery.txt#7",
-     0.3665
-    ],
-    [
-     "roaming.txt#14",
-     0.3458
-    ],
-    [
-     "roaming.txt#11",
-     0.329
+     "healthcare.txt#1",
+     0.5764
     ],
     [
      "delivery.txt#8",
-     0.3263
+     0.5559
     ],
     [
-     "roaming.txt#17",
-     0.3244
+     "roaming.txt#14",
+     0.5302
     ],
     [
-     "delivery.txt#16",
-     0.3236
+     "roaming.txt#24",
+     0.5201
     ],
     [
-     "delivery.txt#6",
-     0.3202
+     "guarantees.txt#22",
+     0.5171
+    ],
+    [
+     "returns.txt#7",
+     0.5171
     ],
     [
      "guarantees.txt#3",
-     0.3121
+     0.5144
     ],
     [
-     "healthcare.txt#9",
-     0.3116
+     "air.txt#1",
+     0.5095
+    ],
+    [
+     "roaming.txt#27",
+     0.505
+    ],
+    [
+     "roaming.txt#7",
+     0.4968
     ]
    ],
    "answer": "Not in the documents."
@@ -566,17 +566,25 @@
   {
    "id": 9,
    "question": "What are my rights if my ferry is cancelled?",
-   "answer": "The passages provided do not mention ferry passenger rights. Therefore, I cannot provide specific information based on the given texts."
+   "answer": "The provided passages do not contain information about ferry cancellations, only rights regarding flights and trains. [air.txt#4], [air.txt#8], [rail.txt#5]"
   },
   {
    "id": 10,
    "question": "Do I get compensation if my taxi to the airport is late?",
-   "answer": "If your taxi to the airport is late and it results in a delay of 3 hours or more at your final destination, you may be entitled to compensation, provided the delay was not due to extraordinary circumstances [air.txt#12]. However, the passage does not specifically address delays caused by taxi services [air.txt#38]."
+   "answer": "The provided passages do not contain information regarding compensation for a late taxi to the airport, as they only address delays caused by airlines or security checks. [air.txt#27], [air.txt#19], [air.txt#17]"
   },
   {
    "id": 11,
    "question": "How much alcohol can I bring back tax-free from another EU country?",
-   "answer": "The provided passages do not mention anything about the amount of alcohol that can be brought back tax-free from another EU country. Therefore, I cannot answer this question based on the given information."
+   "answer": "The provided passages do not contain information about how much alcohol can be brought back tax-free from another EU country. [healthcare.txt#1], [delivery.txt#8], and [roaming.txt#14] discuss medical treatment rights, customs duty, and mobile data allowances, respectively, but none address alcohol limits."
   }
- ]
+ ],
+ "models": {
+  "embed": "qwen3-embedding:0.6b",
+  "gen": "qwen3.5:4b",
+  "prefix": {
+   "query": "",
+   "doc": ""
+  }
+ }
 }

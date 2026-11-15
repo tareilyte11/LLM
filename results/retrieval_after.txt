@@ -1,231 +1,231 @@
 
 Question 1: My train got in 90 minutes late. What share of my fare can I claim?
-Retrieved: [126, 27, 86, 75, 87, 99, 69, 78, 88, 96]
+Retrieved: [126, 75, 96, 85, 86, 87, 99, 78, 88, 27]
 Gold: [90]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 0.00%
 
 Question 2: Does my phone bill go up when I call home during a trip elsewhere in the EU?
-Retrieved: [249, 240, 203, 216, 214, 211, 218, 231, 112, 68]
+Retrieved: [249, 240, 214, 211, 203, 216, 218, 112, 231, 185]
 Gold: [211]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 100.00%
 
 Question 3: I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?
-Retrieved: [249, 245, 242, 241, 243, 244, 247, 221, 109, 246]
+Retrieved: [249, 245, 242, 243, 241, 221, 247, 244, 112, 223]
 Gold: [248, 249]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 50.00%
 
 Question 4: How much compensation for arriving 4 hours late on a 1 200 km flight?
-Retrieved: [33, 29, 35, 36, 27, 24, 90, 45, 14, 32]
+Retrieved: [33, 29, 35, 36, 45, 32, 14, 27, 24, 37]
 Gold: [35]
 Hit@1: 0
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 5: Is the EUR 3 customs duty charged per parcel or per item?
-Retrieved: [199, 197, 200, 108, 198, 232, 221, 24, 35, 29]
+Retrieved: [199, 197, 200, 232, 108, 35, 221, 29, 33, 24]
 Gold: [197, 199]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 6: Can I cancel a concert ticket I bought online within 14 days?
-Retrieved: [185, 15, 120, 91, 101, 80, 9, 188, 23, 148]
+Retrieved: [185, 120, 187, 91, 101, 80, 32, 15, 148, 9]
 Gold: [187]
 Hit@1: 0
-Hit@3: 0
-Recall@10: 0.00%
+Hit@3: 1
+Recall@10: 100.00%
 
 Question 7: How long do I have to complain to a coach company?
-Retrieved: [71, 132, 112, 117, 124, 115, 120, 129, 78, 88]
+Retrieved: [71, 124, 112, 120, 117, 115, 78, 88, 132, 129]
 Gold: [115]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 100.00%
 
 Question 8: Can I get my money back if my trip is cancelled?
-Retrieved: [180, 181, 68, 173, 75, 120, 156, 252, 140, 263]
+Retrieved: [180, 181, 75, 68, 120, 173, 67, 156, 140, 252]
 Gold: [8, 75, 120, 147]
 Hit@1: 0
-Hit@3: 0
+Hit@3: 1
 Recall@10: 50.00%
 
 Question 9: What are my rights if my ferry is cancelled?
-Retrieved: [128, 4, 69, 50, 68, 114, 3, 8, 49, 146]
+Retrieved: [128, 49, 4, 69, 50, 68, 114, 3, 67, 75]
 Gold: []
 No gold passages; excluded from these metric averages.
 
 Question 10: Do I get compensation if my taxi to the airport is late?
-Retrieved: [37, 27, 19, 7, 38, 8, 3, 52, 46, 48]
+Retrieved: [37, 27, 7, 19, 38, 3, 8, 52, 46, 48]
 Gold: []
 No gold passages; excluded from these metric averages.
 
 Question 11: How much alcohol can I bring back tax-free from another EU country?
-Retrieved: [195, 252, 183, 191, 73, 117, 240, 248, 62, 165]
+Retrieved: [195, 252, 73, 117, 248, 165, 62, 183, 191, 240]
 Gold: []
 No gold passages; excluded from these metric averages.
 
 Processed 11 questions.
 Questions included in averages: 8
 Hit@1 count: 2/8
-Hit@3 count: 3/8
-Mean Recall@10: 62.50%
+Hit@3 count: 5/8
+Mean Recall@10: 75.00%
 
 Question 1: My train got in 90 minutes late. What share of my fare can I claim?
-Retrieved: [86, 101, 97, 91, 125, 88, 106, 85, 89, 87]
+Retrieved: [87, 101, 99, 91, 80, 125, 85, 88, 86, 97]
 Gold: [90]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 0.00%
 
 Question 2: Does my phone bill go up when I call home during a trip elsewhere in the EU?
-Retrieved: [216, 211, 237, 235, 221, 224, 232, 218, 212, 234]
+Retrieved: [211, 216, 237, 212, 235, 217, 224, 213, 221, 218]
 Gold: [211]
-Hit@1: 0
+Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 3: I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?
-Retrieved: [249, 240, 248, 242, 241, 245, 243, 244, 247, 1]
+Retrieved: [249, 242, 240, 248, 241, 243, 245, 244, 130, 247]
 Gold: [248, 249]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 4: How much compensation for arriving 4 hours late on a 1 200 km flight?
-Retrieved: [17, 36, 33, 29, 52, 18, 27, 12, 20, 45]
+Retrieved: [17, 27, 36, 12, 32, 11, 79, 28, 89, 37]
 Gold: [35]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 0.00%
 
 Question 5: Is the EUR 3 customs duty charged per parcel or per item?
-Retrieved: [200, 199, 197, 195, 208, 210, 209, 198, 194, 108]
+Retrieved: [199, 200, 197, 195, 208, 198, 210, 35, 108, 33]
 Gold: [197, 199]
-Hit@1: 0
+Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 6: Can I cancel a concert ticket I bought online within 14 days?
-Retrieved: [185, 187, 147, 9, 145, 148, 186, 120, 183, 191]
+Retrieved: [187, 185, 9, 147, 181, 125, 75, 80, 119, 85]
 Gold: [187]
-Hit@1: 0
+Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 7: How long do I have to complain to a coach company?
-Retrieved: [115, 70, 71, 117, 58, 238, 60, 260, 175, 118]
+Retrieved: [115, 70, 238, 60, 58, 71, 117, 118, 256, 119]
 Gold: [115]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 8: Can I get my money back if my trip is cancelled?
-Retrieved: [148, 147, 8, 145, 77, 30, 50, 122, 161, 151]
+Retrieved: [8, 30, 148, 9, 145, 50, 11, 77, 49, 151]
 Gold: [8, 75, 120, 147]
-Hit@1: 0
+Hit@1: 1
 Hit@3: 1
-Recall@10: 50.00%
+Recall@10: 25.00%
 
 Question 9: What are my rights if my ferry is cancelled?
-Retrieved: [8, 128, 146, 9, 148, 147, 76, 119, 42, 50]
+Retrieved: [4, 8, 69, 9, 114, 18, 128, 76, 77, 158]
 Gold: []
 No gold passages; excluded from metric averages.
 
 Question 10: Do I get compensation if my taxi to the airport is late?
-Retrieved: [89, 18, 79, 27, 90, 125, 12, 46, 52, 17]
+Retrieved: [27, 19, 17, 32, 37, 12, 18, 28, 79, 89]
 Gold: []
 No gold passages; excluded from metric averages.
 
 Question 11: How much alcohol can I bring back tax-free from another EU country?
-Retrieved: [200, 197, 108, 183, 191, 224, 199, 260, 184, 192]
+Retrieved: [240, 200, 224, 234, 183, 191, 164, 1, 237, 217]
 Gold: []
 No gold passages; excluded from metric averages.
 
 Processed 11 questions.
 Questions included in averages: 8
-Hit@1 count: 2/8
+Hit@1 count: 6/8
 Hit@3 count: 6/8
-Mean Recall@10: 68.75%
+Mean Recall@10: 65.62%
 
 Question 1: My train got in 90 minutes late. What share of my fare can I claim?
-Retrieved: [86, 87, 88, 99, 27, 75, 85, 126, 97, 69]
+Retrieved: [87, 99, 85, 96, 75, 86, 88, 126, 78, 125]
 Gold: [90]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 0.00%
 
 Question 2: Does my phone bill go up when I call home during a trip elsewhere in the EU?
-Retrieved: [216, 211, 218, 214, 221, 237, 224, 240, 249, 235]
+Retrieved: [211, 216, 214, 218, 240, 237, 221, 249, 224, 235]
 Gold: [211]
-Hit@1: 0
+Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 3: I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?
-Retrieved: [249, 242, 245, 241, 243, 240, 244, 247, 246, 248]
+Retrieved: [249, 242, 245, 243, 241, 240, 244, 247, 248, 221]
 Gold: [248, 249]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 4: How much compensation for arriving 4 hours late on a 1 200 km flight?
-Retrieved: [33, 29, 36, 17, 27, 35, 52, 45, 90, 32]
+Retrieved: [36, 27, 17, 32, 33, 45, 29, 37, 35, 12]
 Gold: [35]
 Hit@1: 0
 Hit@3: 0
 Recall@10: 100.00%
 
 Question 5: Is the EUR 3 customs duty charged per parcel or per item?
-Retrieved: [199, 200, 197, 198, 108, 208, 210, 209, 24, 232]
+Retrieved: [199, 197, 200, 108, 35, 198, 33, 29, 208, 210]
 Gold: [197, 199]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 6: Can I cancel a concert ticket I bought online within 14 days?
-Retrieved: [185, 120, 9, 187, 148, 186, 15, 188, 80, 91]
+Retrieved: [185, 187, 9, 120, 80, 91, 101, 75, 125, 32]
 Gold: [187]
 Hit@1: 0
-Hit@3: 0
+Hit@3: 1
 Recall@10: 100.00%
 
 Question 7: How long do I have to complain to a coach company?
-Retrieved: [71, 115, 117, 70, 124, 132, 120, 114, 118, 112]
+Retrieved: [71, 115, 117, 70, 124, 120, 119, 118, 112, 60]
 Gold: [115]
 Hit@1: 0
 Hit@3: 1
 Recall@10: 100.00%
 
 Question 8: Can I get my money back if my trip is cancelled?
-Retrieved: [8, 75, 122, 120, 50, 30, 128, 148, 180, 181]
+Retrieved: [8, 75, 120, 30, 9, 49, 50, 180, 181, 11]
 Gold: [8, 75, 120, 147]
 Hit@1: 1
 Hit@3: 1
 Recall@10: 75.00%
 
 Question 9: What are my rights if my ferry is cancelled?
-Retrieved: [128, 8, 146, 4, 50, 69, 9, 119, 76, 114]
+Retrieved: [4, 69, 128, 8, 114, 50, 9, 68, 76, 75]
 Gold: []
 Empty or missing gold; excluded from metric averages.
 
 Question 10: Do I get compensation if my taxi to the airport is late?
-Retrieved: [27, 37, 19, 46, 52, 89, 18, 125, 79, 38]
+Retrieved: [27, 37, 19, 17, 52, 31, 46, 38, 8, 32]
 Gold: []
 Empty or missing gold; excluded from metric averages.
 
 Question 11: How much alcohol can I bring back tax-free from another EU country?
-Retrieved: [183, 191, 195, 240, 197, 252, 248, 200, 63, 228]
+Retrieved: [240, 183, 191, 248, 195, 234, 1, 211, 224, 252]
 Gold: []
 Empty or missing gold; excluded from metric averages.
 
 Processed 11 questions with hybrid retrieval.
 Questions included in averages: 8
-Hit@1 count: 3/8
-Hit@3 count: 5/8
+Hit@1 count: 4/8
+Hit@3 count: 6/8
 Mean Recall@10: 84.38%

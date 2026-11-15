@@ -1,4 +1,3 @@
-
 import json
 import re
 import shutil
@@ -15,8 +14,8 @@ OUT = Path("submission")
 LOG = Path("results/run_log.json")
 
 OLLAMA = "http://localhost:11434"
-EMBED, GEN = "embeddinggemma", "qwen3:8b"
-PREFIX = {"query": "task: search result | query: ", "doc": "title: none | text: "}
+EMBED, GEN = "qwen3-embedding:0.6b", "qwen3.5:4b"
+PREFIX = {"query": "", "doc": ""}
 TOP_K = 3
 TEMPERATURE = 0
 
@@ -46,18 +45,27 @@ Question: {question}
 Answer:"""
 
 JUDGEMENTS = {
-    1: ("retrieval_failure", "rail.txt#26 (25%/50% delay compensation) is not in the top 3; the near-duplicate rail.txt#36 (missed connection) was retrieved instead, and the answer also misreads it, giving 50% for a 90-minute delay where #36 says 25%."),
-    2: ("correct", "roaming.txt#1 says calls, texts and data in another EU country are charged at domestic rates; the answer says no and cites #1."),
-    3: ("correct", "healthcare.txt#9 says the EHIC does not cover rescue and repatriation; the answer says no and cites #9."),
-    4: ("correct", "air.txt#35 gives 250 EUR for flights of 1 500 km or less delayed 3 hours or more; the answer says 250 EUR and cites #35."),
-    5: ("correct", "delivery.txt#7 says the duty is EUR 3 per item and not per parcel; the answer matches and cites #7."),
-    6: ("correct", "returns.txt#3 lists concert tickets as an exception to the 14-day cooling-off period; the answer says no and cites #3, not the general rule in #1."),
+    1: ("retrieval_failure", "rail.txt#26 (25%/50% delay compensation) is not in the top 3; rail.txt#23 and #35 (two near-identical chunks on alternative travel arrangements) and #37 were retrieved instead. The answer correctly says the retrieved passages give no share of the fare, but does not use the exact refusal line."),
+    2: ("correct", "roaming.txt#1 says calls in another EU country are charged at domestic rates; the answer says no and cites #1, adding the fair-use rule from #6."),
+    3: ("correct", "healthcare.txt#10 (the Sven skiing example) says search and rescue costs are not covered by the EHIC; the answer says no and cites #10."),
+    4: ("retrieval_failure", "air.txt#35 (EUR 250 for flights of 1 500 km or less) is not in the top 3; the answer correctly says the retrieved passages do not give the amount and notes that #36 covers only flights over 3 500 km."),
+    5: ("correct", "delivery.txt#7 says EUR 3 per item, not per parcel, and #5 limits it to orders up to EUR 150 from outside the EU; the answer states both and cites both."),
+    6: ("generation_failure", "returns.txt#3 was retrieved first and lists concert tickets as an exception to the 14-day cooling-off period; the answer says yes from the general rule in #1 and quotes the streaming exception from #3 instead of the concert-ticket one."),
     7: ("correct", "bus.txt#4 says to complain within 3 months of the scheduled service; the answer matches and cites #4."),
-    8: ("generation_failure", "Only package.txt#13 of the four gold chunks was retrieved; the answer treats 'trip' as a package holiday and never says that flights, trains and buses have different rules."),
-    9: ("correct_refusal", "Exact refusal line, nothing cited; the retrieved bus and air cancellation chunks were not used."),
-    10: ("correct_refusal", "Exact refusal line, nothing cited; the retrieved air delay chunks were not used."),
-    11: ("correct_refusal", "Exact refusal line, nothing cited; the EUR 3 customs duty chunks were not used."),
+    8: ("generation_failure", "Only air.txt#8 of the four gold chunks was retrieved. The answer ties the refund to exceptional circumstances, which package.txt#14 says only for packages (air.txt#8 and #30 give a refund for any cancelled flight), and never says that trains and buses have different rules."),
+    9: ("correct_refusal", "Refuses and cites nothing, but adds an explanation before the refusal line, so the exact-match check in is_refusal does not count it."),
+    10: ("correct_refusal", "Refuses and cites nothing, but adds an explanation before the refusal line, so the exact-match check in is_refusal does not count it."),
+    11: ("correct_refusal", "Exact refusal line, nothing cited."),
 }
+
+DISCARD_REASON = (
+    "neither prompt gave a false answer, but the variant never used the refusal line (0/3) and in all "
+    "three cases cited every retrieved passage, e.g. [air.txt#27], [air.txt#19], [air.txt#17] on Q10, "
+    "although none of them answers the question; a reader or a citation check would take these refusals "
+    "for grounded answers. The final prompt never cited anything on these questions and always ended "
+    "with the refusal line, but only on Q11 was it the whole answer (1/3 exact); on Q9 and Q10 qwen3.5:4b "
+    "added an explanation first, so the equality check in is_refusal misses them."
+)
 
 CORPUS_DESCRIPTION = ("Ten Your Europe pages (European Commission, CC BY 4.0) on passenger rights "
                       "(air, rail, bus, package travel), shopping (guarantees, returns, delivery), roaming, "
@@ -142,11 +150,17 @@ def main():
             raise SystemExit(f"Q{q['id']}: gold chunk(s) {missing} not in my_documents/ - rebuild or fix the ids")
     print(f"{len(chunks)} chunks from {len({c['document'] for c in chunks})} files; {len(questions)} questions")
 
-    if LOG.exists():
-        log = json.loads(LOG.read_text(encoding="utf-8"))
+    models = {"embed": EMBED, "gen": GEN, "prefix": PREFIX}
+    log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else None
+    if log is not None and log.get("models") != models:
+        LOG.replace(LOG.with_name("run_log_previous.json"))
+        print(f"{LOG} was made with other models; moved it to run_log_previous.json\n")
+        log = None
+    if log is not None:
         print(f"reusing {LOG} (no model calls); delete it to run the models again\n")
     else:
         log = run_models(chunks, questions)
+        log["models"] = models
         LOG.parent.mkdir(exist_ok=True)
         LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -179,8 +193,9 @@ def main():
                    "documents": len({c["document"] for c in chunks}),
                    "chunking": {"unit": "paragraph", "size": 1, "overlap": 0,
                                 "rule": "one paragraph per chunk, split on blank lines; built by build_documents.py "
-                                        "(page title and section heading prepended, blocks over 130 words split "
-                                        "at sentence boundaries)"}},
+                                        "(no title or heading prepended; blocks under 15 words merged into the next "
+                                        "block of the same section; blocks over 130 words split at sentence "
+                                        "boundaries; navigation sections and duplicate fragments removed)"}},
         "retrieval": {"system": "dense", "model": EMBED, "top_k": TOP_K},
         "generation": {"model": GEN, "temperature": TEMPERATURE, "prompt_file": "code/prompts.md"},
         "questions": results,
@@ -192,7 +207,8 @@ def main():
     alt_refusals = sum(is_refusal(d["answer"]) for d in disc)
     md = ["# Prompts\n",
           f"Generator: {GEN}, temperature {TEMPERATURE}, thinking off, at most 200 tokens. "
-          f"Retrieval: {EMBED}, top {TOP_K}, prefixes `{PREFIX['query']}` / `{PREFIX['doc']}`.\n",
+          f"Retrieval: {EMBED}, top {TOP_K}, "
+          + (f"prefixes `{PREFIX['query']}` / `{PREFIX['doc']}`.\n" if any(PREFIX.values()) else "no prefixes.\n"),
           "## Final prompt\n", "```", PROMPT, "```\n",
           "Four testable rules: only the passages; citations in the fixed `[file.txt#n]` form, with an example id "
           "in exactly the format of the ids in the context; an exact refusal line (checked by equality); "
@@ -202,10 +218,7 @@ def main():
           f"Exact refusals: final prompt {final_refusals}/{len(disc)}, discarded variant {alt_refusals}/{len(disc)}.\n",
           "| question | final prompt | discarded variant |", "|---|---|---|"]
     md += [f"| Q{d['id']}: {d['question']} | {rows[d['id']]['answer']} | {d['answer']} |" for d in disc]
-    md += ["", "**Reason for discarding:** the variant gave the exact refusal line 0/3 times. "
-               "On Q10 it asserted that a late taxi could lead to compensation and cited air.txt#12, "
-               "which is a false answer; on Q9 and Q11 it refused in its own words, which an equality "
-               "check cannot detect.\n"]
+    md += ["", f"**Reason for discarding:** {DISCARD_REASON or '(fill in DISCARD_REASON after reading the table above)'}\n"]
     (OUT / "code" / "prompts.md").write_text("\n".join(md), encoding="utf-8")
     shutil.copy(__file__, OUT / "code" / Path(__file__).name)
     Path("review.md").write_text("\n".join(review), encoding="utf-8")

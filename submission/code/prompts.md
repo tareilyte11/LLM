@@ -1,6 +1,6 @@
 # Prompts
 
-Generator: qwen3:8b, temperature 0, thinking off, at most 200 tokens. Retrieval: embeddinggemma, top 3, prefixes `task: search result | query: ` / `title: none | text: `.
+Generator: qwen3.5:4b, temperature 0, thinking off, at most 200 tokens. Retrieval: qwen3-embedding:0.6b, top 3, no prefixes.
 
 ## Final prompt
 
@@ -32,12 +32,12 @@ Question: {question}
 Answer:
 ```
 
-Tested on the 3 no-answer questions with the same retrieved passages. Exact refusals: final prompt 3/3, discarded variant 0/3.
+Tested on the 3 no-answer questions with the same retrieved passages. Exact refusals: final prompt 1/3, discarded variant 0/3.
 
 | question | final prompt | discarded variant |
 |---|---|---|
-| Q9: What are my rights if my ferry is cancelled? | Not in the documents. | The passages provided do not mention ferry passenger rights. Therefore, I cannot provide specific information based on the given texts. |
-| Q10: Do I get compensation if my taxi to the airport is late? | Not in the documents. | If your taxi to the airport is late and it results in a delay of 3 hours or more at your final destination, you may be entitled to compensation, provided the delay was not due to extraordinary circumstances [air.txt#12]. However, the passage does not specifically address delays caused by taxi services [air.txt#38]. |
-| Q11: How much alcohol can I bring back tax-free from another EU country? | Not in the documents. | The provided passages do not mention anything about the amount of alcohol that can be brought back tax-free from another EU country. Therefore, I cannot answer this question based on the given information. |
+| Q9: What are my rights if my ferry is cancelled? | The provided documents do not contain information about the rights of passengers when their ferry is cancelled. Not in the documents. | The provided passages do not contain information about ferry cancellations, only rights regarding flights and trains. [air.txt#4], [air.txt#8], [rail.txt#5] |
+| Q10: Do I get compensation if my taxi to the airport is late? | The provided passages do not mention compensation for delays caused by a taxi to the airport; they only address delays at security checks, missed boarding times due to passenger behavior, or delays on the first flight. Not in the documents. | The provided passages do not contain information regarding compensation for a late taxi to the airport, as they only address delays caused by airlines or security checks. [air.txt#27], [air.txt#19], [air.txt#17] |
+| Q11: How much alcohol can I bring back tax-free from another EU country? | Not in the documents. | The provided passages do not contain information about how much alcohol can be brought back tax-free from another EU country. [healthcare.txt#1], [delivery.txt#8], and [roaming.txt#14] discuss medical treatment rights, customs duty, and mobile data allowances, respectively, but none address alcohol limits. |
 
-**Reason for discarding:** the variant gave the exact refusal line 0/3 times. On Q10 it asserted that a late taxi could lead to compensation and cited air.txt#12, which is a false answer; on Q9 and Q11 it refused in its own words, which an equality check cannot detect.
+**Reason for discarding:** neither prompt gave a false answer, but the variant never used the refusal line (0/3) and in all three cases cited every retrieved passage, e.g. [air.txt#27], [air.txt#19], [air.txt#17] on Q10, although none of them answers the question; a reader or a citation check would take these refusals for grounded answers. The final prompt never cited anything on these questions and always ended with the refusal line, but only on Q11 was it the whole answer (1/3 exact); on Q9 and Q10 qwen3.5:4b added an explanation first, so the equality check in is_refusal misses them.
