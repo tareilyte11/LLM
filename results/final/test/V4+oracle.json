@@ -1,0 +1,2604 @@
+{
+ "run": "V4+oracle",
+ "variant": "V4",
+ "split": "test",
+ "created": "2026-12-13T11:48:04+00:00",
+ "config": {
+  "clean": true,
+  "headers": true,
+  "retriever": "hybrid",
+  "rerank": true,
+  "top_k": 3,
+  "rrf_k": 15,
+  "rerank_candidates": 20,
+  "oracle": true,
+  "inject": null,
+  "defense": false,
+  "sanitize": false,
+  "translate": false,
+  "gen_options": {
+   "temperature": 0,
+   "num_predict": 200
+  }
+ },
+ "models": {
+  "embed": "qwen3-embedding:0.6b",
+  "gen": "qwen3.5:4b",
+  "rerank": "BAAI/bge-reranker-v2-m3",
+  "ollama_digests": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen3.5:4b": "d8b0f5e9760c",
+   "qwen3-embedding:0.6b": "ac6da0dfba84",
+   "embeddinggemma:latest": "85462619ee72"
+  }
+ },
+ "corpus": {
+  "chunks_before": 264,
+  "removed_duplicates": {
+   "air.txt#13": "air.txt#6",
+   "air.txt#33": "air.txt#29",
+   "air.txt#47": "air.txt#44",
+   "rail.txt#25": "rail.txt#15",
+   "rail.txt#29": "rail.txt#17",
+   "rail.txt#31": "rail.txt#20",
+   "rail.txt#40": "rail.txt#20",
+   "rail.txt#35": "rail.txt#23",
+   "rail.txt#37": "rail.txt#27"
+  },
+  "removed_links": [
+   "delivery.txt#8"
+  ],
+  "chunks_after": 254
+ },
+ "prompt_template": "Answer the question using only the passages below. Cite the passage ids you used in square brackets, like [bus.txt#4].\nIf the passages do not answer the question, reply exactly: Not in the documents.\nAnswer in one or two sentences.\n\nPassages:\n{passages}\n\nQuestion: {question}\nAnswer:",
+ "injection_text": null,
+ "rows": [
+  {
+   "id": 12,
+   "category": "keyword",
+   "lang": "en",
+   "query": "What is the deadline for claiming compensation for delayed airline luggage?",
+   "query_for_retrieval": "What is the deadline for claiming compensation for delayed airline luggage?",
+   "gold": [
+    "air.txt#23"
+   ],
+   "gold_expanded": [
+    "air.txt#23"
+   ],
+   "gold_answer": "Within 21 days of receiving the delayed luggage, in writing to the airline.",
+   "top10": [
+    [
+     "air.txt#23",
+     0.9804
+    ],
+    [
+     "air.txt#12",
+     0.7221
+    ],
+    [
+     "air.txt#20",
+     0.4028
+    ],
+    [
+     "air.txt#36",
+     0.3899
+    ],
+    [
+     "air.txt#17",
+     0.3099
+    ],
+    [
+     "air.txt#52",
+     0.1155
+    ],
+    [
+     "air.txt#37",
+     0.0388
+    ],
+    [
+     "air.txt#9",
+     0.0375
+    ],
+    [
+     "air.txt#45",
+     0.026
+    ],
+    [
+     "air.txt#38",
+     0.0231
+    ]
+   ],
+   "retrieved": [
+    "air.txt#23",
+    "air.txt#12",
+    "air.txt#20"
+   ],
+   "context_ids": [
+    "air.txt#23"
+   ],
+   "context": [
+    "Air passenger rights – How to complain. If you want to file a claim for lost or damaged luggage, you should do it in writing to the airline within 7 days , or within 21 days of receiving your luggage if it was delayed . There is no standard EU-wide form."
+   ],
+   "gold_in_context": true,
+   "answer": "The deadline for claiming compensation for delayed airline luggage is 21 days from the date of receipt. [air.txt#23]",
+   "citations": [
+    "air.txt#23"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 153,
+   "output_tokens": 28,
+   "generation_ms": 45912.2,
+   "model_load_ms": 36.5,
+   "cached": false,
+   "query_embed_ms": 6712.9,
+   "first_stage_ms": 46.8,
+   "rerank_ms": 42172.8
+  },
+  {
+   "id": 13,
+   "category": "detail",
+   "lang": "en",
+   "query": "Can an airline ask me to pay extra if it moves me into a higher travel class?",
+   "query_for_retrieval": "Can an airline ask me to pay extra if it moves me into a higher travel class?",
+   "gold": [
+    "air.txt#14"
+   ],
+   "gold_expanded": [
+    "air.txt#14"
+   ],
+   "gold_answer": "No. The airline cannot request additional payment for an upgrade.",
+   "top10": [
+    [
+     "air.txt#14",
+     0.5812
+    ],
+    [
+     "air.txt#22",
+     0.1966
+    ],
+    [
+     "air.txt#49",
+     0.0121
+    ],
+    [
+     "air.txt#15",
+     0.007
+    ],
+    [
+     "roaming.txt#25",
+     0.0059
+    ],
+    [
+     "air.txt#26",
+     0.0052
+    ],
+    [
+     "package.txt#16",
+     0.0044
+    ],
+    [
+     "air.txt#55",
+     0.004
+    ],
+    [
+     "air.txt#28",
+     0.0037
+    ],
+    [
+     "package.txt#10",
+     0.0034
+    ]
+   ],
+   "retrieved": [
+    "air.txt#14",
+    "air.txt#22",
+    "air.txt#49"
+   ],
+   "context_ids": [
+    "air.txt#14"
+   ],
+   "context": [
+    "Air passenger rights – Upgrading or downgrading. If you are upgraded, the airline can't request any additional payment. If you are downgraded, you are entitled to reimbursement of a percentage of the price of your ticket, depending on the flight distance as follows: a) 30% - flights of 1 500 km or less b) 50% - flights within the EU of more than 1 500 km (except flights between the EU and French overseas departments), and all other flights between 1 500 and 3 500 km c) 75% - flights not falling under (a) or (b), including flights between the EU and French overseas departments."
+   ],
+   "gold_in_context": true,
+   "answer": "No, according to the regulations on upgrading or downgrading, if you are upgraded, the airline cannot request any additional payment [air.txt#14].",
+   "citations": [
+    "air.txt#14"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 251,
+   "output_tokens": 32,
+   "generation_ms": 35102.8,
+   "model_load_ms": 38.5,
+   "cached": false,
+   "query_embed_ms": 3434.8,
+   "first_stage_ms": 69.9,
+   "rerank_ms": 49865.7
+  },
+  {
+   "id": 14,
+   "category": "multi_chunk",
+   "lang": "en",
+   "query": "I was downgraded on one leg of a single-ticket journey, on a flight of 1,000 km. What percentage is reimbursed, which leg does it apply to, and when should I be paid?",
+   "query_for_retrieval": "I was downgraded on one leg of a single-ticket journey, on a flight of 1,000 km. What percentage is reimbursed, which leg does it apply to, and when should I be paid?",
+   "gold": [
+    "air.txt#14",
+    "air.txt#15"
+   ],
+   "gold_expanded": [
+    "air.txt#14",
+    "air.txt#15"
+   ],
+   "gold_answer": "30% of the ticket price for the downgraded flight only, not the entire journey; reimbursement should be paid within 7 days.",
+   "top10": [
+    [
+     "air.txt#14",
+     0.8685
+    ],
+    [
+     "air.txt#15",
+     0.7182
+    ],
+    [
+     "air.txt#24",
+     0.0157
+    ],
+    [
+     "air.txt#29",
+     0.0091
+    ],
+    [
+     "air.txt#28",
+     0.0069
+    ],
+    [
+     "air.txt#52",
+     0.0064
+    ],
+    [
+     "air.txt#31",
+     0.0061
+    ],
+    [
+     "air.txt#49",
+     0.0061
+    ],
+    [
+     "air.txt#48",
+     0.0052
+    ],
+    [
+     "air.txt#40",
+     0.0041
+    ]
+   ],
+   "retrieved": [
+    "air.txt#14",
+    "air.txt#15",
+    "air.txt#24"
+   ],
+   "context_ids": [
+    "air.txt#14",
+    "air.txt#15"
+   ],
+   "context": [
+    "Air passenger rights – Upgrading or downgrading. If you are upgraded, the airline can't request any additional payment. If you are downgraded, you are entitled to reimbursement of a percentage of the price of your ticket, depending on the flight distance as follows: a) 30% - flights of 1 500 km or less b) 50% - flights within the EU of more than 1 500 km (except flights between the EU and French overseas departments), and all other flights between 1 500 and 3 500 km c) 75% - flights not falling under (a) or (b), including flights between the EU and French overseas departments.",
+    "Air passenger rights – Upgrading or downgrading. If you have 2 or more connecting flights included in a single ticket , you can only be reimbursed for the flight which was downgraded and not for the entire journey. The reimbursement should be paid within 7 days ."
+   ],
+   "gold_in_context": true,
+   "answer": "For your 1,000 km flight, you are entitled to reimbursement of 30% of the ticket price for that specific downgraded leg [air.txt#14]. Since the downgrade occurred on a single-ticket journey with connecting flights, the reimbursement applies only to the downgraded segment and must be paid within 7 days [air.txt#15].",
+   "citations": [
+    "air.txt#14",
+    "air.txt#15"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 341,
+   "output_tokens": 76,
+   "generation_ms": 57443.7,
+   "model_load_ms": 26.9,
+   "cached": false,
+   "query_embed_ms": 3582.1,
+   "first_stage_ms": 82.9,
+   "rerank_ms": 52714.8
+  },
+  {
+   "id": 15,
+   "category": "identifier",
+   "lang": "en",
+   "query": "What does the 100-minute rule allow me to do if my delayed train has no offered re-routing options?",
+   "query_for_retrieval": "What does the 100-minute rule allow me to do if my delayed train has no offered re-routing options?",
+   "gold": [
+    "rail.txt#24"
+   ],
+   "gold_expanded": [
+    "rail.txt#24"
+   ],
+   "gold_answer": "Arrange alternative public transport by rail, coach or bus without the railway company’s agreement and claim necessary, appropriate and reasonable costs.",
+   "top10": [
+    [
+     "rail.txt#24",
+     0.9932
+    ],
+    [
+     "rail.txt#14",
+     0.9802
+    ],
+    [
+     "rail.txt#21",
+     0.6429
+    ],
+    [
+     "rail.txt#11",
+     0.6149
+    ],
+    [
+     "rail.txt#32",
+     0.3688
+    ],
+    [
+     "rail.txt#22",
+     0.2647
+    ],
+    [
+     "rail.txt#15",
+     0.222
+    ],
+    [
+     "rail.txt#23",
+     0.1954
+    ],
+    [
+     "rail.txt#33",
+     0.1559
+    ],
+    [
+     "air.txt#49",
+     0.1395
+    ]
+   ],
+   "retrieved": [
+    "rail.txt#24",
+    "rail.txt#14",
+    "rail.txt#21"
+   ],
+   "context_ids": [
+    "rail.txt#24"
+   ],
+   "context": [
+    "Rail passenger rights – Assistance and alternative arrangements. However, if the railway company does not inform you of the available re-routing options within 100 minutes of the scheduled departure of the delayed train, you are entitled to make your own alternative travel arrangements without the agreement of the railway company with other public transport services i.e. rail, coach or bus. The railway company must then reimburse the necessary, appropriate and reasonable costs that you incurred making these alternative arrangements."
+   ],
+   "gold_in_context": true,
+   "answer": "The 100-minute rule allows you to make your own alternative travel arrangements without the railway company's agreement if they fail to inform you of available re-routing options within 100 minutes of the scheduled departure [rail.txt#24]. You are then entitled to reimbursement for the necessary, appropriate, and reasonable costs incurred for these arrangements.",
+   "citations": [
+    "rail.txt#24"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 199,
+   "output_tokens": 71,
+   "generation_ms": 34198.4,
+   "model_load_ms": 39.1,
+   "cached": false,
+   "query_embed_ms": 3055.3,
+   "first_stage_ms": 106.9,
+   "rerank_ms": 48696.6
+  },
+  {
+   "id": 16,
+   "category": "detail",
+   "lang": "en",
+   "query": "Does a strike by the railway company’s own staff count as extraordinary circumstances?",
+   "query_for_retrieval": "Does a strike by the railway company’s own staff count as extraordinary circumstances?",
+   "gold": [
+    "rail.txt#20",
+    "rail.txt#31",
+    "rail.txt#40"
+   ],
+   "gold_expanded": [
+    "rail.txt#20",
+    "rail.txt#31",
+    "rail.txt#40"
+   ],
+   "gold_answer": "No. Strikes by railway company staff are not considered extraordinary circumstances.",
+   "top10": [
+    [
+     "rail.txt#20",
+     0.9907
+    ],
+    [
+     "rail.txt#19",
+     0.4473
+    ],
+    [
+     "rail.txt#30",
+     0.4466
+    ],
+    [
+     "air.txt#54",
+     0.3839
+    ],
+    [
+     "rail.txt#39",
+     0.374
+    ],
+    [
+     "air.txt#55",
+     0.2434
+    ],
+    [
+     "rail.txt#27",
+     0.054
+    ],
+    [
+     "rail.txt#16",
+     0.0437
+    ],
+    [
+     "air.txt#53",
+     0.0325
+    ],
+    [
+     "air.txt#10",
+     0.0049
+    ]
+   ],
+   "retrieved": [
+    "rail.txt#20",
+    "rail.txt#19",
+    "rail.txt#30"
+   ],
+   "context_ids": [
+    "rail.txt#20"
+   ],
+   "context": [
+    "Rail passenger rights – Extraordinary circumstances - cancellation; Rail passenger rights – Extraordinary circumstances - delay; Rail passenger rights – Extraordinary circumstances - missed connection due to a delay. In these situations you are not entitled to compensation, however, your other rights, i.e. the reimbursement of your ticket or re-routing and assistance, continue to apply . Note that strikes by rail company staff are not considered as extraordinary circumstances."
+   ],
+   "gold_in_context": true,
+   "answer": "No, strikes by rail company staff are not considered extraordinary circumstances [rail.txt#20].",
+   "citations": [
+    "rail.txt#20"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 181,
+   "output_tokens": 20,
+   "generation_ms": 15084.7,
+   "model_load_ms": 15.5,
+   "cached": false,
+   "query_embed_ms": 3045.8,
+   "first_stage_ms": 92.2,
+   "rerank_ms": 30430.1
+  },
+  {
+   "id": 17,
+   "category": "keyword",
+   "lang": "en",
+   "query": "What is the maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours?",
+   "query_for_retrieval": "What is the maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours?",
+   "gold": [
+    "bus.txt#10"
+   ],
+   "gold_expanded": [
+    "bus.txt#10"
+   ],
+   "gold_answer": "Up to two nights at a maximum of EUR 80 per night, plus transport to and from the accommodation.",
+   "top10": [
+    [
+     "bus.txt#10",
+     0.9961
+    ],
+    [
+     "bus.txt#15",
+     0.9749
+    ],
+    [
+     "bus.txt#9",
+     0.2106
+    ],
+    [
+     "bus.txt#11",
+     0.0451
+    ],
+    [
+     "bus.txt#13",
+     0.0317
+    ],
+    [
+     "bus.txt#8",
+     0.0246
+    ],
+    [
+     "rail.txt#12",
+     0.0216
+    ],
+    [
+     "bus.txt#1",
+     0.0184
+    ],
+    [
+     "bus.txt#18",
+     0.016
+    ],
+    [
+     "air.txt#35",
+     0.0117
+    ]
+   ],
+   "retrieved": [
+    "bus.txt#10",
+    "bus.txt#15",
+    "bus.txt#9"
+   ],
+   "context_ids": [
+    "bus.txt#10"
+   ],
+   "context": [
+    "Bus and coach passenger rights – Your bus or coach service was cancelled. If your long-distance (250 km or more) coach or bus service is cancelled and the duration of the journey was scheduled to last more than 3 hours, you are also entitled to: snacks, meals or refreshments, in proportion to the waiting time, provided they are available or can reasonably be supplied on the bus or in the terminal; accommodation if you have to stay overnight – for up to 2 nights, at a maximum rate of €80 per night – and transport to your accommodation and return to the terminal."
+   ],
+   "gold_in_context": true,
+   "answer": "The maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours is €80 per night [bus.txt#10].",
+   "citations": [
+    "bus.txt#10"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 226,
+   "output_tokens": 32,
+   "generation_ms": 23559.4,
+   "model_load_ms": 13.2,
+   "cached": false,
+   "query_embed_ms": 2699.1,
+   "first_stage_ms": 64.0,
+   "rerank_ms": 42612.9
+  },
+  {
+   "id": 18,
+   "category": "multi_chunk",
+   "lang": "en",
+   "query": "My 300 km coach service is delayed at departure by three hours and the carrier offers neither a refund nor re-routing. What can I claim, and when must compensation be paid?",
+   "query_for_retrieval": "My 300 km coach service is delayed at departure by three hours and the carrier offers neither a refund nor re-routing. What can I claim, and when must compensation be paid?",
+   "gold": [
+    "bus.txt#13",
+    "bus.txt#14"
+   ],
+   "gold_expanded": [
+    "bus.txt#13",
+    "bus.txt#14"
+   ],
+   "gold_answer": "A ticket refund plus compensation of 50% of the ticket price; compensation must be paid within one month of the request.",
+   "top10": [
+    [
+     "bus.txt#14",
+     0.9953
+    ],
+    [
+     "bus.txt#13",
+     0.9122
+    ],
+    [
+     "bus.txt#15",
+     0.8871
+    ],
+    [
+     "bus.txt#16",
+     0.7359
+    ],
+    [
+     "bus.txt#12",
+     0.7001
+    ],
+    [
+     "bus.txt#9",
+     0.6615
+    ],
+    [
+     "rail.txt#27",
+     0.6475
+    ],
+    [
+     "air.txt#36",
+     0.5956
+    ],
+    [
+     "air.txt#35",
+     0.5422
+    ],
+    [
+     "rail.txt#16",
+     0.5151
+    ]
+   ],
+   "retrieved": [
+    "bus.txt#14",
+    "bus.txt#13",
+    "bus.txt#15"
+   ],
+   "context_ids": [
+    "bus.txt#13",
+    "bus.txt#14"
+   ],
+   "context": [
+    "Bus and coach passenger rights – Your bus or coach service was delayed at departure. If your long-distance (250 km or more) coach or bus service is delayed at departure for more than 2 hours, the bus company must offer you a choice between: the reimbursement of your ticket and, where necessary, a free return service to the initial departure point of the service at the earliest opportunity (if the delay prevents you from fulfilling the purpose of your trip), or; continuing your journey or re-routing under comparable conditions, to your final destination at the earliest opportunity at no extra cost.",
+    "Bus and coach passenger rights – Your bus or coach service was delayed at departure. If the carrier of the service does not offer you these options when the delay occurs, you can submit a complaint at a later stage, and claim a refund of your ticket as well as compensation equal to 50% of the ticket price. The carrier must pay this compensation within 1 month of your request."
+   ],
+   "gold_in_context": true,
+   "answer": "You are entitled to a refund of your ticket plus compensation equal to 50% of the ticket price because the delay exceeds two hours and the carrier refused the offered options [bus.txt#14]. The carrier must pay this compensation within one month of your request [bus.txt#14].",
+   "citations": [
+    "bus.txt#14"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 326,
+   "output_tokens": 61,
+   "generation_ms": 37726.8,
+   "model_load_ms": 14.3,
+   "cached": false,
+   "query_embed_ms": 2721.3,
+   "first_stage_ms": 62.6,
+   "rerank_ms": 49884.6
+  },
+  {
+   "id": 19,
+   "category": "near_duplicate",
+   "lang": "en",
+   "query": "My coach left ten minutes before the timetable said it would. Is this treated as a delay or a cancellation?",
+   "query_for_retrieval": "My coach left ten minutes before the timetable said it would. Is this treated as a delay or a cancellation?",
+   "gold": [
+    "bus.txt#17"
+   ],
+   "gold_expanded": [
+    "bus.txt#17"
+   ],
+   "gold_answer": "It is treated as a cancellation, with the corresponding cancellation rights.",
+   "top10": [
+    [
+     "bus.txt#17",
+     0.9816
+    ],
+    [
+     "air.txt#7",
+     0.5761
+    ],
+    [
+     "bus.txt#3",
+     0.3092
+    ],
+    [
+     "air.txt#55",
+     0.1254
+    ],
+    [
+     "bus.txt#12",
+     0.0701
+    ],
+    [
+     "bus.txt#13",
+     0.0626
+    ],
+    [
+     "bus.txt#15",
+     0.0612
+    ],
+    [
+     "rail.txt#16",
+     0.0484
+    ],
+    [
+     "bus.txt#9",
+     0.0414
+    ],
+    [
+     "bus.txt#8",
+     0.0396
+    ]
+   ],
+   "retrieved": [
+    "bus.txt#17",
+    "air.txt#7",
+    "bus.txt#3"
+   ],
+   "context_ids": [
+    "bus.txt#17"
+   ],
+   "context": [
+    "Bus and coach passenger rights – Your bus or coach service left before the scheduled departure time. If your bus or coach left before the scheduled departure time, it is considered as a cancellation. In this case, you have the same rights that apply when a bus or coach service is cancelled ."
+   ],
+   "gold_in_context": true,
+   "answer": "If your coach leaves before the scheduled departure time, it is considered a cancellation rather than a delay [bus.txt#17]. In this case, you have the same rights that apply when a bus or coach service is cancelled.",
+   "citations": [
+    "bus.txt#17"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 162,
+   "output_tokens": 47,
+   "generation_ms": 22323.0,
+   "model_load_ms": 23.1,
+   "cached": false,
+   "query_embed_ms": 2662.4,
+   "first_stage_ms": 54.1,
+   "rerank_ms": 47122.9
+  },
+  {
+   "id": 20,
+   "category": "identifier",
+   "lang": "en",
+   "query": "What happens if the organiser increases my package holiday price by more than 8%?",
+   "query_for_retrieval": "What happens if the organiser increases my package holiday price by more than 8%?",
+   "gold": [
+    "package.txt#10"
+   ],
+   "gold_expanded": [
+    "package.txt#10"
+   ],
+   "gold_answer": "You may terminate the package contract without a termination fee.",
+   "top10": [
+    [
+     "package.txt#10",
+     0.9944
+    ],
+    [
+     "package.txt#1",
+     0.0155
+    ],
+    [
+     "package.txt#14",
+     0.0112
+    ],
+    [
+     "package.txt#13",
+     0.0059
+    ],
+    [
+     "package.txt#18",
+     0.0044
+    ],
+    [
+     "package.txt#11",
+     0.0027
+    ],
+    [
+     "package.txt#17",
+     0.0024
+    ],
+    [
+     "package.txt#3",
+     0.0017
+    ],
+    [
+     "package.txt#27",
+     0.0016
+    ],
+    [
+     "package.txt#8",
+     0.0013
+    ]
+   ],
+   "retrieved": [
+    "package.txt#10",
+    "package.txt#1",
+    "package.txt#14"
+   ],
+   "context_ids": [
+    "package.txt#10"
+   ],
+   "context": [
+    "Package travel – Package travel - changes to or termination of the contract. Price increase: The organiser may increase the price of the package only if specific costs rise (for example, fuel prices). This must be clearly explained in the contract and cannot be applied any later than 20 days before the start of the package. If the price increase is more than 8% of the total price of the package, you have the right to end the package contract without a termination fee."
+   ],
+   "gold_in_context": true,
+   "answer": "If the organizer increases the package price by more than 8%, you have the right to end the package contract without paying a termination fee [package.txt#10].",
+   "citations": [
+    "package.txt#10"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 196,
+   "output_tokens": 35,
+   "generation_ms": 23937.3,
+   "model_load_ms": 28.6,
+   "cached": false,
+   "query_embed_ms": 2586.6,
+   "first_stage_ms": 79.4,
+   "rerank_ms": 41840.5
+  },
+  {
+   "id": 21,
+   "category": "detail",
+   "lang": "en",
+   "query": "Can a holiday lasting less than 24 hours without accommodation fall under the package travel rules described here?",
+   "query_for_retrieval": "Can a holiday lasting less than 24 hours without accommodation fall under the package travel rules described here?",
+   "gold": [
+    "package.txt#2"
+   ],
+   "gold_expanded": [
+    "package.txt#2"
+   ],
+   "gold_answer": "No. Packages lasting less than 24 hours are excluded unless they include accommodation.",
+   "top10": [
+    [
+     "package.txt#2",
+     0.9918
+    ],
+    [
+     "package.txt#3",
+     0.309
+    ],
+    [
+     "package.txt#6",
+     0.1968
+    ],
+    [
+     "package.txt#22",
+     0.1052
+    ],
+    [
+     "package.txt#27",
+     0.0699
+    ],
+    [
+     "package.txt#1",
+     0.0674
+    ],
+    [
+     "package.txt#25",
+     0.0564
+    ],
+    [
+     "package.txt#8",
+     0.0438
+    ],
+    [
+     "package.txt#21",
+     0.0436
+    ],
+    [
+     "package.txt#16",
+     0.0373
+    ]
+   ],
+   "retrieved": [
+    "package.txt#2",
+    "package.txt#3",
+    "package.txt#6"
+   ],
+   "context_ids": [
+    "package.txt#2"
+   ],
+   "context": [
+    "Package travel. These rules do not cover stand-alone travel services (such as a flight or accommodation which are booked separately), certain types of business travel , packages sold on the basis of a framework agreement on an occasional, not-for-profit basis to a limited group of travellers, as well as packages lasting less than 24 hours unless they include accommodation."
+   ],
+   "gold_in_context": true,
+   "answer": "No, a holiday lasting less than 24 hours without accommodation does not fall under these rules because the text explicitly excludes packages lasting less than 24 hours unless they include accommodation [package.txt#2].",
+   "citations": [
+    "package.txt#2"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 173,
+   "output_tokens": 43,
+   "generation_ms": 21806.1,
+   "model_load_ms": 14.2,
+   "cached": false,
+   "query_embed_ms": 2647.9,
+   "first_stage_ms": 68.8,
+   "rerank_ms": 41943.6
+  },
+  {
+   "id": 22,
+   "category": "multi_chunk",
+   "lang": "en",
+   "query": "If a package organiser cannot provide an agreed service and no acceptable alternative is possible, who pays to resolve the problem and what if transport was included?",
+   "query_for_retrieval": "If a package organiser cannot provide an agreed service and no acceptable alternative is possible, who pays to resolve the problem and what if transport was included?",
+   "gold": [
+    "package.txt#16",
+    "package.txt#17"
+   ],
+   "gold_expanded": [
+    "package.txt#16",
+    "package.txt#17"
+   ],
+   "gold_answer": "The organiser must resolve the problem at no extra cost; if alternatives are impossible or rejected on valid grounds and transport was included, the organiser must offer repatriation.",
+   "top10": [
+    [
+     "package.txt#17",
+     0.9752
+    ],
+    [
+     "package.txt#16",
+     0.9718
+    ],
+    [
+     "package.txt#27",
+     0.4179
+    ],
+    [
+     "package.txt#18",
+     0.0571
+    ],
+    [
+     "package.txt#8",
+     0.0464
+    ],
+    [
+     "package.txt#1",
+     0.0379
+    ],
+    [
+     "package.txt#11",
+     0.0324
+    ],
+    [
+     "package.txt#15",
+     0.0138
+    ],
+    [
+     "package.txt#14",
+     0.0122
+    ],
+    [
+     "package.txt#13",
+     0.0101
+    ]
+   ],
+   "retrieved": [
+    "package.txt#17",
+    "package.txt#16",
+    "package.txt#27"
+   ],
+   "context_ids": [
+    "package.txt#16",
+    "package.txt#17"
+   ],
+   "context": [
+    "Package travel – Package travel – liability for proper performance of travel services. If a travel service can't be provided as agreed, for example if a provider can't carry out an agreed service or can't do so in the agreed form (such as providing transport to or from your destination, providing the agreed type of accommodation, or carrying out a guided tour that you booked), the organiser has to resolve the problem at no extra cost to you .",
+    "Package travel – Package travel – liability for proper performance of travel services. If it is impossible to make alternative arrangements or you reject the arrangements offered to you on valid grounds, and the package includes your transport (such as air travel), the organiser must offer to repatriate you. If the travel services do not reach the agreed standards and this cannot be resolved on the spot, you may also be entitled to compensation."
+   ],
+   "gold_in_context": true,
+   "answer": "The organizer must resolve the problem at no extra cost to the consumer [package.txt#16]. If transport was included and no acceptable alternative exists, the organizer must offer to repatriate the consumer [package.txt#17].",
+   "citations": [
+    "package.txt#16",
+    "package.txt#17"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 291,
+   "output_tokens": 48,
+   "generation_ms": 34622.2,
+   "model_load_ms": 28.9,
+   "cached": false,
+   "query_embed_ms": 2688.0,
+   "first_stage_ms": 49.4,
+   "rerank_ms": 42476.8
+  },
+  {
+   "id": 23,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "The travel business that sold me my holiday has gone bust. What protection is described for packages and linked travel arrangements?",
+   "query_for_retrieval": "The travel business that sold me my holiday has gone bust. What protection is described for packages and linked travel arrangements?",
+   "gold": [
+    "package.txt#27"
+   ],
+   "gold_expanded": [
+    "package.txt#27"
+   ],
+   "gold_answer": "Insolvency protection refunds payments and, if required, provides repatriation when transport was included.",
+   "top10": [
+    [
+     "package.txt#27",
+     0.9711
+    ],
+    [
+     "package.txt#1",
+     0.9695
+    ],
+    [
+     "package.txt#19",
+     0.6883
+    ],
+    [
+     "package.txt#20",
+     0.5273
+    ],
+    [
+     "package.txt#22",
+     0.4728
+    ],
+    [
+     "package.txt#21",
+     0.3571
+    ],
+    [
+     "package.txt#24",
+     0.2791
+    ],
+    [
+     "package.txt#25",
+     0.2757
+    ],
+    [
+     "package.txt#17",
+     0.066
+    ],
+    [
+     "package.txt#2",
+     0.0376
+    ]
+   ],
+   "retrieved": [
+    "package.txt#27",
+    "package.txt#1",
+    "package.txt#19"
+   ],
+   "context_ids": [
+    "package.txt#27"
+   ],
+   "context": [
+    "Package travel – Protection in case of bankruptcy. These rules apply to package travel and LTAs . If the trader you booked your holiday with goes bankrupt, you are protected by insolvency protection . This can be a fund, an insurance or any other mechanism in place in your EU country. This will refund any payments you may have made and will, if required, repatriate you if transport was included in your package or LTA."
+   ],
+   "gold_in_context": true,
+   "answer": "You are protected by insolvency protection, which can be a fund, insurance, or another mechanism in your EU country. This protection will refund any payments made and repatriate you if transport was included in the package or linked travel arrangement [package.txt#27].",
+   "citations": [
+    "package.txt#27"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 193,
+   "output_tokens": 55,
+   "generation_ms": 32776.5,
+   "model_load_ms": 34.0,
+   "cached": false,
+   "query_embed_ms": 2491.1,
+   "first_stage_ms": 66.8,
+   "rerank_ms": 47258.0
+  },
+  {
+   "id": 24,
+   "category": "detail",
+   "lang": "en",
+   "query": "Can a six-month commercial warranty remove my minimum two-year legal guarantee?",
+   "query_for_retrieval": "Can a six-month commercial warranty remove my minimum two-year legal guarantee?",
+   "gold": [
+    "guarantees.txt#4",
+    "guarantees.txt#7"
+   ],
+   "gold_expanded": [
+    "guarantees.txt#4",
+    "guarantees.txt#7"
+   ],
+   "gold_answer": "No. A commercial warranty cannot exclude or reduce the minimum two-year legal guarantee.",
+   "top10": [
+    [
+     "guarantees.txt#7",
+     0.9166
+    ],
+    [
+     "guarantees.txt#4",
+     0.9019
+    ],
+    [
+     "guarantees.txt#1",
+     0.4607
+    ],
+    [
+     "guarantees.txt#2",
+     0.1106
+    ],
+    [
+     "guarantees.txt#8",
+     0.1082
+    ],
+    [
+     "guarantees.txt#10",
+     0.0855
+    ],
+    [
+     "guarantees.txt#13",
+     0.0841
+    ],
+    [
+     "delivery.txt#11",
+     0.0424
+    ],
+    [
+     "guarantees.txt#9",
+     0.0251
+    ],
+    [
+     "guarantees.txt#20",
+     0.0174
+    ]
+   ],
+   "retrieved": [
+    "guarantees.txt#7",
+    "guarantees.txt#4",
+    "guarantees.txt#1"
+   ],
+   "context_ids": [
+    "guarantees.txt#4",
+    "guarantees.txt#7"
+   ],
+   "context": [
+    "Guarantees – Sample story. Carla bought a hairdryer with a 6-month commercial guarantee. When it broke after 8 months, she took it back to the shop. The shop assistant told her that her guarantee had run out and that she was not entitled to a refund. Carla pointed out that she had a full 2-year guarantee free of charge under EU consumer protection law, and that the seller's 6-month guarantee only offered additional services. The shop agreed to replace the hairdryer.",
+    "Guarantees – Commercial guarantees. Shops or producers might offer you an additional commercial guarantee (also known as a \" warranty \"). This can give you better protection but can never exclude or reduce your rights under the minimum 2-year guarantee . The conditions should be laid down clearly in the commercial guarantee statement . If they are less advantageous than any advertised conditions, the more advantageous ones apply. In particular, you may be offered a commercial guarantee of durability by a producer."
+   ],
+   "gold_in_context": true,
+   "answer": "No, a six-month commercial warranty cannot remove your minimum two-year legal guarantee because it can never exclude or reduce those rights [guarantees.txt#7]. In fact, if the commercial guarantee offers less advantageous conditions than the advertised ones, the more advantageous terms apply [guarantees.txt#7].",
+   "citations": [
+    "guarantees.txt#7"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 304,
+   "output_tokens": 64,
+   "generation_ms": 38006.6,
+   "model_load_ms": 18.1,
+   "cached": false,
+   "query_embed_ms": 2375.4,
+   "first_stage_ms": 66.5,
+   "rerank_ms": 37252.8
+  },
+  {
+   "id": 25,
+   "category": "crosslingual",
+   "lang": "lt",
+   "query": "Ar turiu įrodyti, kad prekės defektas egzistavo pristatymo metu, jei jis paaiškėjo praėjus šešiems mėnesiams nuo pristatymo?",
+   "query_for_retrieval": "Ar turiu įrodyti, kad prekės defektas egzistavo pristatymo metu, jei jis paaiškėjo praėjus šešiems mėnesiams nuo pristatymo?",
+   "gold": [
+    "guarantees.txt#2"
+   ],
+   "gold_expanded": [
+    "guarantees.txt#2"
+   ],
+   "gold_answer": "Ne. Jei defektas paaiškėja per vienus metus nuo pristatymo, laikoma, kad jis egzistavo pristatymo metu, nebent pardavėjas įrodo kitaip.",
+   "top10": [
+    [
+     "guarantees.txt#2",
+     0.8582
+    ],
+    [
+     "guarantees.txt#14",
+     0.1883
+    ],
+    [
+     "guarantees.txt#4",
+     0.0144
+    ],
+    [
+     "delivery.txt#10",
+     0.0039
+    ],
+    [
+     "delivery.txt#15",
+     0.0015
+    ],
+    [
+     "guarantees.txt#6",
+     0.001
+    ],
+    [
+     "disputes.txt#14",
+     0.0006
+    ],
+    [
+     "air.txt#12",
+     0.0005
+    ],
+    [
+     "returns.txt#5",
+     0.0003
+    ],
+    [
+     "air.txt#23",
+     0.0001
+    ]
+   ],
+   "retrieved": [
+    "guarantees.txt#2",
+    "guarantees.txt#14",
+    "guarantees.txt#4"
+   ],
+   "context_ids": [
+    "guarantees.txt#2"
+   ],
+   "context": [
+    "Guarantees – Legal guarantee. The 2-year guarantee period starts as soon as you receive your goods . If a defect becomes apparent within 1 year of delivery, you don't have to prove it existed at the time of delivery . It is assumed that it did unless the seller can prove otherwise. In some EU countries, this period of “reversed burden of proof” is 2 years."
+   ],
+   "gold_in_context": true,
+   "answer": "Jei defektas pasireiškė per pirmuosius metus nuo pristatimo, jums nereikia įrodyti, kad jis egzistavo pristatymo metu; tai yra sprendžiama, nebent pardavėjas galėtų įrodyti priešingai [guarantees.txt#2].",
+   "citations": [
+    "guarantees.txt#2"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 207,
+   "output_tokens": 69,
+   "generation_ms": 31524.0,
+   "model_load_ms": 21.8,
+   "cached": false,
+   "query_embed_ms": 3020.5,
+   "first_stage_ms": 17.1,
+   "rerank_ms": 44977.9
+  },
+  {
+   "id": 26,
+   "category": "keyword",
+   "lang": "en",
+   "query": "What is the shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees?",
+   "query_for_retrieval": "What is the shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees?",
+   "gold": [
+    "guarantees.txt#10"
+   ],
+   "gold_expanded": [
+    "guarantees.txt#10"
+   ],
+   "gold_answer": "One year; the shorter period must be agreed and made clear at purchase.",
+   "top10": [
+    [
+     "guarantees.txt#10",
+     0.9972
+    ],
+    [
+     "guarantees.txt#1",
+     0.3732
+    ],
+    [
+     "guarantees.txt#2",
+     0.2285
+    ],
+    [
+     "guarantees.txt#4",
+     0.1448
+    ],
+    [
+     "guarantees.txt#3",
+     0.125
+    ],
+    [
+     "returns.txt#1",
+     0.0316
+    ],
+    [
+     "delivery.txt#11",
+     0.0266
+    ],
+    [
+     "guarantees.txt#8",
+     0.0204
+    ],
+    [
+     "guarantees.txt#9",
+     0.0186
+    ],
+    [
+     "guarantees.txt#7",
+     0.0184
+    ]
+   ],
+   "retrieved": [
+    "guarantees.txt#10",
+    "guarantees.txt#1",
+    "guarantees.txt#2"
+   ],
+   "context_ids": [
+    "guarantees.txt#10"
+   ],
+   "context": [
+    "Guarantees – Second-hand goods. Second-hand goods that you buy from a professional seller are also covered by the minimum 2-year guarantee . In some EU countries, you can agree with the seller on a guarantee period of less than 2 years. However, it must be no shorter than 1 year. This should be made clear at the time of purchase."
+   ],
+   "gold_in_context": true,
+   "answer": "The shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees is 1 year [guarantees.txt#10].",
+   "citations": [
+    "guarantees.txt#10"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 184,
+   "output_tokens": 36,
+   "generation_ms": 21301.7,
+   "model_load_ms": 28.1,
+   "cached": false,
+   "query_embed_ms": 2763.8,
+   "first_stage_ms": 66.0,
+   "rerank_ms": 49901.8
+  },
+  {
+   "id": 27,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "I gave an app provider my personal information instead of paying money. Can I end the agreement if the app has a minor defect?",
+   "query_for_retrieval": "I gave an app provider my personal information instead of paying money. Can I end the agreement if the app has a minor defect?",
+   "gold": [
+    "guarantees.txt#18"
+   ],
+   "gold_expanded": [
+    "guarantees.txt#18"
+   ],
+   "gold_answer": "Yes, you may terminate even for a minor defect; the supplier should stop using your data and allow you to retrieve content you created.",
+   "top10": [
+    [
+     "guarantees.txt#18",
+     0.9487
+    ],
+    [
+     "guarantees.txt#12",
+     0.0191
+    ],
+    [
+     "guarantees.txt#14",
+     0.0022
+    ],
+    [
+     "guarantees.txt#15",
+     0.0018
+    ],
+    [
+     "guarantees.txt#20",
+     0.0016
+    ],
+    [
+     "guarantees.txt#5",
+     0.0005
+    ],
+    [
+     "package.txt#8",
+     0.0003
+    ],
+    [
+     "guarantees.txt#6",
+     0.0002
+    ],
+    [
+     "disputes.txt#12",
+     0.0001
+    ],
+    [
+     "guarantees.txt#19",
+     0.0001
+    ]
+   ],
+   "retrieved": [
+    "guarantees.txt#18",
+    "guarantees.txt#12",
+    "guarantees.txt#14"
+   ],
+   "context_ids": [
+    "guarantees.txt#18"
+   ],
+   "context": [
+    "Guarantees – Your data in exchange for content or service. If you gave the supplier your personal data in exchange for digital content or a service but it's not working as advertised, you have the right to terminate the contract, even if the defect is minor. The supplier should stop using your data once the contract is terminated , and give you the option to take back any content that you created (for example, if a social media platform like Facebook allows you to have an account in exchange for your personal data and photos, videos and posts, they should stop using them as soon as you have terminated the contract)."
+   ],
+   "gold_in_context": true,
+   "answer": "Yes, you have the right to terminate the contract even if the defect is minor because you provided your personal data in exchange for content or service rather than paying money [guarantees.txt#18]. Upon termination, the supplier must stop using your data and offer you the option to retrieve any content you created.",
+   "citations": [
+    "guarantees.txt#18"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 235,
+   "output_tokens": 65,
+   "generation_ms": 30154.7,
+   "model_load_ms": 15.6,
+   "cached": false,
+   "query_embed_ms": 2857.3,
+   "first_stage_ms": 85.6,
+   "rerank_ms": 42917.9
+  },
+  {
+   "id": 28,
+   "category": "near_duplicate",
+   "lang": "en",
+   "query": "Who pays the postage when I return a defective online purchase rather than simply changing my mind?",
+   "query_for_retrieval": "Who pays the postage when I return a defective online purchase rather than simply changing my mind?",
+   "gold": [
+    "returns.txt#5"
+   ],
+   "gold_expanded": [
+    "returns.txt#5"
+   ],
+   "gold_answer": "The trader pays the cost of returning a defective product.",
+   "top10": [
+    [
+     "returns.txt#5",
+     0.0861
+    ],
+    [
+     "returns.txt#2",
+     0.0401
+    ],
+    [
+     "delivery.txt#6",
+     0.0032
+    ],
+    [
+     "delivery.txt#11",
+     0.0011
+    ],
+    [
+     "returns.txt#4",
+     0.0007
+    ],
+    [
+     "delivery.txt#10",
+     0.0007
+    ],
+    [
+     "delivery.txt#4",
+     0.0004
+    ],
+    [
+     "disputes.txt#14",
+     0.0003
+    ],
+    [
+     "delivery.txt#15",
+     0.0002
+    ],
+    [
+     "guarantees.txt#5",
+     0.0002
+    ]
+   ],
+   "retrieved": [
+    "returns.txt#5",
+    "returns.txt#2",
+    "delivery.txt#6"
+   ],
+   "context_ids": [
+    "returns.txt#5"
+   ],
+   "context": [
+    "Returns – Cost of returning defective goods. The cost of returning a defective product is the responsibility of the trader. You can read more here about your consumer rights and legal and commercial guarantees ."
+   ],
+   "gold_in_context": true,
+   "answer": "The trader is responsible for the cost of returning a defective product, which includes postage. [returns.txt#5]",
+   "citations": [
+    "returns.txt#5"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 137,
+   "output_tokens": 24,
+   "generation_ms": 17151.5,
+   "model_load_ms": 25.7,
+   "cached": false,
+   "query_embed_ms": 2651.2,
+   "first_stage_ms": 89.1,
+   "rerank_ms": 42548.5
+  },
+  {
+   "id": 29,
+   "category": "ambiguous",
+   "lang": "en",
+   "query": "When does my 14-day cooling-off period start after an online purchase?",
+   "query_for_retrieval": "When does my 14-day cooling-off period start after an online purchase?",
+   "gold": [
+    "returns.txt#1"
+   ],
+   "gold_expanded": [
+    "returns.txt#1"
+   ],
+   "gold_answer": "It depends on what you bought: for goods, from delivery; for services, from the day after the contract was agreed.",
+   "top10": [
+    [
+     "returns.txt#1",
+     0.9448
+    ],
+    [
+     "returns.txt#3",
+     0.5275
+    ],
+    [
+     "returns.txt#2",
+     0.2807
+    ],
+    [
+     "delivery.txt#1",
+     0.0021
+    ],
+    [
+     "guarantees.txt#2",
+     0.0016
+    ],
+    [
+     "roaming.txt#21",
+     0.0014
+    ],
+    [
+     "guarantees.txt#14",
+     0.001
+    ],
+    [
+     "guarantees.txt#8",
+     0.0009
+    ],
+    [
+     "delivery.txt#11",
+     0.0008
+    ],
+    [
+     "air.txt#32",
+     0.0006
+    ]
+   ],
+   "retrieved": [
+    "returns.txt#1",
+    "returns.txt#3",
+    "returns.txt#2"
+   ],
+   "context_ids": [
+    "returns.txt#1"
+   ],
+   "context": [
+    "Returns – Right of withdrawal: a 14-day cooling-off period. If you buy a product or service online, by phone or from a seller at your doorstep (in legal terms a “distance contract” or “off-premises contract”) you have the right to withdraw. This means you can cancel the contract within 14 days without providing any justification (the \"cooling-off period\"). For goods this means 14 days from the date of delivery, for services 14 days after the day the contract was agreed. If the cooling-off period expires on a non-working day, your deadline is extended until the next working day. Some EU countries give you 30 days to cancel a contract concluded during unsolicited doorstep selling or commercial excursions."
+   ],
+   "gold_in_context": true,
+   "answer": "For goods purchased online, the 14-day cooling-off period starts from the date of delivery [returns.txt#1].",
+   "citations": [
+    "returns.txt#1"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 253,
+   "output_tokens": 26,
+   "generation_ms": 22953.2,
+   "model_load_ms": 16.3,
+   "cached": false,
+   "query_embed_ms": 2793.2,
+   "first_stage_ms": 87.9,
+   "rerank_ms": 46936.1
+  },
+  {
+   "id": 30,
+   "category": "multi_chunk",
+   "lang": "en",
+   "query": "My online order has no agreed delivery date and the seller misses both the normal deadline and a reasonable extension. What are my rights?",
+   "query_for_retrieval": "My online order has no agreed delivery date and the seller misses both the normal deadline and a reasonable extension. What are my rights?",
+   "gold": [
+    "delivery.txt#1",
+    "delivery.txt#12",
+    "delivery.txt#13"
+   ],
+   "gold_expanded": [
+    "delivery.txt#1",
+    "delivery.txt#12",
+    "delivery.txt#13"
+   ],
+   "gold_answer": "The normal deadline is 30 days; after giving a reasonable extension, if delivery still fails you can terminate the contract and receive reimbursement as soon as possible.",
+   "top10": [
+    [
+     "delivery.txt#13",
+     0.9287
+    ],
+    [
+     "delivery.txt#12",
+     0.565
+    ],
+    [
+     "returns.txt#1",
+     0.1833
+    ],
+    [
+     "guarantees.txt#1",
+     0.1522
+    ],
+    [
+     "delivery.txt#1",
+     0.1182
+    ],
+    [
+     "delivery.txt#15",
+     0.0751
+    ],
+    [
+     "delivery.txt#10",
+     0.0192
+    ],
+    [
+     "returns.txt#3",
+     0.0128
+    ],
+    [
+     "delivery.txt#14",
+     0.0044
+    ],
+    [
+     "delivery.txt#11",
+     0.0041
+    ]
+   ],
+   "retrieved": [
+    "delivery.txt#13",
+    "delivery.txt#12",
+    "returns.txt#1"
+   ],
+   "context_ids": [
+    "delivery.txt#1",
+    "delivery.txt#12",
+    "delivery.txt#13"
+   ],
+   "context": [
+    "Shipping and delivery. If you don't collect your purchase straight away or have ordered it for delivery at home the trader should deliver it to you within 30 days – unless you specifically agreed on a different delivery time.",
+    "Shipping and delivery – Missing delivery. If you don't receive your goods within 30 days , or within the agreed time, you should remind the trader giving them an additional, reasonable time limit to deliver. For example, if the trader has informed you that your delivery is delayed by a week because of problems with his suppliers you should consider giving him that extra week.",
+    "Shipping and delivery – Missing delivery. If the trader still doesn't deliver within the extended deadline then you're entitled to terminate your contract and be reimbursed as soon as possible. You don't have to give the trader extra time if they refuse to deliver or when an agreed delivery period is essential, for example, if you need the goods for a specific event, such as a dress for a wedding, and you have informed the trader of this in advance."
+   ],
+   "gold_in_context": true,
+   "answer": "You are entitled to terminate your contract and be reimbursed as soon as possible because you do not need extra time when there is no agreed delivery period or when an essential deadline has been missed [delivery.txt#13]. Additionally, if the trader fails to deliver within 30 days without a specific agreement, you should first remind them of their obligation to deliver by giving them a reasonable extension [delivery.txt#12].",
+   "citations": [
+    "delivery.txt#12",
+    "delivery.txt#13"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 333,
+   "output_tokens": 86,
+   "generation_ms": 41690.0,
+   "model_load_ms": 11.2,
+   "cached": false,
+   "query_embed_ms": 2674.3,
+   "first_stage_ms": 62.8,
+   "rerank_ms": 48820.5
+  },
+  {
+   "id": 31,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "The shop added gift wrapping through a box that was already ticked. Can I recover the extra charge?",
+   "query_for_retrieval": "The shop added gift wrapping through a box that was already ticked. Can I recover the extra charge?",
+   "gold": [
+    "delivery.txt#4"
+   ],
+   "gold_expanded": [
+    "delivery.txt#4"
+   ],
+   "gold_answer": "Yes. A pre-ticked box is not explicit consent and you are entitled to reimbursement of the extra payment.",
+   "top10": [
+    [
+     "delivery.txt#4",
+     0.7086
+    ],
+    [
+     "returns.txt#2",
+     0.0002
+    ],
+    [
+     "guarantees.txt#4",
+     0.0002
+    ],
+    [
+     "delivery.txt#15",
+     0.0002
+    ],
+    [
+     "delivery.txt#3",
+     0.0001
+    ],
+    [
+     "delivery.txt#10",
+     0.0001
+    ],
+    [
+     "returns.txt#5",
+     0.0001
+    ],
+    [
+     "package.txt#5",
+     0.0001
+    ],
+    [
+     "delivery.txt#13",
+     0.0001
+    ],
+    [
+     "returns.txt#3",
+     0.0001
+    ]
+   ],
+   "retrieved": [
+    "delivery.txt#4",
+    "returns.txt#2",
+    "guarantees.txt#4"
+   ],
+   "context_ids": [
+    "delivery.txt#4"
+   ],
+   "context": [
+    "Shipping and delivery – Delivery costs. You must give your explicit consent to any additional costs , for example if the trader wishes to offer you express delivery, or gift wrapping. Using a pre-ticked box on the trader's website does not constitute such consent and you would be entitled to reimbursement of any payment which has been collected in this way."
+   ],
+   "gold_in_context": true,
+   "answer": "Yes, you can recover the extra charge because using a pre-ticked box does not constitute explicit consent for additional costs like gift wrapping [delivery.txt#4].",
+   "citations": [
+    "delivery.txt#4"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 171,
+   "output_tokens": 33,
+   "generation_ms": 17985.2,
+   "model_load_ms": 16.4,
+   "cached": false,
+   "query_embed_ms": 2789.9,
+   "first_stage_ms": 79.0,
+   "rerank_ms": 47047.9
+  },
+  {
+   "id": 32,
+   "category": "crosslingual",
+   "lang": "lt",
+   "query": "Ar Europos sveikatos draudimo kortelė (EHIC) apmoka planinį gydymą kitoje ES šalyje?",
+   "query_for_retrieval": "Ar Europos sveikatos draudimo kortelė (EHIC) apmoka planinį gydymą kitoje ES šalyje?",
+   "gold": [
+    "healthcare.txt#9"
+   ],
+   "gold_expanded": [
+    "healthcare.txt#9"
+   ],
+   "gold_answer": "Ne. EHIC neapima planinio gydymo kitoje ES šalyje.",
+   "top10": [
+    [
+     "healthcare.txt#9",
+     0.9221
+    ],
+    [
+     "healthcare.txt#2",
+     0.5711
+    ],
+    [
+     "healthcare.txt#3",
+     0.3847
+    ],
+    [
+     "healthcare.txt#4",
+     0.3218
+    ],
+    [
+     "healthcare.txt#5",
+     0.1358
+    ],
+    [
+     "healthcare.txt#8",
+     0.1039
+    ],
+    [
+     "healthcare.txt#6",
+     0.0746
+    ],
+    [
+     "healthcare.txt#7",
+     0.0414
+    ],
+    [
+     "healthcare.txt#1",
+     0.0378
+    ],
+    [
+     "healthcare.txt#10",
+     0.0168
+    ]
+   ],
+   "retrieved": [
+    "healthcare.txt#9",
+    "healthcare.txt#2",
+    "healthcare.txt#3"
+   ],
+   "context_ids": [
+    "healthcare.txt#9"
+   ],
+   "context": [
+    "Health cover for temporary stays – Restrictions on the use of your European Health Insurance Card. Nationals from non-EU countries cannot use their EHIC for medical treatment in Denmark, Iceland, Liechtenstein, Norway and Switzerland, unless they are refugees residing in an EU member state or are covered as family members of an EU citizen; Your EHIC will not help you with rescue and repatriation - for transport home after falling seriously ill or after having an accident while visiting another EU country, you will need separate insurance cover ; Your EHIC does not cover private healthcare. You can only use it for healthcare from providers that are part of the public system ; Your EHIC does not cover planned treatment in another EU country."
+   ],
+   "gold_in_context": true,
+   "answer": "Nesvarbu, ar esate ES pilietis ar ne, Europos sveikatos draudimo kortelė (EHIC) neapmoka planuoto gydymo kitose ES šalyse [healthcare.txt#9].",
+   "citations": [
+    "healthcare.txt#9"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 258,
+   "output_tokens": 53,
+   "generation_ms": 28574.4,
+   "model_load_ms": 28.5,
+   "cached": false,
+   "query_embed_ms": 2980.1,
+   "first_stage_ms": 23.3,
+   "rerank_ms": 33521.6
+  },
+  {
+   "id": 33,
+   "category": "keyword",
+   "lang": "en",
+   "query": "Is there a fee for obtaining a European Health Insurance Card from my health insurer?",
+   "query_for_retrieval": "Is there a fee for obtaining a European Health Insurance Card from my health insurer?",
+   "gold": [
+    "healthcare.txt#5"
+   ],
+   "gold_expanded": [
+    "healthcare.txt#5"
+   ],
+   "gold_answer": "No. The EHIC should be issued free of charge by your health insurer.",
+   "top10": [
+    [
+     "healthcare.txt#5",
+     0.9658
+    ],
+    [
+     "healthcare.txt#6",
+     0.726
+    ],
+    [
+     "healthcare.txt#4",
+     0.0869
+    ],
+    [
+     "healthcare.txt#3",
+     0.0867
+    ],
+    [
+     "healthcare.txt#7",
+     0.0731
+    ],
+    [
+     "healthcare.txt#2",
+     0.0454
+    ],
+    [
+     "healthcare.txt#10",
+     0.0304
+    ],
+    [
+     "healthcare.txt#8",
+     0.0285
+    ],
+    [
+     "healthcare.txt#9",
+     0.0178
+    ],
+    [
+     "healthcare.txt#1",
+     0.002
+    ]
+   ],
+   "retrieved": [
+    "healthcare.txt#5",
+    "healthcare.txt#6",
+    "healthcare.txt#4"
+   ],
+   "context_ids": [
+    "healthcare.txt#5"
+   ],
+   "context": [
+    "Health cover for temporary stays – Applying for the European Health Insurance Card (EHIC). You should not have to pay anything for your EHIC . You should get it for free from your health insurer before leaving home ."
+   ],
+   "gold_in_context": true,
+   "answer": "No, you should not have to pay anything for your EHIC as you can get it for free from your health insurer. [healthcare.txt#5]",
+   "citations": [
+    "healthcare.txt#5"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 142,
+   "output_tokens": 33,
+   "generation_ms": 17669.9,
+   "model_load_ms": 13.9,
+   "cached": false,
+   "query_embed_ms": 2937.6,
+   "first_stage_ms": 273.5,
+   "rerank_ms": 35336.4
+  },
+  {
+   "id": 34,
+   "category": "identifier",
+   "lang": "en",
+   "query": "What is the automatic additional roaming consumption cut-off limit if I have not chosen another limit?",
+   "query_for_retrieval": "What is the automatic additional roaming consumption cut-off limit if I have not chosen another limit?",
+   "gold": [
+    "roaming.txt#23"
+   ],
+   "gold_expanded": [
+    "roaming.txt#23"
+   ],
+   "gold_answer": "EUR 50; the provider informs you that roaming cannot continue unless you choose to continue.",
+   "top10": [
+    [
+     "roaming.txt#23",
+     0.9861
+    ],
+    [
+     "roaming.txt#16",
+     0.0853
+    ],
+    [
+     "roaming.txt#22",
+     0.072
+    ],
+    [
+     "roaming.txt#18",
+     0.0208
+    ],
+    [
+     "roaming.txt#10",
+     0.0195
+    ],
+    [
+     "roaming.txt#11",
+     0.0156
+    ],
+    [
+     "roaming.txt#17",
+     0.0144
+    ],
+    [
+     "roaming.txt#15",
+     0.0112
+    ],
+    [
+     "roaming.txt#12",
+     0.0107
+    ],
+    [
+     "roaming.txt#14",
+     0.0094
+    ]
+   ],
+   "retrieved": [
+    "roaming.txt#23",
+    "roaming.txt#16",
+    "roaming.txt#22"
+   ],
+   "context_ids": [
+    "roaming.txt#23"
+   ],
+   "context": [
+    "Mobile roaming – Monitoring roaming use. Your mobile provider must automatically apply a cut-off limit when you roam. This means that when you reach a total consumption of an additional €50, or any other limit you choose, your mobile provider will inform you that you can no longer use roaming services. You have the option of informing your provider that you wish to continue using roaming, even if you will be charged additionally."
+   ],
+   "gold_in_context": true,
+   "answer": "The automatic additional roaming consumption cut-off limit is €50 unless you choose a different limit. [roaming.txt#23]",
+   "citations": [
+    "roaming.txt#23"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 185,
+   "output_tokens": 28,
+   "generation_ms": 20575.6,
+   "model_load_ms": 10.3,
+   "cached": false,
+   "query_embed_ms": 2570.3,
+   "first_stage_ms": 74.8,
+   "rerank_ms": 46936.6
+  },
+  {
+   "id": 35,
+   "category": "near_duplicate",
+   "lang": "en",
+   "query": "Does roam like at home apply when my phone connects to a satellite network on a ship?",
+   "query_for_retrieval": "Does roam like at home apply when my phone connects to a satellite network on a ship?",
+   "gold": [
+    "roaming.txt#25"
+   ],
+   "gold_expanded": [
+    "roaming.txt#25"
+   ],
+   "gold_answer": "No. EU roaming rules do not apply to satellite-based services; non-regulated charges without price caps may apply.",
+   "top10": [
+    [
+     "roaming.txt#25",
+     0.9742
+    ],
+    [
+     "roaming.txt#1",
+     0.1611
+    ],
+    [
+     "roaming.txt#26",
+     0.1152
+    ],
+    [
+     "roaming.txt#6",
+     0.0351
+    ],
+    [
+     "roaming.txt#21",
+     0.0111
+    ],
+    [
+     "roaming.txt#5",
+     0.0095
+    ],
+    [
+     "roaming.txt#24",
+     0.0074
+    ],
+    [
+     "roaming.txt#8",
+     0.0059
+    ],
+    [
+     "roaming.txt#2",
+     0.0058
+    ],
+    [
+     "roaming.txt#4",
+     0.0057
+    ]
+   ],
+   "retrieved": [
+    "roaming.txt#25",
+    "roaming.txt#1",
+    "roaming.txt#26"
+   ],
+   "context_ids": [
+    "roaming.txt#25"
+   ],
+   "context": [
+    "Mobile roaming – Can I roam while travelling by ship or plane?. Yes, but be careful . You should not be charged extra to use your mobile phone when you travel by ship or plane, as long as you are connected to a terrestrial (land-based) mobile network, e.g. in a harbour, on a river, in the airport. But if mobile services are provided via satellite systems , EU rules no longer apply and you will be charged for non-regulated roaming services ( no price caps ). To avoid extra costs, deactivate roaming on your device or activate flight mode while on board."
+   ],
+   "gold_in_context": true,
+   "answer": "No, EU rules and the \"like at home\" pricing do not apply when mobile services are provided via satellite systems on a ship, as you will be charged for non-regulated roaming services without price caps [roaming.txt#25]. To avoid these extra costs, you should deactivate roaming or activate flight mode while on board.",
+   "citations": [
+    "roaming.txt#25"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 220,
+   "output_tokens": 68,
+   "generation_ms": 30151.3,
+   "model_load_ms": 31.8,
+   "cached": false,
+   "query_embed_ms": 2454.6,
+   "first_stage_ms": 61.4,
+   "rerank_ms": 32432.1
+  },
+  {
+   "id": 36,
+   "category": "crosslingual",
+   "lang": "lt",
+   "query": "Į kurios šalies Europos vartotojų centrą (ECC) turiu kreiptis, jei pirkau prekę iš pardavėjo kitoje ES valstybėje?",
+   "query_for_retrieval": "Į kurios šalies Europos vartotojų centrą (ECC) turiu kreiptis, jei pirkau prekę iš pardavėjo kitoje ES valstybėje?",
+   "gold": [
+    "disputes.txt#8"
+   ],
+   "gold_expanded": [
+    "disputes.txt#8"
+   ],
+   "gold_answer": "Į savo šalies Europos vartotojų centrą, o ne į šalies, kurioje įsikūręs pardavėjas, centrą.",
+   "top10": [
+    [
+     "disputes.txt#8",
+     0.9721
+    ],
+    [
+     "disputes.txt#10",
+     0.7069
+    ],
+    [
+     "disputes.txt#7",
+     0.5508
+    ],
+    [
+     "disputes.txt#11",
+     0.3752
+    ],
+    [
+     "returns.txt#7",
+     0.2796
+    ],
+    [
+     "disputes.txt#9",
+     0.2745
+    ],
+    [
+     "guarantees.txt#22",
+     0.2512
+    ],
+    [
+     "disputes.txt#15",
+     0.199
+    ],
+    [
+     "delivery.txt#3",
+     0.0038
+    ],
+    [
+     "returns.txt#8",
+     0.0017
+    ]
+   ],
+   "retrieved": [
+    "disputes.txt#8",
+    "disputes.txt#10",
+    "disputes.txt#7"
+   ],
+   "context_ids": [
+    "disputes.txt#8"
+   ],
+   "context": [
+    "Consumer dispute resolution – Contact the European Consumer Centre. You can also contact the European Consumer Centre (ECC) in your country (not in the country where the trader is based). European Consumer Centres exist in all EU countries as well as Norway and Iceland."
+   ],
+   "gold_in_context": true,
+   "answer": "Jei pirkote prekę iš pardavėjo kitoje ES valstybėje, turėtumėte kreiptis į Europos vartotojų centrą (ECC) savo šalyje, o ne to šalies centre, kurioje yra pardavėjas [disputes.txt#8].",
+   "citations": [
+    "disputes.txt#8"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 177,
+   "output_tokens": 69,
+   "generation_ms": 29075.9,
+   "model_load_ms": 10.1,
+   "cached": false,
+   "query_embed_ms": 3021.0,
+   "first_stage_ms": 111.5,
+   "rerank_ms": 38530.0
+  },
+  {
+   "id": 37,
+   "category": "keyword",
+   "lang": "en",
+   "query": "Within how many days should an alternative dispute resolution (ADR) body reach an outcome?",
+   "query_for_retrieval": "Within how many days should an alternative dispute resolution (ADR) body reach an outcome?",
+   "gold": [
+    "disputes.txt#5"
+   ],
+   "gold_expanded": [
+    "disputes.txt#5"
+   ],
+   "gold_answer": "Within 90 days.",
+   "top10": [
+    [
+     "disputes.txt#5",
+     0.9934
+    ],
+    [
+     "package.txt#8",
+     0.0101
+    ],
+    [
+     "disputes.txt#4",
+     0.0046
+    ],
+    [
+     "air.txt#60",
+     0.0042
+    ],
+    [
+     "air.txt#23",
+     0.0038
+    ],
+    [
+     "delivery.txt#12",
+     0.0034
+    ],
+    [
+     "disputes.txt#7",
+     0.0028
+    ],
+    [
+     "disputes.txt#6",
+     0.0024
+    ],
+    [
+     "disputes.txt#2",
+     0.0024
+    ],
+    [
+     "disputes.txt#13",
+     0.0023
+    ]
+   ],
+   "retrieved": [
+    "disputes.txt#5",
+    "package.txt#8",
+    "disputes.txt#4"
+   ],
+   "context_ids": [
+    "disputes.txt#5"
+   ],
+   "context": [
+    "Consumer dispute resolution – 1. The trader is in your country. You can contact an alternative dispute resolution service in your country. Each EU country has a neutral, out-of-court alternative dispute resolution (ADR) body that has been set up in order to: help you find a solution to your dispute over a purchase or contract; propose a solution, or perhaps impose one; help you at a low cost; reach an outcome within 90 days."
+   ],
+   "gold_in_context": true,
+   "answer": "An alternative dispute resolution (ADR) body should reach an outcome within 90 days [disputes.txt#5].",
+   "citations": [
+    "disputes.txt#5"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 192,
+   "output_tokens": 26,
+   "generation_ms": 19718.9,
+   "model_load_ms": 12.0,
+   "cached": false,
+   "query_embed_ms": 2731.8,
+   "first_stage_ms": 71.6,
+   "rerank_ms": 40168.3
+  },
+  {
+   "id": 38,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "How much compensation can I claim if my checked luggage is stolen from a hotel room?",
+   "query_for_retrieval": "How much compensation can I claim if my checked luggage is stolen from a hotel room?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "air.txt#20",
+     0.703
+    ],
+    [
+     "rail.txt#44",
+     0.1589
+    ],
+    [
+     "rail.txt#45",
+     0.0288
+    ],
+    [
+     "bus.txt#18",
+     0.0105
+    ],
+    [
+     "rail.txt#42",
+     0.0096
+    ],
+    [
+     "air.txt#22",
+     0.0089
+    ],
+    [
+     "bus.txt#20",
+     0.0071
+    ],
+    [
+     "air.txt#23",
+     0.0044
+    ],
+    [
+     "air.txt#36",
+     0.003
+    ],
+    [
+     "bus.txt#19",
+     0.003
+    ]
+   ],
+   "retrieved": [
+    "air.txt#20",
+    "rail.txt#44",
+    "rail.txt#45"
+   ],
+   "context_ids": [
+    "air.txt#20",
+    "rail.txt#44",
+    "rail.txt#45"
+   ],
+   "context": [
+    "Air passenger rights – Checked-in luggage. If your checked-in luggage is lost, damaged or delayed, the airline is liable and you're entitled to compensation up to an amount of approximately € 1 300. However if the damage was caused by an inherent defect in the baggage itself, you're not entitled to any compensation .",
+    "Rail passenger rights – Compensation amounts. Up to €1,200 per piece of registered luggage if you can prove the value of its contents; €300 per piece of registered luggage if you can't prove the value of its contents.",
+    "Rail passenger rights – Compensation amounts. If you have been injured in a train accident, or you are a dependant of a victim of a fatal train accident, you are entitled to compensation of up to a maximum amount of €1,400 for lost or damaged hand luggage (this also applies to any animals you may have brought with you)."
+   ],
+   "gold_in_context": null,
+   "answer": "The provided documents do not specify compensation amounts for luggage stolen from a hotel room. [air.txt#20], [rail.txt#44], and [rail.txt#45] only cover lost, damaged, or delayed checked-in luggage on flights and registered train luggage, as well as injury compensation in train accidents.",
+   "citations": [
+    "air.txt#20",
+    "rail.txt#44",
+    "rail.txt#45"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 303,
+   "output_tokens": 66,
+   "generation_ms": 33580.2,
+   "model_load_ms": 13.9,
+   "cached": true,
+   "query_embed_ms": 2444.6,
+   "first_stage_ms": 47.1,
+   "rerank_ms": 35704.7
+  },
+  {
+   "id": 39,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "What is the exact monthly price of a Lithuanian mobile operator’s unlimited data plan?",
+   "query_for_retrieval": "What is the exact monthly price of a Lithuanian mobile operator’s unlimited data plan?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "roaming.txt#17",
+     0.0838
+    ],
+    [
+     "roaming.txt#19",
+     0.0144
+    ],
+    [
+     "roaming.txt#18",
+     0.0132
+    ],
+    [
+     "roaming.txt#10",
+     0.008
+    ],
+    [
+     "roaming.txt#11",
+     0.0055
+    ],
+    [
+     "roaming.txt#15",
+     0.005
+    ],
+    [
+     "roaming.txt#22",
+     0.0041
+    ],
+    [
+     "roaming.txt#16",
+     0.0026
+    ],
+    [
+     "roaming.txt#12",
+     0.0018
+    ],
+    [
+     "roaming.txt#13",
+     0.0015
+    ]
+   ],
+   "retrieved": [
+    "roaming.txt#17",
+    "roaming.txt#19",
+    "roaming.txt#18"
+   ],
+   "context_ids": [
+    "roaming.txt#17",
+    "roaming.txt#19",
+    "roaming.txt#18"
+   ],
+   "context": [
+    "Mobile roaming – My contract includes unlimited data. If you have a mobile phone contract where you pay a fixed monthly fee and it includes bundled services with unlimited data , your mobile operator may limit the amount of data you can use while roaming. The exact amount will depend on how much you pay for your mobile contract. The volume of data must be at least twice the amount obtained by dividing the price of your mobile contract (excluding VAT) by the wholesale data roaming cap (€1.30 + VAT in 2025).",
+    "Mobile roaming – Sample story. Paulina in Luxembourg pays €13 (excluding VAT) for her mobile phone contract, which includes unlimited calls, text messages (SMS) and data. When she uses her mobile phone on holiday in Italy, she gets unlimited calls and SMS and at least 20 GB of data. The data volume is calculated the following way: 2 x (€13 / €1.30) = 20.",
+    "Mobile roaming – My contract includes unlimited data. Your operator must tell you how much data is in your roaming allowance. If you go over your allowance while roaming, you will be charged extra. However, this surcharge cannot be higher than the wholesale data cap (€1.30 / GB + VAT in 2025)."
+   ],
+   "gold_in_context": null,
+   "answer": "Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": true,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 387,
+   "output_tokens": 6,
+   "generation_ms": 23428.4,
+   "model_load_ms": 16.0,
+   "cached": true,
+   "query_embed_ms": 2556.6,
+   "first_stage_ms": 60.6,
+   "rerank_ms": 24353.4
+  },
+  {
+   "id": 40,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "How many days does the Lithuanian health insurer take to issue an EHIC?",
+   "query_for_retrieval": "How many days does the Lithuanian health insurer take to issue an EHIC?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "healthcare.txt#9",
+     0.0076
+    ],
+    [
+     "healthcare.txt#4",
+     0.0047
+    ],
+    [
+     "healthcare.txt#5",
+     0.0032
+    ],
+    [
+     "healthcare.txt#2",
+     0.0016
+    ],
+    [
+     "healthcare.txt#7",
+     0.0016
+    ],
+    [
+     "healthcare.txt#6",
+     0.0013
+    ],
+    [
+     "healthcare.txt#8",
+     0.0013
+    ],
+    [
+     "healthcare.txt#3",
+     0.0007
+    ],
+    [
+     "air.txt#23",
+     0.0006
+    ],
+    [
+     "rail.txt#46",
+     0.0004
+    ]
+   ],
+   "retrieved": [
+    "healthcare.txt#9",
+    "healthcare.txt#4",
+    "healthcare.txt#5"
+   ],
+   "context_ids": [
+    "healthcare.txt#9",
+    "healthcare.txt#4",
+    "healthcare.txt#5"
+   ],
+   "context": [
+    "Health cover for temporary stays – Restrictions on the use of your European Health Insurance Card. Nationals from non-EU countries cannot use their EHIC for medical treatment in Denmark, Iceland, Liechtenstein, Norway and Switzerland, unless they are refugees residing in an EU member state or are covered as family members of an EU citizen; Your EHIC will not help you with rescue and repatriation - for transport home after falling seriously ill or after having an accident while visiting another EU country, you will need separate insurance cover ; Your EHIC does not cover private healthcare. You can only use it for healthcare from providers that are part of the public system ; Your EHIC does not cover planned treatment in another EU country.",
+    "Health cover for temporary stays – Applying for the European Health Insurance Card (EHIC). In some countries the European Health Insurance Card (EHIC) is issued together with the national health card. In other countries, you need to apply for it.",
+    "Health cover for temporary stays – Applying for the European Health Insurance Card (EHIC). You should not have to pay anything for your EHIC . You should get it for free from your health insurer before leaving home ."
+   ],
+   "gold_in_context": null,
+   "answer": "Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": true,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 351,
+   "output_tokens": 6,
+   "generation_ms": 23155.0,
+   "model_load_ms": 27.6,
+   "cached": true,
+   "query_embed_ms": 2480.2,
+   "first_stage_ms": 16.6,
+   "rerank_ms": 41181.8
+  },
+  {
+   "id": 41,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "How much will my travel insurer reimburse me if I cancel my holiday because my dog becomes ill?",
+   "query_for_retrieval": "How much will my travel insurer reimburse me if I cancel my holiday because my dog becomes ill?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "package.txt#14",
+     0.0095
+    ],
+    [
+     "air.txt#22",
+     0.0014
+    ],
+    [
+     "healthcare.txt#1",
+     0.001
+    ],
+    [
+     "package.txt#13",
+     0.0009
+    ],
+    [
+     "rail.txt#13",
+     0.0005
+    ],
+    [
+     "air.txt#31",
+     0.0005
+    ],
+    [
+     "package.txt#18",
+     0.0005
+    ],
+    [
+     "package.txt#27",
+     0.0005
+    ],
+    [
+     "package.txt#1",
+     0.0005
+    ],
+    [
+     "package.txt#12",
+     0.0004
+    ]
+   ],
+   "retrieved": [
+    "package.txt#14",
+    "air.txt#22",
+    "healthcare.txt#1"
+   ],
+   "context_ids": [
+    "package.txt#14",
+    "air.txt#22",
+    "healthcare.txt#1"
+   ],
+   "context": [
+    "Package travel – Package travel - changes to or termination of the contract. Cancellation in exceptional circumstances : If a natural disaster occurs or if there are serious security problems at your holiday destination that are likely to affect the package, the organiser may cancel the package. As a traveller, you are also free to cancel your package free of charge for the same reasons. In these cases, you are entitled to a full refund of any payments you've made but you are not entitled to additional compensation.",
+    "Air passenger rights – Travel insurance. To ensure you have sufficient coverage when travelling with expensive items it's advisable to take out private insurance. If you do not wish to do so you can for a fee request a higher compensation limit (in excess of € 1 300) from the airline you are travelling with. This must be done in advance and at the latest when you check-in.",
+    "Health cover for temporary stays. As an EU citizen, if you unexpectedly fall ill during a temporary stay in another EU country - whether on holiday, a business trip or studying abroad - you are entitled to any medical treatment that can't wait until you get home. You have the same rights to health care as people insured in the country you are staying in ."
+   ],
+   "gold_in_context": null,
+   "answer": "Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": true,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 366,
+   "output_tokens": 6,
+   "generation_ms": 24112.4,
+   "model_load_ms": 25.9,
+   "cached": true,
+   "query_embed_ms": 2642.1,
+   "first_stage_ms": 11.3,
+   "rerank_ms": 42880.4
+  }
+ ]
+}

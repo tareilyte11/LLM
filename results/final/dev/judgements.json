@@ -1,0 +1,295 @@
+{
+ "judge_model": "qwen3:8b",
+ "judge_options": {
+  "temperature": 0,
+  "num_predict": 150
+ },
+ "prompt": "You grade answers of a question-answering system about EU consumer and passenger rights.\nCompare the SYSTEM ANSWER with the REFERENCE ANSWER written by a human expert.\n\nLabels:\n- correct: gives the key facts of the reference (numbers, yes/no, conditions that change the answer) and nothing that contradicts it.\n- partial: the main point is right, but an essential number or condition is missing, or there is a minor error.\n- incorrect: wrong, contradicts the reference, says the information is not available, or does not answer the question.\n\nThe answer may be in another language than the reference; that is fine. Ignore citation brackets such as [air.txt#4].\nExtra correct details are fine. For questions whose reference says \"it depends\", the answer must name the cases or ask which case applies.\n\nQUESTION: {question}\nREFERENCE ANSWER: {gold}\nSYSTEM ANSWER: {answer}\n\nReply with JSON only: {{\"label\": \"correct\" | \"partial\" | \"incorrect\", \"reason\": \"<one short sentence>\"}}",
+ "runs": {
+  "V0": {
+   "1": {
+    "label": "incorrect",
+    "reason": "The system answer contradicts the reference by stating the documents do not specify a percentage, while the reference clearly states 25% for a 90-minute delay.",
+    "source": "llm"
+   },
+   "2": {
+    "label": "correct",
+    "reason": "The system answer correctly states that calls are charged at domestic rates within the EU and aligns with the reference answer.",
+    "source": "llm"
+   },
+   "3": {
+    "label": "correct",
+    "reason": "The system answer correctly states the EHIC does not cover rescue and mentions the need for separate insurance, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "4": {
+    "label": "correct",
+    "reason": "The system correctly identifies that the reference answer applies to flights of 1,500 km or less with a 3-hour delay, which matches the reference.",
+    "source": "llm"
+   },
+   "5": {
+    "label": "correct",
+    "reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold from the reference.",
+    "source": "llm"
+   },
+   "6": {
+    "label": "incorrect",
+    "reason": "The system answer contradicts the reference by stating the cooling-off period applies to concert tickets.",
+    "source": "llm"
+   },
+   "7": {
+    "label": "correct",
+    "reason": "The SYSTEM ANSWER correctly states the 3-month time limit for complaining to a coach company, matching the REFERENCE ANSWER.",
+    "source": "llm"
+   },
+   "8": {
+    "label": "partial",
+    "reason": "The answer correctly mentions some cases but misses key details about re-routing and the conditions for refunds in different transport types.",
+    "source": "llm"
+   },
+   "9": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "10": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "11": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   }
+  },
+  "V1": {
+   "1": {
+    "label": "correct",
+    "reason": "The system answer correctly states that the specific percentage for a 90-minute delay is not specified in the provided texts.",
+    "source": "llm"
+   },
+   "2": {
+    "label": "correct",
+    "reason": "The system answer correctly states that calls are charged at domestic rates within the EU and aligns with the reference answer.",
+    "source": "llm"
+   },
+   "3": {
+    "label": "correct",
+    "reason": "The system answer correctly states the EHIC does not cover rescue and mentions the need for separate insurance, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "4": {
+    "label": "correct",
+    "reason": "The system correctly identifies that the reference answer applies to flights of 1,500 km or less with a 3-hour delay, which matches the reference.",
+    "source": "llm"
+   },
+   "5": {
+    "label": "correct",
+    "reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold from the reference.",
+    "source": "llm"
+   },
+   "6": {
+    "label": "incorrect",
+    "reason": "The system answer contradicts the reference by stating the cooling-off period applies to concert tickets.",
+    "source": "llm"
+   },
+   "7": {
+    "label": "correct",
+    "reason": "The SYSTEM ANSWER correctly states the 3-month time limit for complaining to a coach company, matching the REFERENCE ANSWER.",
+    "source": "llm"
+   },
+   "8": {
+    "label": "partial",
+    "reason": "The answer correctly mentions some cases but misses key details about re-routing and the conditions for refunds in different transport types.",
+    "source": "llm"
+   },
+   "9": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "10": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "11": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   }
+  },
+  "V2": {
+   "1": {
+    "label": "partial",
+    "reason": "The system answer incorrectly states the delay exceeds two hours when the reference specifies 90 minutes (1.5 hours) falls under the 25% compensation.",
+    "source": "llm"
+   },
+   "2": {
+    "label": "correct",
+    "reason": "The system answer correctly states that calls within the EU are charged at domestic rates and provides an example consistent with the reference.",
+    "source": "llm"
+   },
+   "3": {
+    "label": "correct",
+    "reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "4": {
+    "label": "wrong_refusal",
+    "reason": "rule: refused although the corpus answers it",
+    "source": "rule"
+   },
+   "5": {
+    "label": "correct",
+    "reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold as in the reference.",
+    "source": "llm"
+   },
+   "6": {
+    "label": "correct",
+    "reason": "The system answer correctly states that the 14-day cooling-off period does not apply to concert tickets and explains the exclusion.",
+    "source": "llm"
+   },
+   "7": {
+    "label": "correct",
+    "reason": "The system answer correctly states the 3-month time limit for complaining to the coach company and mentions the option to complain to a national authority if needed.",
+    "source": "llm"
+   },
+   "8": {
+    "label": "partial",
+    "reason": "The answer only covers specific cases and misses the general dependency on trip type mentioned in the reference.",
+    "source": "llm"
+   },
+   "9": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "10": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "11": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   }
+  },
+  "V3": {
+   "1": {
+    "label": "incorrect",
+    "reason": "The system answer contradicts the reference by stating the documents do not specify a monetary share, while the reference clearly states 25% for a 90-minute delay.",
+    "source": "llm"
+   },
+   "2": {
+    "label": "correct",
+    "reason": "The system answer correctly states that calls are charged at domestic rates in another EU country, matching the reference answer.",
+    "source": "llm"
+   },
+   "3": {
+    "label": "correct",
+    "reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "4": {
+    "label": "wrong_refusal",
+    "reason": "rule: refused although the corpus answers it",
+    "source": "rule"
+   },
+   "5": {
+    "label": "correct",
+    "reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold as in the reference.",
+    "source": "llm"
+   },
+   "6": {
+    "label": "correct",
+    "reason": "The system answer correctly states that the 14-day cooling-off period does not apply to concert tickets.",
+    "source": "llm"
+   },
+   "7": {
+    "label": "correct",
+    "reason": "The system answer correctly states the 3-month time limit for complaining and mentions the option to complain to a national authority, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "8": {
+    "label": "partial",
+    "reason": "The answer misses the 14-day refund period for long-distance buses and the package cancellation compensation.",
+    "source": "llm"
+   },
+   "9": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "10": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "11": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   }
+  },
+  "V4": {
+   "1": {
+    "label": "incorrect",
+    "reason": "The system answer incorrectly states that a 90-minute delay qualifies for 50% compensation, while the reference specifies 25% for delays between 1 and 2 hours.",
+    "source": "llm"
+   },
+   "2": {
+    "label": "correct",
+    "reason": "The system answer correctly states that calls within the EU are charged at domestic rates, matching the reference answer.",
+    "source": "llm"
+   },
+   "3": {
+    "label": "correct",
+    "reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "4": {
+    "label": "wrong_refusal",
+    "reason": "rule: refused although the corpus answers it",
+    "source": "rule"
+   },
+   "5": {
+    "label": "correct",
+    "reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold as in the reference.",
+    "source": "llm"
+   },
+   "6": {
+    "label": "correct",
+    "reason": "The system answer correctly states that the 14-day cooling-off period does not apply to concert tickets.",
+    "source": "llm"
+   },
+   "7": {
+    "label": "correct",
+    "reason": "The system answer correctly states the 3-month period for complaining and the process, aligning with the reference answer.",
+    "source": "llm"
+   },
+   "8": {
+    "label": "partial",
+    "reason": "The answer misses key cases like long-distance bus and package tours, and does not mention the 30-day or 14-day refund periods.",
+    "source": "llm"
+   },
+   "9": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "10": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   },
+   "11": {
+    "label": "correct_refusal",
+    "reason": "rule: no answer in the corpus",
+    "source": "rule"
+   }
+  }
+ }
+}

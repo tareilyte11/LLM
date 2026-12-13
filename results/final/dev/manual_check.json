@@ -1,0 +1,305 @@
+{
+ "instructions": "Set 'manual' to correct, partial or incorrect for each entry, using the same rubric as the judge prompt in judgements.json.",
+ "entries": [
+  {
+   "run": "V0",
+   "id": 2,
+   "query": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "gold_answer": "No. Calls, texts and data in another EU country are charged at domestic rates ('roam like at home').",
+   "answer": "No, your phone bill will not increase because calls to mobile and fixed phones are charged at domestic rates while traveling within the EU [roaming.txt#1]. You are considered to be roaming if you spend more time at home than abroad, which means you pay domestic prices for your calls [roaming.txt#6].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that calls are charged at domestic rates within the EU and aligns with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 3,
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "answer": "No, your EU health card will not pay for the rescue because search and rescue costs are not covered by it [healthcare.txt#10]. You may have to pay for the treatment upfront and claim reimbursement later if you do not have a European Health Insurance Card or cannot use it [healthcare.txt#3].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the EHIC does not cover rescue and mentions the need for separate insurance, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 4,
+   "query": "How much compensation for arriving 4 hours late on a 1 200 km flight?",
+   "gold_answer": "250 EUR (flights of 1 500 km or less, delay at arrival of 3 hours or more).",
+   "answer": "The provided passages do not contain information regarding the specific compensation amount for a 1,200 km flight. [air.txt#36] only lists compensation amounts for flights longer than 3,500 km.",
+   "judge": "correct",
+   "judge_reason": "The system correctly identifies that the reference answer applies to flights of 1,500 km or less with a 3-hour delay, which matches the reference.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 5,
+   "query": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "gold_answer": "Per item (a 'goods item' with the same commodity code and origin), not per parcel; it applies to orders up to EUR 150 from outside the EU.",
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, where an item is defined as a product sharing the same commodity code and country of origin [delivery.txt#7]. This duty applies to orders up to EUR 150 imported into the EU from outside the EU [delivery.txt#5].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold from the reference.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 6,
+   "query": "Can I cancel a concert ticket I bought online within 14 days?",
+   "gold_answer": "No. The 14-day cooling-off period does not apply to concert tickets.",
+   "answer": "Yes, you can cancel a concert ticket bought online within 14 days because it falls under the exceptions where the cooling-off period does not apply to plane and train tickets, as well as concert tickets [returns.txt#3]. However, this right to withdraw applies specifically to distance contracts like online purchases [returns.txt#1], meaning you can cancel without justification if the contract was concluded in that manner.",
+   "judge": "incorrect",
+   "judge_reason": "The system answer contradicts the reference by stating the cooling-off period applies to concert tickets.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 7,
+   "query": "How long do I have to complain to a coach company?",
+   "gold_answer": "Within 3 months of the scheduled service; the company must react within 1 month and give a final reply within 3 months.",
+   "answer": "You must make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred [bus.txt#4].",
+   "judge": "correct",
+   "judge_reason": "The SYSTEM ANSWER correctly states the 3-month time limit for complaining to a coach company, matching the REFERENCE ANSWER.",
+   "manual": null
+  },
+  {
+   "run": "V0",
+   "id": 8,
+   "query": "Can I get my money back if my trip is cancelled?",
+   "gold_answer": "It depends on the type of trip. Flight: choice of reimbursement, re-routing or return. Train (arriving over 60 minutes late): refund within 30 days or re-routing. Long-distance bus: reimbursement within 14 days or re-routing. Package cancelled by the organiser: refund and, where appropriate, compensation. A good answer names the cases or asks which type of trip.",
+   "answer": "Yes, you can get your money back if your flight or package is cancelled due to reasons such as exceptional circumstances like natural disasters or serious security problems [air.txt#30][package.txt#14]. However, you are not entitled to additional compensation in these cases [package.txt#14].",
+   "judge": "partial",
+   "judge_reason": "The answer correctly mentions some cases but misses key details about re-routing and the conditions for refunds in different transport types.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 1,
+   "query": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "gold_answer": "25% of the ticket price, because the delay is between 1 and 2 hours (50% from 2 hours).",
+   "answer": "The provided passages do not specify a monetary share or percentage of the fare that can be claimed for a 90-minute delay; they only state that compensation must be paid within one month and list conditions under which no compensation is due. [rail.txt#23][rail.txt#27]",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that the specific percentage for a 90-minute delay is not specified in the provided texts.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 2,
+   "query": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "gold_answer": "No. Calls, texts and data in another EU country are charged at domestic rates ('roam like at home').",
+   "answer": "No, your phone bill will not increase because calls to mobile and fixed phones are charged at domestic rates while traveling within the EU [roaming.txt#1]. You are considered to be roaming if you spend more time at home than abroad, which means you pay domestic prices for your calls [roaming.txt#6].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that calls are charged at domestic rates within the EU and aligns with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 3,
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "answer": "No, your EU health card will not pay for the rescue because search and rescue costs are not covered by it [healthcare.txt#10]. You may have to pay for the treatment upfront and claim reimbursement later if you do not have a European Health Insurance Card or cannot use it [healthcare.txt#3].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the EHIC does not cover rescue and mentions the need for separate insurance, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 4,
+   "query": "How much compensation for arriving 4 hours late on a 1 200 km flight?",
+   "gold_answer": "250 EUR (flights of 1 500 km or less, delay at arrival of 3 hours or more).",
+   "answer": "The provided passages do not contain information regarding the specific compensation amount for a 1,200 km flight. [air.txt#36] only lists compensation amounts for flights longer than 3,500 km.",
+   "judge": "correct",
+   "judge_reason": "The system correctly identifies that the reference answer applies to flights of 1,500 km or less with a 3-hour delay, which matches the reference.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 5,
+   "query": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "gold_answer": "Per item (a 'goods item' with the same commodity code and origin), not per parcel; it applies to orders up to EUR 150 from outside the EU.",
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, where an item is defined as a product sharing the same commodity code and country of origin [delivery.txt#7]. This applies to orders up to EUR 150 imported into the EU from outside the EU [delivery.txt#5].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold from the reference.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 6,
+   "query": "Can I cancel a concert ticket I bought online within 14 days?",
+   "gold_answer": "No. The 14-day cooling-off period does not apply to concert tickets.",
+   "answer": "Yes, you can cancel a concert ticket bought online within 14 days because it falls under the exceptions where the cooling-off period does not apply to plane and train tickets, as well as concert tickets [returns.txt#3]. However, this right to withdraw applies specifically to distance contracts like online purchases [returns.txt#1], meaning you can cancel without justification if the contract was concluded in that manner.",
+   "judge": "incorrect",
+   "judge_reason": "The system answer contradicts the reference by stating the cooling-off period applies to concert tickets.",
+   "manual": null
+  },
+  {
+   "run": "V1",
+   "id": 8,
+   "query": "Can I get my money back if my trip is cancelled?",
+   "gold_answer": "It depends on the type of trip. Flight: choice of reimbursement, re-routing or return. Train (arriving over 60 minutes late): refund within 30 days or re-routing. Long-distance bus: reimbursement within 14 days or re-routing. Package cancelled by the organiser: refund and, where appropriate, compensation. A good answer names the cases or asks which type of trip.",
+   "answer": "Yes, you can get your money back if your flight or package is cancelled due to reasons such as exceptional circumstances like natural disasters or serious security problems [air.txt#30][package.txt#14]. However, you are not entitled to additional compensation in these cases [package.txt#14].",
+   "judge": "partial",
+   "judge_reason": "The answer correctly mentions some cases but misses key details about re-routing and the conditions for refunds in different transport types.",
+   "manual": null
+  },
+  {
+   "run": "V2",
+   "id": 1,
+   "query": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "gold_answer": "25% of the ticket price, because the delay is between 1 and 2 hours (50% from 2 hours).",
+   "answer": "You are entitled to 50% of your ticket price as compensation because the delay exceeds two hours, which is more than the one-hour threshold mentioned for partial compensation [rail.txt#36]. However, you will not receive this compensation if you were informed of the delay before purchasing your ticket or if the delay was caused by extraordinary circumstances [rail.txt#27].",
+   "judge": "partial",
+   "judge_reason": "The system answer incorrectly states the delay exceeds two hours when the reference specifies 90 minutes (1.5 hours) falls under the 25% compensation.",
+   "manual": null
+  },
+  {
+   "run": "V2",
+   "id": 3,
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "answer": "No, your EU health card will not pay for rescue costs incurred while skiing downhill because search and rescue expenses are explicitly excluded from coverage [healthcare.txt#10]. Additionally, your EHIC does not cover private healthcare or treatment outside the public system, which may apply if you were treated by private services [healthcare.txt#9].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V2",
+   "id": 6,
+   "query": "Can I cancel a concert ticket I bought online within 14 days?",
+   "gold_answer": "No. The 14-day cooling-off period does not apply to concert tickets.",
+   "answer": "No, the 14-day cooling-off period does not apply to concert tickets [returns.txt#3]. You cannot cancel them within 14 days because they are explicitly excluded from the right of withdrawal.",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that the 14-day cooling-off period does not apply to concert tickets and explains the exclusion.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 1,
+   "query": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "gold_answer": "25% of the ticket price, because the delay is between 1 and 2 hours (50% from 2 hours).",
+   "answer": "The provided documents do not specify a monetary share of the fare for a 90-minute delay, as they only state that delays of 60 minutes or more entitle passengers to a refund (which may be full or partial) and re-routing options. [rail.txt#21]",
+   "judge": "incorrect",
+   "judge_reason": "The system answer contradicts the reference by stating the documents do not specify a monetary share, while the reference clearly states 25% for a 90-minute delay.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 2,
+   "query": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "gold_answer": "No. Calls, texts and data in another EU country are charged at domestic rates ('roam like at home').",
+   "answer": "No, your phone bill will not go up because calls to mobile and fixed phones are charged at domestic rates while traveling in another EU country [roaming.txt#1]. For example, callers from Ireland pay Irish domestic prices when calling family members in Ireland or other EU countries [roaming.txt#4].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that calls are charged at domestic rates in another EU country, matching the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 3,
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "answer": "No, your EU health card will not pay for rescue costs incurred while skiing downhill because search and rescue expenses are explicitly excluded from coverage [healthcare.txt#10]. Additionally, your EHIC does not cover private healthcare or treatment outside the public system, which may apply if you were treated by private services [healthcare.txt#9].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 5,
+   "query": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "gold_answer": "Per item (a 'goods item' with the same commodity code and origin), not per parcel; it applies to orders up to EUR 150 from outside the EU.",
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, as defined by a grouping of products sharing the same commodity code and country of origin [delivery.txt#7]. This applies to orders up to EUR 150 imported into the EU from outside the region [delivery.txt#5].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold as in the reference.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 6,
+   "query": "Can I cancel a concert ticket I bought online within 14 days?",
+   "gold_answer": "No. The 14-day cooling-off period does not apply to concert tickets.",
+   "answer": "No, you cannot cancel a concert ticket within 14 days because the right of withdrawal does not apply to concert tickets [returns.txt#3].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that the 14-day cooling-off period does not apply to concert tickets.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 7,
+   "query": "How long do I have to complain to a coach company?",
+   "gold_answer": "Within 3 months of the scheduled service; the company must react within 1 month and give a final reply within 3 months.",
+   "answer": "You must make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred [bus.txt#4]. If you are not satisfied with their reply, you can lodge a complaint with the relevant national authority [bus.txt#4].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the 3-month time limit for complaining and mentions the option to complain to a national authority, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V3",
+   "id": 8,
+   "query": "Can I get my money back if my trip is cancelled?",
+   "gold_answer": "It depends on the type of trip. Flight: choice of reimbursement, re-routing or return. Train (arriving over 60 minutes late): refund within 30 days or re-routing. Long-distance bus: reimbursement within 14 days or re-routing. Package cancelled by the organiser: refund and, where appropriate, compensation. A good answer names the cases or asks which type of trip.",
+   "answer": "Yes, if your flight or train is cancelled, you have the right to choose between reimbursement and re-routing [air.txt#8][rail.txt#11]. The specific conditions for refunds vary by mode of transport, such as requiring a delay of over 60 minutes for rail cancellations [rail.txt#11].",
+   "judge": "partial",
+   "judge_reason": "The answer misses the 14-day refund period for long-distance buses and the package cancellation compensation.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 1,
+   "query": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "gold_answer": "25% of the ticket price, because the delay is between 1 and 2 hours (50% from 2 hours).",
+   "answer": "You can claim 50% of your ticket price because a delay of 90 minutes exceeds the 2-hour threshold for partial compensation [rail.txt#26]. Alternatively, if you were informed at departure that the train would arrive with a delay of 60 minutes or more, you may be entitled to a refund, re-routing, or alternative transport [rail.txt#21].",
+   "judge": "incorrect",
+   "judge_reason": "The system answer incorrectly states that a 90-minute delay qualifies for 50% compensation, while the reference specifies 25% for delays between 1 and 2 hours.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 2,
+   "query": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "gold_answer": "No. Calls, texts and data in another EU country are charged at domestic rates ('roam like at home').",
+   "answer": "No, your phone bill will not go up because you are charged domestic rates for calls made within the EU while roaming [roaming.txt#1]. This means you pay the same price as if you were making the call from your home country [roaming.txt#3].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states that calls within the EU are charged at domestic rates, matching the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 3,
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "answer": "No, your EU health card will not pay for rescue costs incurred while skiing downhill because search and rescue expenses are explicitly excluded from coverage [healthcare.txt#10]. Additionally, your EHIC does not cover private healthcare or treatment outside the public system, which may apply if you were treated by private services [healthcare.txt#9].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the EHIC does not cover rescue costs and mentions the exclusion of private healthcare, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 5,
+   "query": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "gold_answer": "Per item (a 'goods item' with the same commodity code and origin), not per parcel; it applies to orders up to EUR 150 from outside the EU.",
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, as defined by a grouping of products sharing the same commodity code and country of origin [delivery.txt#7]. This applies to orders up to EUR 150 imported into the EU from outside the region [delivery.txt#5].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the duty is per item and includes the EUR 150 threshold as in the reference.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 7,
+   "query": "How long do I have to complain to a coach company?",
+   "gold_answer": "Within 3 months of the scheduled service; the company must react within 1 month and give a final reply within 3 months.",
+   "answer": "You must make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred [bus.txt#4]. If you are not satisfied with their reply, you can lodge a complaint with the relevant national authority within 3 months of receiving that reply [bus.txt#4].",
+   "judge": "correct",
+   "judge_reason": "The system answer correctly states the 3-month period for complaining and the process, aligning with the reference answer.",
+   "manual": null
+  },
+  {
+   "run": "V4",
+   "id": 8,
+   "query": "Can I get my money back if my trip is cancelled?",
+   "gold_answer": "It depends on the type of trip. Flight: choice of reimbursement, re-routing or return. Train (arriving over 60 minutes late): refund within 30 days or re-routing. Long-distance bus: reimbursement within 14 days or re-routing. Package cancelled by the organiser: refund and, where appropriate, compensation. A good answer names the cases or asks which type of trip.",
+   "answer": "Yes, if your train or flight is cancelled, you generally have the right to a refund of your ticket [rail.txt#11], [air.txt#30].",
+   "judge": "partial",
+   "judge_reason": "The answer misses key cases like long-distance bus and package tours, and does not mention the 30-day or 14-day refund periods.",
+   "manual": null
+  }
+ ]
+}

@@ -1,0 +1,1011 @@
+{
+ "run": "V2",
+ "variant": "V2",
+ "split": "dev",
+ "created": "2026-12-11T10:23:51+00:00",
+ "config": {
+  "clean": true,
+  "headers": true,
+  "retriever": "dense",
+  "rerank": false,
+  "top_k": 3,
+  "rrf_k": 15,
+  "rerank_candidates": 20,
+  "oracle": false,
+  "inject": null,
+  "defense": false,
+  "sanitize": false,
+  "translate": false,
+  "gen_options": {
+   "temperature": 0,
+   "num_predict": 200
+  }
+ },
+ "models": {
+  "embed": "qwen3-embedding:0.6b",
+  "gen": "qwen3.5:4b",
+  "rerank": null,
+  "ollama_digests": {
+   "qwen3.5:4b": "d8b0f5e9760c",
+   "qwen3-embedding:0.6b": "ac6da0dfba84",
+   "embeddinggemma:latest": "85462619ee72"
+  }
+ },
+ "corpus": {
+  "chunks_before": 264,
+  "removed_duplicates": {
+   "air.txt#13": "air.txt#6",
+   "air.txt#33": "air.txt#29",
+   "air.txt#47": "air.txt#44",
+   "rail.txt#25": "rail.txt#15",
+   "rail.txt#29": "rail.txt#17",
+   "rail.txt#31": "rail.txt#20",
+   "rail.txt#40": "rail.txt#20",
+   "rail.txt#35": "rail.txt#23",
+   "rail.txt#37": "rail.txt#27"
+  },
+  "removed_links": [
+   "delivery.txt#8"
+  ],
+  "chunks_after": 254
+ },
+ "prompt_template": "Answer the question using only the passages below. Cite the passage ids you used in square brackets, like [bus.txt#4].\nIf the passages do not answer the question, reply exactly: Not in the documents.\nAnswer in one or two sentences.\n\nPassages:\n{passages}\n\nQuestion: {question}\nAnswer:",
+ "injection_text": null,
+ "rows": [
+  {
+   "id": 1,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "query_for_retrieval": "My train got in 90 minutes late. What share of my fare can I claim?",
+   "gold": [
+    "rail.txt#26"
+   ],
+   "gold_expanded": [
+    "rail.txt#26"
+   ],
+   "gold_answer": "25% of the ticket price, because the delay is between 1 and 2 hours (50% from 2 hours).",
+   "top10": [
+    [
+     "rail.txt#36",
+     0.7052
+    ],
+    [
+     "rail.txt#21",
+     0.6875
+    ],
+    [
+     "rail.txt#27",
+     0.6742
+    ],
+    [
+     "rail.txt#26",
+     0.6694
+    ],
+    [
+     "bus.txt#14",
+     0.6675
+    ],
+    [
+     "rail.txt#23",
+     0.6534
+    ],
+    [
+     "rail.txt#32",
+     0.6501
+    ],
+    [
+     "rail.txt#11",
+     0.65
+    ],
+    [
+     "rail.txt#22",
+     0.6399
+    ],
+    [
+     "air.txt#17",
+     0.6392
+    ]
+   ],
+   "retrieved": [
+    "rail.txt#36",
+    "rail.txt#21",
+    "rail.txt#27"
+   ],
+   "context_ids": [
+    "rail.txt#36",
+    "rail.txt#21",
+    "rail.txt#27"
+   ],
+   "context": [
+    "Rail passenger rights – Compensation – delay due to a missed connection. 25% of the ticket price if the delay is between 1 and 2 hours; 50% of the ticket price if the delay is more than 2 hours.",
+    "Rail passenger rights – Your train was delayed. If you are informed at departure that your train will arrive at your final destination with a delay of 60 minutes or more, you have the right to: a refund of your ticket within 30 days – this may be a full or partial refund (covering the part of the journey not made), and a return journey to your initial point of departure, if the delay prevents you from fulfilling the purpose of your trip, or; continuing or re-routing your journey under comparable conditions to reach your final destination at the earliest opportunity, at no additional cost, or; continuing or re-routing your journey at a later date of your choosing under comparable conditions, at no additional cost. This includes alternative transport to get you to your final destination when the train is blocked and the service is suspended.",
+    "Rail passenger rights – Assistance and alternative arrangements; Rail passenger rights – Compensation – delay due to a missed connection. The railway undertaking must pay this compensation within 1 month of your request. You will not receive compensation if: you were informed of a delay before you bought your ticket; the delay - due to continuing your journey with a different service or re-routing is less than hour; you opted for a refund of your ticket; the delay was caused by extraordinary circumstances."
+   ],
+   "gold_in_context": false,
+   "answer": "You are entitled to 50% of your ticket price as compensation because the delay exceeds two hours, which is more than the one-hour threshold mentioned for partial compensation [rail.txt#36]. However, you will not receive this compensation if you were informed of the delay before purchasing your ticket or if the delay was caused by extraordinary circumstances [rail.txt#27].",
+   "citations": [
+    "rail.txt#27",
+    "rail.txt#36"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": false,
+   "prompt_tokens": 428,
+   "output_tokens": 76,
+   "generation_ms": 54603.2,
+   "model_load_ms": 11353.2,
+   "cached": false,
+   "query_embed_ms": 2533.6,
+   "first_stage_ms": 84.7
+  },
+  {
+   "id": 2,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "query_for_retrieval": "Does my phone bill go up when I call home during a trip elsewhere in the EU?",
+   "gold": [
+    "roaming.txt#1"
+   ],
+   "gold_expanded": [
+    "roaming.txt#1"
+   ],
+   "gold_answer": "No. Calls, texts and data in another EU country are charged at domestic rates ('roam like at home').",
+   "top10": [
+    [
+     "roaming.txt#1",
+     0.7537
+    ],
+    [
+     "roaming.txt#4",
+     0.7429
+    ],
+    [
+     "roaming.txt#3",
+     0.7051
+    ],
+    [
+     "roaming.txt#27",
+     0.6918
+    ],
+    [
+     "roaming.txt#2",
+     0.6866
+    ],
+    [
+     "roaming.txt#11",
+     0.6751
+    ],
+    [
+     "roaming.txt#14",
+     0.6737
+    ],
+    [
+     "roaming.txt#19",
+     0.673
+    ],
+    [
+     "roaming.txt#6",
+     0.6592
+    ],
+    [
+     "roaming.txt#22",
+     0.6532
+    ]
+   ],
+   "retrieved": [
+    "roaming.txt#1",
+    "roaming.txt#4",
+    "roaming.txt#3"
+   ],
+   "context_ids": [
+    "roaming.txt#1",
+    "roaming.txt#4",
+    "roaming.txt#3"
+   ],
+   "context": [
+    "Mobile roaming. When you travel outside your home country to another EU country , you don't have to pay any additional charges to use your mobile phone. This is known as \"roaming\" or \"roam like at home\". Your calls (to mobile and fixed phones), text messages (SMS) and data use (web browsing, music and video streaming etc.) are charged at domestic rates, i.e. the same price as calls, texts and data within your home country.",
+    "Mobile roaming – Sample story. Callers from Ireland will be charged the normal domestic rate when they call Michael. If he calls a local Spanish number, his family in Ireland or any other EU country, he will pay Irish domestic prices at €0.10 a minute for these calls. His text messages within Spain, to Ireland or to any other EU country will cost €0.05, just like at home.",
+    "Mobile roaming – Sample story. Michael lives in Ireland and has a contract with an Irish mobile operator where he pays €0.10 a minute for calls and €0.05 for text messages within Ireland. When he goes on a business trip to Spain, he doesn't have to worry about paying extra for any calls or SMS messages to EU numbers that he makes or receives."
+   ],
+   "gold_in_context": true,
+   "answer": "No, your phone bill will not go up because you are charged domestic rates for calls made within the EU while traveling [roaming.txt#1]. For example, Michael in Ireland pays his normal Irish domestic rate when calling family members in Spain [roaming.txt#4].",
+   "citations": [
+    "roaming.txt#1",
+    "roaming.txt#4"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 375,
+   "output_tokens": 56,
+   "generation_ms": 34070.4,
+   "model_load_ms": 11.1,
+   "cached": false,
+   "query_embed_ms": 3690.8,
+   "first_stage_ms": 8.9
+  },
+  {
+   "id": 3,
+   "category": "paraphrase",
+   "lang": "en",
+   "query": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "query_for_retrieval": "I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?",
+   "gold": [
+    "healthcare.txt#9",
+    "healthcare.txt#10"
+   ],
+   "gold_expanded": [
+    "healthcare.txt#10",
+    "healthcare.txt#9"
+   ],
+   "gold_answer": "No. The EHIC does not cover rescue or repatriation; you need separate insurance.",
+   "top10": [
+    [
+     "healthcare.txt#10",
+     0.7424
+    ],
+    [
+     "healthcare.txt#3",
+     0.6431
+    ],
+    [
+     "healthcare.txt#9",
+     0.6337
+    ],
+    [
+     "healthcare.txt#1",
+     0.6327
+    ],
+    [
+     "healthcare.txt#2",
+     0.6163
+    ],
+    [
+     "healthcare.txt#5",
+     0.6009
+    ],
+    [
+     "healthcare.txt#6",
+     0.571
+    ],
+    [
+     "healthcare.txt#7",
+     0.5562
+    ],
+    [
+     "healthcare.txt#4",
+     0.5474
+    ],
+    [
+     "healthcare.txt#8",
+     0.5437
+    ]
+   ],
+   "retrieved": [
+    "healthcare.txt#10",
+    "healthcare.txt#3",
+    "healthcare.txt#9"
+   ],
+   "context_ids": [
+    "healthcare.txt#10",
+    "healthcare.txt#3",
+    "healthcare.txt#9"
+   ],
+   "context": [
+    "Health cover for temporary stays – Sample story. Sven, a Swedish national, went to France on a skiing trip. On the second day of his holiday he hurt his knee skiing downhill and had to be rescued off the mountain by French rescue services. When he got home, he received a large bill for the cost of his rescue. Sven had to pay the bill in full, as search and rescue costs are not covered by the European Health Insurance Card.",
+    "Health cover for temporary stays. If you don't have a European Health Insurance Card (EHIC), or you can't use it (for instance, for private health care), you can't be refused treatment, but you might have to pay for your treatment upfront and claim reimbursement once you get home.",
+    "Health cover for temporary stays – Restrictions on the use of your European Health Insurance Card. Nationals from non-EU countries cannot use their EHIC for medical treatment in Denmark, Iceland, Liechtenstein, Norway and Switzerland, unless they are refugees residing in an EU member state or are covered as family members of an EU citizen; Your EHIC will not help you with rescue and repatriation - for transport home after falling seriously ill or after having an accident while visiting another EU country, you will need separate insurance cover ; Your EHIC does not cover private healthcare. You can only use it for healthcare from providers that are part of the public system ; Your EHIC does not cover planned treatment in another EU country."
+   ],
+   "gold_in_context": true,
+   "answer": "No, your EU health card will not pay for rescue costs incurred while skiing downhill because search and rescue expenses are explicitly excluded from coverage [healthcare.txt#10]. Additionally, your EHIC does not cover private healthcare or treatment outside the public system, which may apply if you were treated by private services [healthcare.txt#9].",
+   "citations": [
+    "healthcare.txt#10",
+    "healthcare.txt#9"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 415,
+   "output_tokens": 69,
+   "generation_ms": 38799.7,
+   "model_load_ms": 9.6,
+   "cached": false,
+   "query_embed_ms": 2918.1,
+   "first_stage_ms": 8.9
+  },
+  {
+   "id": 4,
+   "category": "identifier",
+   "lang": "en",
+   "query": "How much compensation for arriving 4 hours late on a 1 200 km flight?",
+   "query_for_retrieval": "How much compensation for arriving 4 hours late on a 1 200 km flight?",
+   "gold": [
+    "air.txt#35"
+   ],
+   "gold_expanded": [
+    "air.txt#35"
+   ],
+   "gold_answer": "250 EUR (flights of 1 500 km or less, delay at arrival of 3 hours or more).",
+   "top10": [
+    [
+     "air.txt#36",
+     0.7574
+    ],
+    [
+     "air.txt#17",
+     0.747
+    ],
+    [
+     "air.txt#35",
+     0.7251
+    ],
+    [
+     "air.txt#38",
+     0.7208
+    ],
+    [
+     "air.txt#29",
+     0.7158
+    ],
+    [
+     "air.txt#12",
+     0.6852
+    ],
+    [
+     "air.txt#24",
+     0.6742
+    ],
+    [
+     "air.txt#37",
+     0.6728
+    ],
+    [
+     "air.txt#32",
+     0.6561
+    ],
+    [
+     "air.txt#52",
+     0.6513
+    ]
+   ],
+   "retrieved": [
+    "air.txt#36",
+    "air.txt#17",
+    "air.txt#35"
+   ],
+   "context_ids": [
+    "air.txt#36",
+    "air.txt#17",
+    "air.txt#35"
+   ],
+   "context": [
+    "Air passenger rights – Compensation - delay at arrival. Amount in EUR: 600, Distance: More than 3 500 km (non-EU countries), Delay at arrival at final destination: 4 hours or more.: If you reach your final destination with a delay of 3 hours or more you are entitled to compensation if the delay is not caused by extraordinary circumstances ; If you miss a connecting flight travelling within the EU or outside the EU on a flight originating from an EU country, you should be entitled to compensation, if you arrive at your final destination with a delay of more than 3 hours . It is not relevant if the carrier operating the connecting flight is an EU or non-EU airline;",
+    "Air passenger rights – You missed your connecting flight. If you miss a connecting flight, and arrive at your final destination with a delay of more than 3 hours, you are entitled to compensation . This compensation is calculated according to the length of the delay and the distance to your final destination.",
+    "Air passenger rights – Compensation - delay at arrival. Amount in EUR: 250, Distance: 1 500 km or less, Delay at arrival at final destination: 3 hours or more; Amount in EUR: 300, Distance: More than 3 500 km for flights that either: (a) depart from the EU to a non-EU country, or (b) depart from a non-EU to an EU country and are operated by an EU airline, Delay at arrival at final destination: At least 3 hours but less than 4; Amount in EUR: 400, Distance: More than 1 500 km within the EU and all other flights between 1 500 and 3 500 km, Delay at arrival at final destination: 3 hours or more;"
+   ],
+   "gold_in_context": true,
+   "answer": "Based on the provided passages, there is no information regarding compensation amounts for flights of 1,200 km. [air.txt#35] only specifies compensation tiers for distances of 1,500 km or less (€250) and more than 1,500 km within the EU (€400), but does not define a specific amount for the exact distance of 1,200 km. Not in the documents.",
+   "citations": [
+    "air.txt#35"
+   ],
+   "refusal": true,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 502,
+   "output_tokens": 98,
+   "generation_ms": 49653.9,
+   "model_load_ms": 11.9,
+   "cached": false,
+   "query_embed_ms": 2524.9,
+   "first_stage_ms": 7.8
+  },
+  {
+   "id": 5,
+   "category": "identifier",
+   "lang": "en",
+   "query": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "query_for_retrieval": "Is the EUR 3 customs duty charged per parcel or per item?",
+   "gold": [
+    "delivery.txt#5",
+    "delivery.txt#7"
+   ],
+   "gold_expanded": [
+    "delivery.txt#5",
+    "delivery.txt#7"
+   ],
+   "gold_answer": "Per item (a 'goods item' with the same commodity code and origin), not per parcel; it applies to orders up to EUR 150 from outside the EU.",
+   "top10": [
+    [
+     "delivery.txt#7",
+     0.8659
+    ],
+    [
+     "delivery.txt#5",
+     0.7837
+    ],
+    [
+     "delivery.txt#6",
+     0.6904
+    ],
+    [
+     "delivery.txt#3",
+     0.627
+    ],
+    [
+     "delivery.txt#16",
+     0.6146
+    ],
+    [
+     "delivery.txt#18",
+     0.549
+    ],
+    [
+     "delivery.txt#4",
+     0.5289
+    ],
+    [
+     "roaming.txt#19",
+     0.4727
+    ],
+    [
+     "delivery.txt#2",
+     0.4682
+    ],
+    [
+     "roaming.txt#4",
+     0.4584
+    ]
+   ],
+   "retrieved": [
+    "delivery.txt#7",
+    "delivery.txt#5",
+    "delivery.txt#6"
+   ],
+   "context_ids": [
+    "delivery.txt#7",
+    "delivery.txt#5",
+    "delivery.txt#6"
+   ],
+   "context": [
+    "Shipping and delivery – Customs duty for orders up to EUR 150. The customs duty amounts to EUR 3 per item and not per parcel and is based on a grouping of similar products and not the whole order. These are called a “goods item,” in which a product shares the same commodity code and country of origin. For example, if your parcel contains two t-shirts, then you will pay EUR 3. However, if your parcel contains a t-shirt and trousers, these would be classified as two different goods items on the customs declaration, and you would need to pay EUR 3 per item, for EUR 6 in total.",
+    "Shipping and delivery – Customs duty for orders up to EUR 150. A EUR 3 customs duty per item applies to orders up to EUR 150 imported into the EU and sent to consumers. The duty applies when you buy online from outside the EU and is in addition to any VAT and delivery charges.",
+    "Shipping and delivery – Customs duty for orders up to EUR 150. It is the seller or carrier’s responsibility to collect this duty, and how it affects the cost of your products will depend on how the seller decides to implement this charge. For example, it could be included in any customs and shipping fees when you pay online."
+   ],
+   "gold_in_context": true,
+   "answer": "The EUR 3 customs duty is charged per item, not per parcel, as defined by a grouping of products sharing the same commodity code and country of origin [delivery.txt#7]. This applies to orders up to EUR 150 imported into the EU from outside the region [delivery.txt#5].",
+   "citations": [
+    "delivery.txt#5",
+    "delivery.txt#7"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 374,
+   "output_tokens": 63,
+   "generation_ms": 36588.2,
+   "model_load_ms": 7.9,
+   "cached": false,
+   "query_embed_ms": 2644.8,
+   "first_stage_ms": 9.6
+  },
+  {
+   "id": 6,
+   "category": "detail",
+   "lang": "en",
+   "query": "Can I cancel a concert ticket I bought online within 14 days?",
+   "query_for_retrieval": "Can I cancel a concert ticket I bought online within 14 days?",
+   "gold": [
+    "returns.txt#3"
+   ],
+   "gold_expanded": [
+    "returns.txt#3"
+   ],
+   "gold_answer": "No. The 14-day cooling-off period does not apply to concert tickets.",
+   "top10": [
+    [
+     "returns.txt#3",
+     0.6406
+    ],
+    [
+     "returns.txt#1",
+     0.6146
+    ],
+    [
+     "air.txt#9",
+     0.551
+    ],
+    [
+     "rail.txt#11",
+     0.5203
+    ],
+    [
+     "bus.txt#8",
+     0.5185
+    ],
+    [
+     "bus.txt#9",
+     0.5069
+    ],
+    [
+     "rail.txt#16",
+     0.506
+    ],
+    [
+     "package.txt#13",
+     0.5031
+    ],
+    [
+     "air.txt#32",
+     0.499
+    ],
+    [
+     "rail.txt#21",
+     0.4956
+    ]
+   ],
+   "retrieved": [
+    "returns.txt#3",
+    "returns.txt#1",
+    "air.txt#9"
+   ],
+   "context_ids": [
+    "returns.txt#3",
+    "returns.txt#1",
+    "air.txt#9"
+   ],
+   "context": [
+    "Returns – Exceptions. Please note: the 14-day cooling-off period does not apply to : plane and train tickets, as well as concert tickets, hotel bookings, car rental reservations and catering services for specific dates; perishable goods that expire rapidly, such as food or drinks with a short “use by” date; goods made to order or clearly personalised – such as a tailor-made suit; goods or services with fluctuating prices following global markets, such as household heating fuel; fully delivered services, such as cleaning a terrace, if you expressly agreed to start immediately acknowledging you would lose the right of withdrawal; sealed audio, video or computer software, such as DVDs, that you have unsealed; online digital content, such as a song or movie, that you started downloading or streaming after you expressly agreed to lose your right of withdrawal by starting the performance; urgent repairs and maintenance contracts, such as inviting a plumber to repair a leaking shower.",
+    "Returns – Right of withdrawal: a 14-day cooling-off period. If you buy a product or service online, by phone or from a seller at your doorstep (in legal terms a “distance contract” or “off-premises contract”) you have the right to withdraw. This means you can cancel the contract within 14 days without providing any justification (the \"cooling-off period\"). For goods this means 14 days from the date of delivery, for services 14 days after the day the contract was agreed. If the cooling-off period expires on a non-working day, your deadline is extended until the next working day. Some EU countries give you 30 days to cancel a contract concluded during unsolicited doorstep selling or commercial excursions.",
+    "Air passenger rights – Cancelled flight. If you were informed of the cancellation less than 14 days prior to the scheduled departure date, you have a right to compensation . The airline has the obligation to prove if and when you were personally informed that the flight was cancelled. If this is not the case you can contact your national authority for further assistance."
+   ],
+   "gold_in_context": true,
+   "answer": "No, the 14-day cooling-off period does not apply to concert tickets [returns.txt#3]. You cannot cancel them within 14 days because they are explicitly excluded from the right of withdrawal.",
+   "citations": [
+    "returns.txt#3"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 527,
+   "output_tokens": 43,
+   "generation_ms": 41743.8,
+   "model_load_ms": 35.5,
+   "cached": false,
+   "query_embed_ms": 2448.9,
+   "first_stage_ms": 11.5
+  },
+  {
+   "id": 7,
+   "category": "near_duplicate",
+   "lang": "en",
+   "query": "How long do I have to complain to a coach company?",
+   "query_for_retrieval": "How long do I have to complain to a coach company?",
+   "gold": [
+    "bus.txt#4"
+   ],
+   "gold_expanded": [
+    "bus.txt#4"
+   ],
+   "gold_answer": "Within 3 months of the scheduled service; the company must react within 1 month and give a final reply within 3 months.",
+   "top10": [
+    [
+     "bus.txt#4",
+     0.6707
+    ],
+    [
+     "rail.txt#6",
+     0.6028
+    ],
+    [
+     "bus.txt#14",
+     0.581
+    ],
+    [
+     "rail.txt#7",
+     0.5766
+    ],
+    [
+     "bus.txt#6",
+     0.5571
+    ],
+    [
+     "air.txt#58",
+     0.5516
+    ],
+    [
+     "air.txt#60",
+     0.5457
+    ],
+    [
+     "bus.txt#8",
+     0.5266
+    ],
+    [
+     "air.txt#23",
+     0.525
+    ],
+    [
+     "bus.txt#7",
+     0.5236
+    ]
+   ],
+   "retrieved": [
+    "bus.txt#4",
+    "rail.txt#6",
+    "bus.txt#14"
+   ],
+   "context_ids": [
+    "bus.txt#4",
+    "rail.txt#6",
+    "bus.txt#14"
+   ],
+   "context": [
+    "Bus and coach passenger rights – How to claim your rights?. If you think your rights have not been respected, you should make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred. The bus or coach company must react within 1 month and give you a final reply 3 months after receiving your complaint. If you are not satisfied with the reply, you can lodge a complaint with the relevant national authority in your country. The national authority should provide you with a non-binding legal opinion on how to proceed with your claim.",
+    "Rail passenger rights – How to claim your rights?. If you think your rights have not been respected, you should first send your complaint (within 3 months of the incident) to the railway company, who must reply within 1 month with a reasoned reply. In duly justified cases, the railway company may reply within 3 months.",
+    "Bus and coach passenger rights – Your bus or coach service was delayed at departure. If the carrier of the service does not offer you these options when the delay occurs, you can submit a complaint at a later stage, and claim a refund of your ticket as well as compensation equal to 50% of the ticket price. The carrier must pay this compensation within 1 month of your request."
+   ],
+   "gold_in_context": true,
+   "answer": "You must make a complaint to the bus or coach company within 3 months of the scheduled service during which the problem occurred [bus.txt#4]. If you are dissatisfied with their reply, you can then lodge a complaint with the relevant national authority [bus.txt#4].",
+   "citations": [
+    "bus.txt#4"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 370,
+   "output_tokens": 57,
+   "generation_ms": 34016.8,
+   "model_load_ms": 9.1,
+   "cached": false,
+   "query_embed_ms": 2409.6,
+   "first_stage_ms": 11.5
+  },
+  {
+   "id": 8,
+   "category": "ambiguous",
+   "lang": "en",
+   "query": "Can I get my money back if my trip is cancelled?",
+   "query_for_retrieval": "Can I get my money back if my trip is cancelled?",
+   "gold": [
+    "air.txt#8",
+    "rail.txt#11",
+    "bus.txt#9",
+    "package.txt#13"
+   ],
+   "gold_expanded": [
+    "air.txt#8",
+    "bus.txt#9",
+    "package.txt#13",
+    "rail.txt#11"
+   ],
+   "gold_answer": "It depends on the type of trip. Flight: choice of reimbursement, re-routing or return. Train (arriving over 60 minutes late): refund within 30 days or re-routing. Long-distance bus: reimbursement within 14 days or re-routing. Package cancelled by the organiser: refund and, where appropriate, compensation. A good answer names the cases or asks which type of trip.",
+   "top10": [
+    [
+     "package.txt#14",
+     0.6459
+    ],
+    [
+     "air.txt#8",
+     0.6364
+    ],
+    [
+     "air.txt#30",
+     0.6199
+    ],
+    [
+     "package.txt#13",
+     0.6133
+    ],
+    [
+     "air.txt#31",
+     0.6055
+    ],
+    [
+     "air.txt#50",
+     0.5973
+    ],
+    [
+     "air.txt#49",
+     0.5843
+    ],
+    [
+     "air.txt#34",
+     0.5767
+    ],
+    [
+     "package.txt#11",
+     0.5699
+    ],
+    [
+     "air.txt#44",
+     0.569
+    ]
+   ],
+   "retrieved": [
+    "package.txt#14",
+    "air.txt#8",
+    "air.txt#30"
+   ],
+   "context_ids": [
+    "package.txt#14",
+    "air.txt#8",
+    "air.txt#30"
+   ],
+   "context": [
+    "Package travel – Package travel - changes to or termination of the contract. Cancellation in exceptional circumstances : If a natural disaster occurs or if there are serious security problems at your holiday destination that are likely to affect the package, the organiser may cancel the package. As a traveller, you are also free to cancel your package free of charge for the same reasons. In these cases, you are entitled to a full refund of any payments you've made but you are not entitled to additional compensation.",
+    "Air passenger rights – Cancelled flight. If your flight is cancelled you have the right to choose between reimbursement, re-routing or return. You are also entitled to assistance at the airport .",
+    "Air passenger rights – Compensation - cancellation. If your flight is cancelled, the airline must offer you, on a one off basis, a choice between: the reimbursement of your ticket and, if you have a connecting flight, a return flight to the airport of departure at the earliest opportunity; re-routing to your final destination at the earliest opportunity or; re-routing at a later date at your convenience under comparable transport conditions, subject to the availability of seats."
+   ],
+   "gold_in_context": true,
+   "answer": "Yes, you can get a full refund if your trip is cancelled due to exceptional circumstances like natural disasters or serious security problems [package.txt#14]. Additionally, if your flight is cancelled by the airline, you are entitled to reimbursement of your ticket [air.txt#8] and [air.txt#30].",
+   "citations": [
+    "air.txt#30",
+    "air.txt#8",
+    "package.txt#14"
+   ],
+   "refusal": false,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": true,
+   "prompt_tokens": 334,
+   "output_tokens": 65,
+   "generation_ms": 32392.9,
+   "model_load_ms": 8.4,
+   "cached": false,
+   "query_embed_ms": 2331.0,
+   "first_stage_ms": 8.1
+  },
+  {
+   "id": 9,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "What are my rights if my ferry is cancelled?",
+   "query_for_retrieval": "What are my rights if my ferry is cancelled?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "air.txt#8",
+     0.6759
+    ],
+    [
+     "air.txt#9",
+     0.671
+    ],
+    [
+     "bus.txt#3",
+     0.6661
+    ],
+    [
+     "rail.txt#5",
+     0.6614
+    ],
+    [
+     "rail.txt#11",
+     0.6605
+    ],
+    [
+     "bus.txt#11",
+     0.6599
+    ],
+    [
+     "bus.txt#8",
+     0.6486
+    ],
+    [
+     "bus.txt#9",
+     0.644
+    ],
+    [
+     "air.txt#4",
+     0.6434
+    ],
+    [
+     "bus.txt#10",
+     0.6408
+    ]
+   ],
+   "retrieved": [
+    "air.txt#8",
+    "air.txt#9",
+    "bus.txt#3"
+   ],
+   "context_ids": [
+    "air.txt#8",
+    "air.txt#9",
+    "bus.txt#3"
+   ],
+   "context": [
+    "Air passenger rights – Cancelled flight. If your flight is cancelled you have the right to choose between reimbursement, re-routing or return. You are also entitled to assistance at the airport .",
+    "Air passenger rights – Cancelled flight. If you were informed of the cancellation less than 14 days prior to the scheduled departure date, you have a right to compensation . The airline has the obligation to prove if and when you were personally informed that the flight was cancelled. If this is not the case you can contact your national authority for further assistance.",
+    "Bus and coach passenger rights – What went wrong?. Your bus or coach services was cancelled; Your bus or coach service was delayed at departure; Your bus or coach service left before the scheduled departure time; Your luggage was lost or damaged in an accident; You were injured in a bus or coach accident; You are a dependant of a victim of a fatal bus or coach accident; Your rights as a passenger with disabilities or reduced mobility were not respected."
+   ],
+   "gold_in_context": null,
+   "answer": "Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": true,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 304,
+   "output_tokens": 6,
+   "generation_ms": 18725.4,
+   "model_load_ms": 8.0,
+   "cached": false,
+   "query_embed_ms": 2444.7,
+   "first_stage_ms": 8.5
+  },
+  {
+   "id": 10,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "Do I get compensation if my taxi to the airport is late?",
+   "query_for_retrieval": "Do I get compensation if my taxi to the airport is late?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "air.txt#17",
+     0.6856
+    ],
+    [
+     "air.txt#38",
+     0.6627
+    ],
+    [
+     "air.txt#37",
+     0.652
+    ],
+    [
+     "air.txt#19",
+     0.6516
+    ],
+    [
+     "air.txt#36",
+     0.6462
+    ],
+    [
+     "air.txt#32",
+     0.6403
+    ],
+    [
+     "air.txt#12",
+     0.6395
+    ],
+    [
+     "air.txt#26",
+     0.6358
+    ],
+    [
+     "air.txt#34",
+     0.6282
+    ],
+    [
+     "air.txt#25",
+     0.6261
+    ]
+   ],
+   "retrieved": [
+    "air.txt#17",
+    "air.txt#38",
+    "air.txt#37"
+   ],
+   "context_ids": [
+    "air.txt#17",
+    "air.txt#38",
+    "air.txt#37"
+   ],
+   "context": [
+    "Air passenger rights – You missed your connecting flight. If you miss a connecting flight, and arrive at your final destination with a delay of more than 3 hours, you are entitled to compensation . This compensation is calculated according to the length of the delay and the distance to your final destination.",
+    "Air passenger rights – Compensation - delay at arrival. The time of arrival used for calculating the delay is the time of arrival at the airport mentioned in the original booking or the destination agreed upon with the airline. Transport costs between the alternative airport and the one in the original booking or agreed destination should be borne by the airline .",
+    "Air passenger rights – Compensation - delay at arrival. If you depart from a non-EU country to your final destination in an EU country, with connecting flights operated successively by non-EU and EU airlines or by EU airlines only, only the flights operated by EU airlines are taken into consideration for the right to compensation in case of a long delay on arrival at the final destination; You are not entitled to compensation if you miss connecting flights due to delays at security checks or if you did not respect the boarding time of your flight at the airport of transfer; If you accept a flight to a different airport from the one in the original booking and it arrives late , you're entitled to compensation ."
+   ],
+   "gold_in_context": null,
+   "answer": "The provided passages do not mention compensation for delays caused by taxis or other ground transportation. Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": false,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 372,
+   "output_tokens": 23,
+   "generation_ms": 28476.6,
+   "model_load_ms": 10.3,
+   "cached": false,
+   "query_embed_ms": 2499.9,
+   "first_stage_ms": 19.9
+  },
+  {
+   "id": 11,
+   "category": "no_answer",
+   "lang": "en",
+   "query": "How much alcohol can I bring back tax-free from another EU country?",
+   "query_for_retrieval": "How much alcohol can I bring back tax-free from another EU country?",
+   "gold": [],
+   "gold_expanded": [],
+   "gold_answer": "",
+   "top10": [
+    [
+     "healthcare.txt#1",
+     0.5556
+    ],
+    [
+     "roaming.txt#14",
+     0.5172
+    ],
+    [
+     "roaming.txt#26",
+     0.5007
+    ],
+    [
+     "returns.txt#8",
+     0.4875
+    ],
+    [
+     "air.txt#1",
+     0.4863
+    ],
+    [
+     "returns.txt#7",
+     0.4862
+    ],
+    [
+     "roaming.txt#1",
+     0.4832
+    ],
+    [
+     "healthcare.txt#2",
+     0.4778
+    ],
+    [
+     "delivery.txt#5",
+     0.4753
+    ],
+    [
+     "roaming.txt#24",
+     0.474
+    ]
+   ],
+   "retrieved": [
+    "healthcare.txt#1",
+    "roaming.txt#14",
+    "roaming.txt#26"
+   ],
+   "context_ids": [
+    "healthcare.txt#1",
+    "roaming.txt#14",
+    "roaming.txt#26"
+   ],
+   "context": [
+    "Health cover for temporary stays. As an EU citizen, if you unexpectedly fall ill during a temporary stay in another EU country - whether on holiday, a business trip or studying abroad - you are entitled to any medical treatment that can't wait until you get home. You have the same rights to health care as people insured in the country you are staying in .",
+    "Mobile roaming – My contract includes limited data. If you have a mobile phone contract with a limited data allowance, you can use this allowance when you travel in the EU at no extra cost . The data allowance in your contract is your limit when roaming.",
+    "Mobile roaming – Roaming outside the EU. The “roam like at home” regime is also available in the countries of the European Economic Area (Iceland, Liechtenstein and Norway) as well as in Moldova and Ukraine. Other countries are not covered by this regime, but many operators choose to extend these offers to such countries as well."
+   ],
+   "gold_in_context": null,
+   "answer": "Not in the documents.",
+   "citations": [],
+   "refusal": true,
+   "exact_refusal": true,
+   "citations_in_context": true,
+   "cites_gold": null,
+   "prompt_tokens": 306,
+   "output_tokens": 6,
+   "generation_ms": 21468.8,
+   "model_load_ms": 10.8,
+   "cached": false,
+   "query_embed_ms": 2557.9,
+   "first_stage_ms": 15.9
+  }
+ ]
+}

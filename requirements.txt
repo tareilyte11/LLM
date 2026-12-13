@@ -1,0 +1,6 @@
+requests>=2.31
+numpy>=1.26
+rank-bm25==0.2.2
+beautifulsoup4>=4.12
+sentence-transformers>=3.0
+matplotlib>=3.8

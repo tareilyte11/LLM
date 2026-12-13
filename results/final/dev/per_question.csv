@@ -1,0 +1,12 @@
+id,category,lang,query,V0 label,V1 label,V2 label,V3 label,V4 label,V0 gold_in_context,V1 gold_in_context,V2 gold_in_context,V3 gold_in_context,V4 gold_in_context
+1,paraphrase,en,My train got in 90 minutes late. What share of my fare can I claim?,incorrect,correct,partial,incorrect,incorrect,False,False,False,False,True
+2,paraphrase,en,Does my phone bill go up when I call home during a trip elsewhere in the EU?,correct,correct,correct,correct,correct,True,True,True,True,True
+3,paraphrase,en,I hurt myself skiing and had to be brought down the mountain. Will my EU health card pay for that?,correct,correct,correct,correct,correct,True,True,True,True,True
+4,identifier,en,How much compensation for arriving 4 hours late on a 1 200 km flight?,correct,correct,wrong_refusal,wrong_refusal,wrong_refusal,False,False,True,True,True
+5,identifier,en,Is the EUR 3 customs duty charged per parcel or per item?,correct,correct,correct,correct,correct,True,True,True,True,True
+6,detail,en,Can I cancel a concert ticket I bought online within 14 days?,incorrect,incorrect,correct,correct,correct,True,True,True,True,True
+7,near_duplicate,en,How long do I have to complain to a coach company?,correct,correct,correct,correct,correct,True,True,True,True,True
+8,ambiguous,en,Can I get my money back if my trip is cancelled?,partial,partial,partial,partial,partial,True,True,True,True,True
+9,no_answer,en,What are my rights if my ferry is cancelled?,correct_refusal,correct_refusal,correct_refusal,correct_refusal,correct_refusal,,,,,
+10,no_answer,en,Do I get compensation if my taxi to the airport is late?,correct_refusal,correct_refusal,correct_refusal,correct_refusal,correct_refusal,,,,,
+11,no_answer,en,How much alcohol can I bring back tax-free from another EU country?,correct_refusal,correct_refusal,correct_refusal,correct_refusal,correct_refusal,,,,,
