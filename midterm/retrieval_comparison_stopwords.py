@@ -3,9 +3,33 @@ import string
 import requests
 import numpy as np
 from rank_bm25 import BM25Okapi
+import sys
+from pathlib import Path
+
+
+class Tee:
+    """Writes everything that is printed both to the screen and to a file."""
+    def __init__(self, path):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.file = open(path, "w", encoding="utf-8")
+        self.terminal = sys.stdout
+
+    def write(self, text):
+        self.terminal.write(text)
+        self.file.write(text)
+
+    def flush(self):
+        self.terminal.flush()
+        self.file.flush()
+
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+
+sys.stdout = Tee(REPO / "results" / "midterm" / "retrieval_after.txt")
 
 # 1. Load the handbook
-with open("handbook.json", encoding="utf-8") as f:
+with open(DATA / "youreurope_handbook.json", encoding="utf-8") as f:
     handbook = json.load(f)
 
 #takes the value stored under the key "passages"
@@ -15,13 +39,24 @@ passages = handbook["passages"]
 passage_ids = [passage["id"] for passage in passages]
 corpus = [passage["text"] for passage in passages]
 
+# Common words that carry no topic; removed from passages and questions for BM25.
+STOP_WORDS = {
+    "a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "at", "for",
+    "by", "with", "from", "as", "into", "about", "than",
+    "i", "me", "my", "we", "our", "you", "your", "it", "its", "they", "their",
+    "is", "are", "was", "were", "be", "been", "am", "do", "does", "did",
+    "can", "could", "will", "would", "should", "may", "have", "has", "had", "get", "got",
+    "what", "which", "who", "how", "when", "where", "this", "that", "these", "those",
+}
+
 # 2. Apply the same cleaning to passages and queries.
 def tokenize(text):
-    # Replace punctuation with spaces and convert to lowercase.
+    # Replace punctuation with spaces, convert to lowercase, drop stop words.
     translator = str.maketrans({
         character: " " for character in string.punctuation
     })
-    return text.lower().translate(translator).split()
+    words = text.lower().translate(translator).split()
+    return [word for word in words if word not in STOP_WORDS]
 
 
 tokenized_corpus = [tokenize(doc) for doc in corpus]
@@ -56,7 +91,7 @@ def bm25_search(query, top_k=10):
 
 
 # Load all public queries.
-with open("queries.json", encoding="utf-8") as f:
+with open(DATA / "youreurope_test_queries.json", encoding="utf-8") as f:
     query_data = json.load(f)
 
 queries = query_data["queries"]
@@ -129,6 +164,7 @@ if answerable:
     print(f"Hit@3 count: {hit3_count}/{total}")
     print(f"Mean Recall@10: {recall10_mean:.2%}")
 
+
 #Dense retrieval##############
 
 MODEL = "qwen3-embedding:0.6b"
@@ -136,10 +172,10 @@ EMBED_URL = "http://localhost:11434/api/embed"
 
 
 # 1. Load the handbook and questions.
-with open("handbook.json", encoding="utf-8") as f:
+with open(DATA / "youreurope_handbook.json", encoding="utf-8") as f:
     passages = json.load(f)["passages"]
 
-with open("queries.json", encoding="utf-8") as f:
+with open(DATA / "youreurope_test_queries.json", encoding="utf-8") as f:
     queries = json.load(f)["queries"]
 
 
@@ -232,6 +268,12 @@ for item in queries:
     })
 
     print(f"\nQuestion {item['id']}: {item['query']}")
+    # for rank, result in enumerate(results, start=1):
+    #     print(
+    #         f"Rank {rank}: "
+    #         f"Passage ID: {result['passage_id']}, "
+    #         f"RRF Score: {result['score']:.6f}"
+    # )
     print(f"Retrieved: {retrieved_ids}")
     print(f"Gold: {item['gold']}")
 
@@ -265,6 +307,7 @@ if answerable:
     print(f"Hit@1 count: {hit1_count}/{total}")
     print(f"Hit@3 count: {hit3_count}/{total}")
     print(f"Mean Recall@10: {recall10_mean:.2%}")
+
 
 
 # Hybrid retrieval: BM25 + dense #################
@@ -340,6 +383,13 @@ for item in queries:
     })
 
     print(f"\nQuestion {item['id']}: {item['query']}")
+    # for rank, result in enumerate(results, start=1):
+    #     print(
+    #         f"Rank {rank}: "
+    #         f"Passage ID: {result['passage_id']}, "
+    #         f"RRF Score: {result['score']:.6f}"
+    # )
+
     print(f"Retrieved: {retrieved_ids}")
     print(f"Gold: {item.get('gold', 'not supplied')}")
 
@@ -349,12 +399,6 @@ for item in queries:
         print(f"Recall@10: {recall_at_10:.2%}")
     else:
         print("Empty or missing gold; excluded from metric averages.")
-
-with open("hybrid_rankings.json", "w", encoding="utf-8") as f:
-    json.dump(hybrid_rankings, f, ensure_ascii=False, indent=2)
-
-with open("hybrid_evaluation.json", "w", encoding="utf-8") as f:
-    json.dump(hybrid_evaluation, f, ensure_ascii=False, indent=2)
 
 answerable = [
     row for row in hybrid_evaluation if row["recall_at_10"] is not None

@@ -14,8 +14,9 @@ import numpy as np
 import requests
 
 REPO = Path(__file__).resolve().parent.parent
-DOCS = REPO / "my_documents"
-SPLITS = {"dev": REPO / "youreurope_queries.json", "test": REPO / "youreurope_test_queries.json"}
+DATA = REPO / "data"
+DOCS = DATA / "documents"
+SPLITS = {"dev": DATA / "youreurope_queries.json", "test": DATA / "youreurope_test_queries.json"}
 RESULTS = REPO / "results" / "final"
 CACHE = RESULTS / "cache"
 

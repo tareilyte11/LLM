@@ -9,7 +9,7 @@ and replies "Not in the documents." when the pages do not cover the question.
  
 Ten pages from the European Commission's [Your Europe](https://europa.eu/youreurope/) portal, reused
 under CC BY 4.0 (Commission Decision 2011/833/EU). URLs, page dates and the changes made are in
-[`SOURCES.md`](SOURCES.md).
+[`data/SOURCES.md`](data/SOURCES.md).
  
 | File | Topic |
 |---|---|
@@ -24,6 +24,27 @@ under CC BY 4.0 (Commission Decision 2011/833/EU). URLs, page dates and the chan
 merged into the next block of the same section, blocks over 130 words split at sentence boundaries,
 navigation-only sections and duplicate fragments removed.
  
+## Repository layout
+
+```
+data/                         inputs shared by the mid-term and the final project
+  raw_html/                   downloaded Your Europe pages (cache, so no network is needed)
+  documents/                  the ten .txt documents, one paragraph per chunk
+  youreurope_handbook.json    the same chunks as JSON (used by the retrieval comparison)
+  youreurope_queries.json     11 dev questions with gold chunks and answers
+  youreurope_test_queries.json  30 held-out test questions (final project)
+  SOURCES.md                  URLs, page dates, licence
+midterm/                      mid-term code
+final/                        final-project code (see final/README.md)
+results/midterm/              mid-term outputs (retrieval logs, run log, review.md, top-k experiment)
+results/final/                final-project outputs (dev/, test/, cache/)
+submission/                   files handed in for the mid-term (snapshot, not edited)
+archive/first_assignment/     the first BM25 assignment, kept for reference
+```
+
+All scripts find their files relative to the repository, so they can be run from any folder;
+the commands below assume the repository root.
+
 ## How to run
  
 Requires Python 3 and [Ollama](https://ollama.com) with two models:
@@ -34,15 +55,25 @@ ollama pull qwen3-embedding:0.6b
 ollama pull qwen3.5:4b
 ```
  
-1. `python build_documents.py`: downloads the ten pages and writes `my_documents/*.txt`,
-   `youreurope_handbook.json` and `SOURCES.md`.
-2. `python BM_25_new_europe-rights.py`: compares BM25, dense and hybrid retrieval on the questions
-   in `youreurope_queries.json` (Hit@1, Hit@3, Recall@10). This is the "before" run.
-   `python BM_25_new_europe-rights_with_controlled_change.py` is the same script with one change,
-   stop-word removal in the BM25 tokenizer; this is the "after" run.
-3. `python rag_midterm.py`: retrieves the top 3 chunks per question, generates the answers and writes
+1. `python midterm/build_documents.py`: downloads the ten pages and writes `data/documents/*.txt`,
+   `data/youreurope_handbook.json` and `data/SOURCES.md`.
+2. `python midterm/retrieval_comparison.py`: compares BM25, dense and hybrid retrieval
+   (Hit@1, Hit@3, Recall@10) and writes `results/midterm/retrieval_before.txt`. This is the "before" run.
+   `python midterm/retrieval_comparison_stopwords.py` is the same script with one change,
+   stop-word removal in the BM25 tokenizer; it writes `results/midterm/retrieval_after.txt` (the "after" run).
+   Both scripts now read the 30 test questions (`data/youreurope_test_queries.json`); the saved outputs are
+   the numbers in Tables 10 and 11 of the final report. The mid-term ran them on the 11 dev questions
+   (`data/youreurope_queries.json`); those results are the Results section below. To repeat the dev run,
+   change the file name in the two `open(...)` calls of each script.
+   The tuning experiments in Tables 2 to 4 of the report (BM25 `k1`, `b`, `epsilon`; embedding model and
+   precision; RRF constant) have no separate script: they were run by changing these constants in
+   `retrieval_comparison.py` (`BM25Okapi(...)`, `MODEL`, `dtype`, `rrf_k`) on the dev questions.
+3. `python midterm/answer_questions.py`: retrieves the top 3 chunks per question, generates the answers and writes
    the files in `submission/`. Run it a second time after filling in the verdicts; it reuses
-   `results/run_log.json` instead of calling the model again (a copy of the logged run is in `results/`).
+   `results/midterm/run_log.json` instead of calling the model again. The answers to judge are listed in
+   `results/midterm/review.md`.
+4. `python midterm/topk_experiment.py` (optional): the same system with k = 1, 3, 5, 10; writes
+   `results/midterm/topk_summary.md` and `results/midterm/topk_review.md`.
 ## Setup
  
 | Parameter | Value |
@@ -56,7 +87,10 @@ ollama pull qwen3.5:4b
  
 ## Results
  
-**Retrieval** (8 answerable questions, before the stop-word change):
+These are the mid-term results on the 11 dev questions. The final-project results are in
+[`results/final/test/report.md`](results/final/test/report.md) and in the final report.
+ 
+**Retrieval** (8 answerable dev questions, before the stop-word change):
  
 | Method | Hit@1 | Hit@3 | Recall@10 |
 |---|---|---|---|
@@ -70,7 +104,11 @@ were lost; in Q7 "long" now matches "long-distance", and "complain" does not mat
 stemming. Hybrid Hit@1 fell from 62.5% to 50.0%. Dense retrieval was unchanged, as expected.
  
 **Answers** (11 questions, judged by hand): 4 correct, 3 correct refusals, 2 retrieval failures,
-2 generation failures.
+2 generation failures. These are the verdicts in `JUDGEMENTS` (`midterm/answer_questions.py`) and
+`submission/answers.json`. Table 8 of the final report re-grades the same answers with a stricter rubric
+(a correct answer cites only gold chunks; a correct refusal is exactly the refusal line with no citations):
+2 correct, 1 correct refusal, 2 citation failures (Q2, Q3), 2 retrieval failures, 2 generation failures,
+2 false answers (Q9, Q10).
  
 - *Retrieval failure (Q1):* the delay-compensation chunk was not retrieved; two near-identical chunks
   about alternative travel arrangements took two of the three places. The answer correctly said the

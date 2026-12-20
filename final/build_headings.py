@@ -1,19 +1,17 @@
 """Writes final/chunk_headings.json: for every chunk id, "Page title – Section heading".
 
-Re-runs the mid-term chunker (build_documents.py) on the cached pages in raw_html/ twice, without
-and with HEADING_PATH, so the chunks are exactly the ones in my_documents/ and only the label is new.
-Writes nothing else and needs no network (raw_html/ is in the repository).
+Re-runs the mid-term chunker (midterm/build_documents.py) on the cached pages in data/raw_html/ twice,
+without and with HEADING_PATH, so the chunks are exactly the ones in data/documents/ and only the label
+is new. Writes nothing else and needs no network (data/raw_html/ is in the repository).
 
     python final/build_headings.py
 """
 import json
-import os
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO))
-os.chdir(REPO)                       # build_documents reads raw_html/ relative to the working dir
+sys.path.insert(0, str(REPO / "midterm"))
 
 import build_documents as bd         # noqa: E402
 
@@ -35,7 +33,7 @@ def main():
         for i, (p, h) in enumerate(zip(plain, headed), start=1):
             cid = f"{name}.txt#{i}"
             if existing.get(cid) != p:
-                raise SystemExit(f"{cid} differs from my_documents/: rebuild my_documents first")
+                raise SystemExit(f"{cid} differs from data/documents/: rebuild data/documents first")
             assert h.endswith(p)
             labels[cid] = h[: len(h) - len(p)].strip().rstrip(".").strip()
     missing = set(existing) - set(labels)

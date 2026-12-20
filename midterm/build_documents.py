@@ -29,8 +29,14 @@ PAGES = {
     "disputes":   ("Consumer dispute resolution",    "consumers/consumers-dispute-resolution/informal-alternative-dispute-resolution/"),
 }
 
+# Paths are relative to the repository, so the script can be run from any folder.
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+DOCS = DATA / "documents"
+RAW_HTML = DATA / "raw_html"
+SOURCES = DATA / "SOURCES.md"
 # Its own file name, so the course's handbook.json is never touched.
-OUT_JSON = Path("youreurope_handbook.json")
+OUT_JSON = DATA / "youreurope_handbook.json"
 
 # Chunking choices (report these in your parameter table)
 HEADING_PATH = False   # prefix each chunk with "Page title – Section heading."
@@ -53,7 +59,7 @@ EU_COUNTRIES = {
 }
 
 
-def fetch(name, path, cache=Path("raw_html")):
+def fetch(name, path, cache=RAW_HTML):
     cache.mkdir(exist_ok=True)
     file = cache / f"{name}.html"
     if file.exists():
@@ -220,8 +226,8 @@ def to_chunks(page_title, blocks):
 
 
 def main():
-    out = Path("my_documents")
-    out.mkdir(exist_ok=True)
+    out = DOCS
+    out.mkdir(parents=True, exist_ok=True)
     passages, sources = [], []
     today = date.today().isoformat()
 
@@ -229,7 +235,7 @@ def main():
         try:
             html = fetch(name, path)
         except Exception as e:
-            print(f"!! {name}: download failed ({e}); save the page to raw_html/{name}.html and rerun")
+            print(f"!! {name}: download failed ({e}); save the page to data/raw_html/{name}.html and rerun")
             continue
         page_title, blocks, last_checked = extract_blocks(html)
         chunks = to_chunks(title, blocks)
@@ -249,7 +255,7 @@ def main():
         {"description": "Your Europe pages (European Commission), CC BY 4.0, split into paragraphs; see SOURCES.md.",
          "passages": passages}, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    Path("SOURCES.md").write_text(
+    SOURCES.write_text(
         "# Sources\n\n"
         "| file | page title | URL | page 'last checked' | downloaded |\n|---|---|---|---|---|\n"
         + "\n".join(sources) + "\n\n"
@@ -259,7 +265,7 @@ def main():
         + ("page title and section heading prepended to each paragraph.\n" if HEADING_PATH else "\n"),
         encoding="utf-8")
 
-    print(f"\n{len(passages)} chunks in {len(sources)} files -> my_documents/, {OUT_JSON}, SOURCES.md")
+    print(f"\n{len(passages)} chunks in {len(sources)} files -> data/documents/, data/{OUT_JSON.name}, data/SOURCES.md")
     print("Now read every file: no menu text, no answer split across two chunks, every chunk makes sense alone.")
 
 

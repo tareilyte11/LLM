@@ -249,7 +249,7 @@ def main():
     for q in questions:
         missing = [g for g in q["gold"] if g not in known]
         if missing:
-            raise SystemExit(f"Q{q['id']}: gold {missing} not in my_documents/")
+            raise SystemExit(f"Q{q['id']}: gold {missing} not in data/documents/")
     print(f"{a.split}: {len(questions)} questions")
     for v in a.variants:
         run_variant(v, questions, a)

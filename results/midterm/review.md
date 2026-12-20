@@ -1,4 +1,4 @@
-# Review: judge each answer, then fill in JUDGEMENTS in rag_midterm.py
+# Review: judge each answer, then fill in JUDGEMENTS in midterm/answer_questions.py
 
 ## Q1 (paraphrase): My train got in 90 minutes late. What share of my fare can I claim?
 

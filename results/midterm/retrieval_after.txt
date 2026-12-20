@@ -1,0 +1,624 @@
+
+Question 12: What is the deadline for claiming compensation for delayed airline luggage?
+Retrieved: [20, 23, 106, 4, 69, 27, 21, 114, 129, 41]
+Gold: [23]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 13: Can an airline ask me to pay extra if it moves me into a higher travel class?
+Retrieved: [228, 245, 226, 219, 221, 232, 138, 22, 235, 202]
+Gold: [14]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 0.00%
+
+Question 14: I was downgraded on one leg of a single-ticket journey, on a flight of 1,000 km. What percentage is reimbursed, which leg does it apply to, and when should I be paid?
+Retrieved: [15, 14, 31, 98, 138, 24, 33, 50, 29, 96]
+Gold: [14, 15]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 15: What does the 100-minute rule allow me to do if my delayed train has no offered re-routing options?
+Retrieved: [32, 88, 75, 78, 96, 85, 49, 31, 69, 124]
+Gold: [88]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 16: Does a strike by the railway company’s own staff count as extraordinary circumstances?
+Retrieved: [54, 55, 95, 104, 84, 53, 91, 101, 80, 78]
+Gold: [84, 95, 104]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 17: What is the maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours?
+Retrieved: [121, 126, 112, 45, 124, 120, 132, 46, 129, 122]
+Gold: [121]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 18: My 300 km coach service is delayed at departure by three hours and the carrier offers neither a refund nor re-routing. What can I claim, and when must compensation be paid?
+Retrieved: [124, 123, 120, 125, 119, 32, 126, 33, 75, 29]
+Gold: [124, 125]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 19: My coach left ten minutes before the timetable said it would. Is this treated as a delay or a cancellation?
+Retrieved: [128, 114, 80, 112, 55, 7, 119, 123, 147, 117]
+Gold: [128]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 20: What happens if the organiser increases my package holiday price by more than 8%?
+Retrieved: [144, 135, 141, 148, 137, 152, 142, 145, 147, 161]
+Gold: [144]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 21: Can a holiday lasting less than 24 hours without accommodation fall under the package travel rules described here?
+Retrieved: [136, 137, 139, 135, 141, 159, 161, 155, 230, 29]
+Gold: [136]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 22: If a package organiser cannot provide an agreed service and no acceptable alternative is possible, who pays to resolve the problem and what if transport was included?
+Retrieved: [150, 151, 145, 142, 135, 144, 149, 250, 161, 38]
+Gold: [150, 151]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 23: The travel business that sold me my holiday has gone bust. What protection is described for packages and linked travel arrangements?
+Retrieved: [135, 136, 159, 153, 139, 154, 142, 161, 141, 158]
+Gold: [161]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 24: Can a six-month commercial warranty remove my minimum two-year legal guarantee?
+Retrieved: [168, 165, 169, 170, 171, 203, 174, 162, 163, 189]
+Gold: [165, 168]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 25: Ar turiu įrodyti, kad prekės defektas egzistavo pristatymo metu, jei jis paaiškėjo praėjus šešiems mėnesiams nuo pristatymo?
+Retrieved: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Gold: [163]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 0.00%
+
+Question 26: What is the shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees?
+Retrieved: [171, 163, 185, 165, 188, 164, 203, 162, 187, 205]
+Gold: [171]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 27: I gave an app provider my personal information instead of paying money. Can I end the agreement if the app has a minor defect?
+Retrieved: [179, 166, 142, 173, 233, 176, 144, 245, 82, 68]
+Gold: [179]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 28: Who pays the postage when I return a defective online purchase rather than simply changing my mind?
+Retrieved: [186, 189, 209, 213, 229, 194, 182, 190, 193, 175]
+Gold: [189]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 29: When does my 14-day cooling-off period start after an online purchase?
+Retrieved: [185, 187, 186, 175, 169, 231, 32, 171, 141, 46]
+Gold: [185]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 30: My online order has no agreed delivery date and the seller misses both the normal deadline and a reasonable extension. What are my rights?
+Retrieved: [185, 187, 205, 162, 204, 150, 193, 163, 198, 171]
+Gold: [193, 204, 205]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 31: The shop added gift wrapping through a box that was already ticked. Can I recover the extra charge?
+Retrieved: [196, 139, 169, 165, 218, 226, 98, 1, 184, 192]
+Gold: [196]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 32: Ar Europos sveikatos draudimo kortelė (EHIC) apmoka planinį gydymą kitoje ES šalyje?
+Retrieved: [248, 244, 241, 243, 247, 242, 1, 2, 3, 4]
+Gold: [248]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 33: Is there a fee for obtaining a European Health Insurance Card from my health insurer?
+Retrieved: [245, 243, 242, 241, 246, 247, 249, 244, 25, 152]
+Gold: [244]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 34: What is the automatic additional roaming consumption cut-off limit if I have not chosen another limit?
+Retrieved: [233, 232, 226, 225, 222, 224, 227, 204, 221, 7]
+Gold: [233]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 35: Does roam like at home apply when my phone connects to a satellite network on a ship?
+Retrieved: [235, 211, 234, 216, 221, 214, 218, 233, 229, 230]
+Gold: [235]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 36: Į kurios šalies Europos vartotojų centrą (ECC) turiu kreiptis, jei pirkau prekę iš pardavėjo kitoje ES valstybėje?
+Retrieved: [259, 264, 257, 1, 2, 3, 4, 5, 6, 7]
+Gold: [257]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 37: Within how many days should an alternative dispute resolution (ADR) body reach an outcome?
+Retrieved: [254, 256, 253, 72, 116, 251, 61, 255, 142, 262]
+Gold: [254]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 38: How much compensation can I claim if my checked luggage is stolen from a hotel room?
+Retrieved: [131, 20, 23, 106, 76, 62, 129, 86, 97, 157]
+Gold: []
+No gold passages; excluded from these metric averages.
+
+Question 39: What is the exact monthly price of a Lithuanian mobile operator’s unlimited data plan?
+Retrieved: [227, 229, 221, 225, 219, 211, 226, 210, 222, 224]
+Gold: []
+No gold passages; excluded from these metric averages.
+
+Question 40: How many days does the Lithuanian health insurer take to issue an EHIC?
+Retrieved: [244, 241, 246, 245, 243, 242, 247, 5, 248, 236]
+Gold: []
+No gold passages; excluded from these metric averages.
+
+Question 41: How much will my travel insurer reimburse me if I cancel my holiday because my dog becomes ill?
+Retrieved: [148, 141, 240, 135, 137, 159, 153, 185, 107, 77]
+Gold: []
+No gold passages; excluded from these metric averages.
+
+Processed 30 questions.
+Questions included in averages: 26
+Hit@1 count: 16/26
+Hit@3 count: 22/26
+Mean Recall@10: 92.31%
+
+Question 12: What is the deadline for claiming compensation for delayed airline luggage?
+Retrieved: [23, 106, 12, 17, 20, 18, 125, 37, 27, 11]
+Gold: [23]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 13: Can an airline ask me to pay extra if it moves me into a higher travel class?
+Retrieved: [22, 14, 235, 48, 41, 13, 46, 6, 4, 56]
+Gold: [14]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 14: I was downgraded on one leg of a single-ticket journey, on a flight of 1,000 km. What percentage is reimbursed, which leg does it apply to, and when should I be paid?
+Retrieved: [14, 15, 28, 31, 49, 48, 40, 30, 52, 44]
+Gold: [14, 15]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 15: What does the 100-minute rule allow me to do if my delayed train has no offered re-routing options?
+Retrieved: [88, 87, 99, 78, 85, 89, 79, 75, 96, 86]
+Gold: [88]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 16: Does a strike by the railway company’s own staff count as extraordinary circumstances?
+Retrieved: [84, 95, 104, 55, 54, 34, 83, 94, 103, 87]
+Gold: [84, 95, 104]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 17: What is the maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours?
+Retrieved: [121, 126, 120, 124, 76, 46, 129, 97, 122, 86]
+Gold: [121]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 18: My 300 km coach service is delayed at departure by three hours and the carrier offers neither a refund nor re-routing. What can I claim, and when must compensation be paid?
+Retrieved: [125, 120, 124, 101, 80, 91, 17, 32, 121, 126]
+Gold: [124, 125]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 19: My coach left ten minutes before the timetable said it would. Is this treated as a delay or a cancellation?
+Retrieved: [128, 119, 123, 120, 124, 121, 126, 78, 114, 87]
+Gold: [128]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 20: What happens if the organiser increases my package holiday price by more than 8%?
+Retrieved: [144, 152, 148, 147, 142, 135, 149, 145, 150, 140]
+Gold: [144]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 21: Can a holiday lasting less than 24 hours without accommodation fall under the package travel rules described here?
+Retrieved: [136, 137, 135, 138, 121, 140, 152, 148, 46, 142]
+Gold: [136]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 22: If a package organiser cannot provide an agreed service and no acceptable alternative is possible, who pays to resolve the problem and what if transport was included?
+Retrieved: [150, 151, 152, 149, 145, 142, 77, 147, 106, 87]
+Gold: [150, 151]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 23: The travel business that sold me my holiday has gone bust. What protection is described for packages and linked travel arrangements?
+Retrieved: [135, 161, 158, 152, 137, 138, 154, 159, 142, 136]
+Gold: [161]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 24: Can a six-month commercial warranty remove my minimum two-year legal guarantee?
+Retrieved: [168, 165, 171, 182, 190, 163, 203, 169, 174, 175]
+Gold: [165, 168]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 25: Ar turiu įrodyti, kad prekės defektas egzistavo pristatymo metu, jei jis paaiškėjo praėjus šešiems mėnesiams nuo pristatymo?
+Retrieved: [175, 163, 167, 165, 176, 162, 202, 181, 174, 207]
+Gold: [163]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 26: What is the shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees?
+Retrieved: [171, 163, 203, 162, 168, 164, 165, 170, 169, 174]
+Gold: [171]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 27: I gave an app provider my personal information instead of paying money. Can I end the agreement if the app has a minor defect?
+Retrieved: [179, 181, 166, 167, 174, 180, 238, 173, 261, 175]
+Gold: [179]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 28: Who pays the postage when I return a defective online purchase rather than simply changing my mind?
+Retrieved: [186, 189, 264, 202, 263, 207, 195, 162, 125, 49]
+Gold: [189]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 29: When does my 14-day cooling-off period start after an online purchase?
+Retrieved: [185, 187, 186, 193, 203, 175, 188, 207, 181, 163]
+Gold: [185]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 30: My online order has no agreed delivery date and the seller misses both the normal deadline and a reasonable extension. What are my rights?
+Retrieved: [204, 205, 207, 193, 185, 186, 175, 166, 188, 202]
+Gold: [193, 204, 205]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 31: The shop added gift wrapping through a box that was already ticked. Can I recover the extra charge?
+Retrieved: [196, 186, 194, 195, 202, 199, 182, 190, 180, 228]
+Gold: [196]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 32: Ar Europos sveikatos draudimo kortelė (EHIC) apmoka planinį gydymą kitoje ES šalyje?
+Retrieved: [248, 243, 247, 241, 242, 240, 244, 2, 259, 183]
+Gold: [248]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 33: Is there a fee for obtaining a European Health Insurance Card from my health insurer?
+Retrieved: [242, 243, 245, 244, 247, 241, 248, 246, 249, 240]
+Gold: [244]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 34: What is the automatic additional roaming consumption cut-off limit if I have not chosen another limit?
+Retrieved: [233, 228, 226, 227, 232, 224, 225, 218, 212, 222]
+Gold: [233]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 35: Does roam like at home apply when my phone connects to a satellite network on a ship?
+Retrieved: [235, 211, 215, 212, 234, 216, 218, 224, 231, 228]
+Gold: [235]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 36: Į kurios šalies Europos vartotojų centrą (ECC) turiu kreiptis, jei pirkau prekę iš pardavėjo kitoje ES valstybėje?
+Retrieved: [257, 259, 183, 191, 195, 260, 184, 192, 164, 208]
+Gold: [257]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 37: Within how many days should an alternative dispute resolution (ADR) body reach an outcome?
+Retrieved: [255, 254, 262, 72, 116, 256, 61, 250, 253, 252]
+Gold: [254]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 38: How much compensation can I claim if my checked luggage is stolen from a hotel room?
+Retrieved: [20, 106, 108, 131, 21, 23, 129, 22, 109, 31]
+Gold: []
+No gold passages; excluded from metric averages.
+
+Question 39: What is the exact monthly price of a Lithuanian mobile operator’s unlimited data plan?
+Retrieved: [229, 227, 225, 221, 226, 224, 219, 223, 213, 228]
+Gold: []
+No gold passages; excluded from metric averages.
+
+Question 40: How many days does the Lithuanian health insurer take to issue an EHIC?
+Retrieved: [248, 243, 242, 244, 247, 241, 245, 240, 246, 164]
+Gold: []
+No gold passages; excluded from metric averages.
+
+Question 41: How much will my travel insurer reimburse me if I cancel my holiday because my dog becomes ill?
+Retrieved: [148, 8, 161, 77, 151, 127, 122, 107, 30, 50]
+Gold: []
+No gold passages; excluded from metric averages.
+
+Processed 30 questions.
+Questions included in averages: 26
+Hit@1 count: 20/26
+Hit@3 count: 25/26
+Mean Recall@10: 100.00%
+
+Question 12: What is the deadline for claiming compensation for delayed airline luggage?
+Retrieved: [23, 106, 20, 27, 4, 12, 21, 52, 17, 69]
+Gold: [23]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 13: Can an airline ask me to pay extra if it moves me into a higher travel class?
+Retrieved: [22, 235, 228, 13, 6, 14, 245, 48, 226, 41]
+Gold: [14]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 14: I was downgraded on one leg of a single-ticket journey, on a flight of 1,000 km. What percentage is reimbursed, which leg does it apply to, and when should I be paid?
+Retrieved: [14, 15, 31, 49, 50, 30, 28, 48, 101, 98]
+Gold: [14, 15]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 15: What does the 100-minute rule allow me to do if my delayed train has no offered re-routing options?
+Retrieved: [88, 78, 75, 85, 96, 32, 87, 99, 89, 124]
+Gold: [88]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 16: Does a strike by the railway company’s own staff count as extraordinary circumstances?
+Retrieved: [95, 54, 84, 55, 104, 53, 34, 87, 77, 99]
+Gold: [84, 95, 104]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 17: What is the maximum overnight accommodation allowance for a cancelled long-distance coach journey scheduled to last over three hours?
+Retrieved: [121, 126, 120, 124, 46, 76, 129, 132, 112, 122]
+Gold: [121]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 18: My 300 km coach service is delayed at departure by three hours and the carrier offers neither a refund nor re-routing. What can I claim, and when must compensation be paid?
+Retrieved: [124, 125, 120, 32, 123, 126, 119, 101, 80, 91]
+Gold: [124, 125]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 19: My coach left ten minutes before the timetable said it would. Is this treated as a delay or a cancellation?
+Retrieved: [128, 119, 114, 123, 80, 7, 78, 126, 120, 124]
+Gold: [128]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 20: What happens if the organiser increases my package holiday price by more than 8%?
+Retrieved: [144, 148, 135, 152, 142, 147, 141, 145, 137, 149]
+Gold: [144]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 21: Can a holiday lasting less than 24 hours without accommodation fall under the package travel rules described here?
+Retrieved: [136, 137, 135, 141, 138, 139, 159, 152, 161, 140]
+Gold: [136]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 22: If a package organiser cannot provide an agreed service and no acceptable alternative is possible, who pays to resolve the problem and what if transport was included?
+Retrieved: [150, 151, 145, 142, 149, 152, 144, 147, 135, 77]
+Gold: [150, 151]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 23: The travel business that sold me my holiday has gone bust. What protection is described for packages and linked travel arrangements?
+Retrieved: [135, 161, 159, 136, 158, 154, 152, 142, 137, 139]
+Gold: [161]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 24: Can a six-month commercial warranty remove my minimum two-year legal guarantee?
+Retrieved: [168, 165, 171, 169, 203, 182, 170, 163, 174, 190]
+Gold: [165, 168]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 25: Ar turiu įrodyti, kad prekės defektas egzistavo pristatymo metu, jei jis paaiškėjo praėjus šešiems mėnesiams nuo pristatymo?
+Retrieved: [3, 12, 175, 1, 163, 4, 11, 2, 17, 167]
+Gold: [163]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 26: What is the shortest agreed guarantee period for second-hand goods bought from a professional seller in EU countries that allow shorter guarantees?
+Retrieved: [171, 163, 203, 165, 162, 164, 185, 188, 168, 170]
+Gold: [171]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 27: I gave an app provider my personal information instead of paying money. Can I end the agreement if the app has a minor defect?
+Retrieved: [179, 166, 173, 176, 181, 233, 142, 180, 264, 238]
+Gold: [179]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 28: Who pays the postage when I return a defective online purchase rather than simply changing my mind?
+Retrieved: [186, 189, 263, 49, 182, 175, 209, 190, 194, 198]
+Gold: [189]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 29: When does my 14-day cooling-off period start after an online purchase?
+Retrieved: [185, 187, 186, 175, 169, 193, 171, 163, 181, 231]
+Gold: [185]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 30: My online order has no agreed delivery date and the seller misses both the normal deadline and a reasonable extension. What are my rights?
+Retrieved: [205, 185, 204, 193, 187, 162, 188, 166, 186, 163]
+Gold: [193, 204, 205]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 31: The shop added gift wrapping through a box that was already ticked. Can I recover the extra charge?
+Retrieved: [196, 165, 195, 169, 139, 218, 228, 186, 198, 207]
+Gold: [196]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 32: Ar Europos sveikatos draudimo kortelė (EHIC) apmoka planinį gydymą kitoje ES šalyje?
+Retrieved: [248, 243, 241, 247, 244, 242, 2, 1, 3, 240]
+Gold: [248]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 33: Is there a fee for obtaining a European Health Insurance Card from my health insurer?
+Retrieved: [242, 245, 243, 241, 247, 244, 246, 249, 240, 248]
+Gold: [244]
+Hit@1: 0
+Hit@3: 0
+Recall@10: 100.00%
+
+Question 34: What is the automatic additional roaming consumption cut-off limit if I have not chosen another limit?
+Retrieved: [233, 226, 232, 225, 227, 224, 222, 228, 221, 211]
+Gold: [233]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 35: Does roam like at home apply when my phone connects to a satellite network on a ship?
+Retrieved: [235, 211, 234, 216, 218, 215, 221, 233, 224, 214]
+Gold: [235]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 36: Į kurios šalies Europos vartotojų centrą (ECC) turiu kreiptis, jei pirkau prekę iš pardavėjo kitoje ES valstybėje?
+Retrieved: [259, 257, 264, 1, 2, 183, 191, 3, 195, 260]
+Gold: [257]
+Hit@1: 0
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 37: Within how many days should an alternative dispute resolution (ADR) body reach an outcome?
+Retrieved: [254, 256, 255, 72, 116, 253, 262, 61, 251, 250]
+Gold: [254]
+Hit@1: 1
+Hit@3: 1
+Recall@10: 100.00%
+
+Question 38: How much compensation can I claim if my checked luggage is stolen from a hotel room?
+Retrieved: [20, 131, 106, 23, 129, 108, 76, 109, 21, 62]
+Gold: []
+Empty or missing gold; excluded from metric averages.
+
+Question 39: What is the exact monthly price of a Lithuanian mobile operator’s unlimited data plan?
+Retrieved: [227, 229, 221, 225, 219, 226, 224, 211, 223, 222]
+Gold: []
+Empty or missing gold; excluded from metric averages.
+
+Question 40: How many days does the Lithuanian health insurer take to issue an EHIC?
+Retrieved: [244, 243, 241, 248, 242, 245, 246, 247, 240, 23]
+Gold: []
+Empty or missing gold; excluded from metric averages.
+
+Question 41: How much will my travel insurer reimburse me if I cancel my holiday because my dog becomes ill?
+Retrieved: [148, 77, 161, 107, 152, 8, 141, 240, 151, 246]
+Gold: []
+Empty or missing gold; excluded from metric averages.
+
+Processed 30 questions with hybrid retrieval.
+Questions included in averages: 26
+Hit@1 count: 20/26
+Hit@3 count: 23/26
+Mean Recall@10: 100.00%

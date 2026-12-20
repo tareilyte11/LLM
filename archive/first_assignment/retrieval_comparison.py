@@ -3,30 +3,12 @@ import string
 import requests
 import numpy as np
 from rank_bm25 import BM25Okapi
-import sys
 from pathlib import Path
 
-
-class Tee:
-    """Writes everything that is printed both to the screen and to a file."""
-    def __init__(self, path):
-        Path(path).parent.mkdir(exist_ok=True)
-        self.file = open(path, "w", encoding="utf-8")
-        self.terminal = sys.stdout
-
-    def write(self, text):
-        self.terminal.write(text)
-        self.file.write(text)
-
-    def flush(self):
-        self.terminal.flush()
-        self.file.flush()
-
-
-sys.stdout = Tee("results/retrieval_before.txt")
+HERE = Path(__file__).resolve().parent   # inputs and outputs live next to this script
 
 # 1. Load the handbook
-with open("youreurope_handbook.json", encoding="utf-8") as f:
+with open(HERE / "handbook.json", encoding="utf-8") as f:
     handbook = json.load(f)
 
 #takes the value stored under the key "passages"
@@ -77,7 +59,7 @@ def bm25_search(query, top_k=10):
 
 
 # Load all public queries.
-with open("youreurope_queries.json", encoding="utf-8") as f:
+with open(HERE / "queries.json", encoding="utf-8") as f:
     query_data = json.load(f)
 
 queries = query_data["queries"]
@@ -157,10 +139,10 @@ EMBED_URL = "http://localhost:11434/api/embed"
 
 
 # 1. Load the handbook and questions.
-with open("youreurope_handbook.json", encoding="utf-8") as f:
+with open(HERE / "handbook.json", encoding="utf-8") as f:
     passages = json.load(f)["passages"]
 
-with open("youreurope_queries.json", encoding="utf-8") as f:
+with open(HERE / "queries.json", encoding="utf-8") as f:
     queries = json.load(f)["queries"]
 
 
@@ -252,16 +234,16 @@ for item in queries:
         "recall_at_10": recall_at_10,
     })
 
-    # print(f"\nQuestion {item['id']}: {item['query']}")
-    # print(f"Retrieved: {retrieved_ids}")
-    # print(f"Gold: {item['gold']}")
+    print(f"\nQuestion {item['id']}: {item['query']}")
+    print(f"Retrieved: {retrieved_ids}")
+    print(f"Gold: {item['gold']}")
 
-    # if gold_ids:
-    #     print(f"Hit@1: {hit_at_1}")
-    #     print(f"Hit@3: {hit_at_3}")
-    #     print(f"Recall@10: {recall_at_10:.2%}")
-    # else:
-    #     print("No gold passages; excluded from metric averages.")
+    if gold_ids:
+        print(f"Hit@1: {hit_at_1}")
+        print(f"Hit@3: {hit_at_3}")
+        print(f"Recall@10: {recall_at_10:.2%}")
+    else:
+        print("No gold passages; excluded from metric averages.")
 
 
 # 7. Print averages for questions with nonempty gold lists.
@@ -360,16 +342,22 @@ for item in queries:
         "recall_at_10": recall_at_10,
     })
 
-    # print(f"\nQuestion {item['id']}: {item['query']}")
-    # print(f"Retrieved: {retrieved_ids}")
-    # print(f"Gold: {item.get('gold', 'not supplied')}")
+    print(f"\nQuestion {item['id']}: {item['query']}")
+    print(f"Retrieved: {retrieved_ids}")
+    print(f"Gold: {item.get('gold', 'not supplied')}")
 
-    # if gold_ids:
-    #     print(f"Hit@1: {hit_at_1}")
-    #     print(f"Hit@3: {hit_at_3}")
-    #     print(f"Recall@10: {recall_at_10:.2%}")
-    # else:
-    #     print("Empty or missing gold; excluded from metric averages.")
+    if gold_ids:
+        print(f"Hit@1: {hit_at_1}")
+        print(f"Hit@3: {hit_at_3}")
+        print(f"Recall@10: {recall_at_10:.2%}")
+    else:
+        print("Empty or missing gold; excluded from metric averages.")
+
+with open(HERE / "hybrid_rankings.json", "w", encoding="utf-8") as f:
+    json.dump(hybrid_rankings, f, ensure_ascii=False, indent=2)
+
+with open(HERE / "hybrid_evaluation.json", "w", encoding="utf-8") as f:
+    json.dump(hybrid_evaluation, f, ensure_ascii=False, indent=2)
 
 answerable = [
     row for row in hybrid_evaluation if row["recall_at_10"] is not None
