@@ -13,9 +13,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "midterm"))
 
-import build_documents as bd         # noqa: E402
+import build_documents as bd   
 
-from corpus import HEADINGS_FILE, read_chunks  # noqa: E402
+from corpus import HEADINGS_FILE, read_chunks  
 
 
 def main():

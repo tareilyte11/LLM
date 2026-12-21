@@ -47,13 +47,34 @@ the commands below assume the repository root.
 
 ## How to run
  
-Requires Python 3 and [Ollama](https://ollama.com) with two models:
- 
+Requires Python 3 (tested with 3.14) and [Ollama](https://ollama.com). Create a virtual environment and
+install the dependencies from [`requirements.txt`](requirements.txt):
+
 ```
-pip install requests numpy rank-bm25 beautifulsoup4
-ollama pull qwen3-embedding:0.6b
-ollama pull qwen3.5:4b
+python3 -m venv env
+source env/bin/activate
+pip install -r requirements.txt
+ollama pull qwen3-embedding:0.6b   # embeddings
+ollama pull qwen3.5:4b             # answer generation
+ollama pull qwen3:8b               # LLM judge (final project only)
 ```
+
+The mid-term scripts need only `requests`, `numpy`, `rank-bm25` and `beautifulsoup4`; `sentence-transformers`
+(the V4 reranker) and `matplotlib` (the ladder plot) are used only in `final/`.
+
+**Model versions.** The saved results were produced with these Ollama model versions (digests, also recorded in
+every `results/final/<split>/V*.json`):
+
+| Model | Digest |
+|---|---|
+| qwen3-embedding:0.6b | `ac6da0dfba84` |
+| qwen3.5:4b | `d8b0f5e9760c` |
+| qwen3:8b | `500a1f067a9f` |
+
+Ollama tags can point to newer versions later; check yours with `ollama list`. All model calls of the final
+project are cached in `results/final/cache/`, so `final/run.py`, `final/judge.py` and `final/evaluate.py`
+reproduce the saved results without calling the models. Answers generated again without the cache, or with
+another model version, may differ.
  
 1. `python midterm/build_documents.py`: downloads the ten pages and writes `data/documents/*.txt`,
    `data/youreurope_handbook.json` and `data/SOURCES.md`.

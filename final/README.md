@@ -38,6 +38,9 @@ ollama pull qwen3.5:4b
 ollama pull qwen3:8b            # judge
 python final/build_headings.py  # once: writes final/chunk_headings.json (no network, uses data/raw_html/)
 ```
+The model versions (digests) used for the saved results are listed in the main [README](../README.md#how-to-run)
+and stored in every `V*.json`. Because every model call is cached, the saved runs can be reproduced without the
+models; only the V4 reranker is not cached and needs `sentence-transformers`.
 The reranker (~2.3 GB) is downloaded by `sentence-transformers` on the first V4 run and runs on CPU.
 
 ## Protocol
