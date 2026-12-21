@@ -1,40 +1,59 @@
 Instrukcijos:
-README.md            -> tarpinio projekto aprašymas ir aplankų struktūra
-final/README.md      -> galutinio projekto aprašymas
+README.md            -> viso projekto aprašymas: tyrimo klausimas, diegimas, paleidimas, rezultatai, aplankų struktūra
+final/README.md      -> galutinio projekto protokolas, metrikos ir apribojimai
 data/SOURCES.md      -> šaltiniai (URL, datos, licencija)
+requirements.txt     -> Python paketai (pip install -r requirements.txt)
+env/                 -> virtuali Python aplinka (ne git'e; sukuriama su python3 -m venv env)
 
 Visi skriptai failus randa pagal savo vietą repozitorijoje, todėl juos galima leisti iš bet kurio aplanko,
 pvz. iš šaknies:  python midterm/answer_questions.py
 
 FOLDERIS data/ -> įvesties duomenys (bendri tarpiniam ir galutiniam projektui)
 raw_html/                    -> parsiųsti Your Europe puslapiai (kešas, kad nereikėtų interneto).
-documents/                   -> 10 .txt dokumentų, kuriuose ieškoma atsakymų (anksčiau my_documents/).
-youreurope_handbook.json     -> chunkai atsakymų paieškos skriptams.
-youreurope_queries.json      -> 11 dev klausimų ir gold atsakymai.
-youreurope_test_queries.json -> 30 test klausimų galutiniam vertinimui.
+documents/                   -> 10 .txt dokumentų, kuriuose ieškoma atsakymų (264 chunkai, vienas per pastraipą).
+youreurope_handbook.json     -> tie patys chunkai JSON formatu (naudoja retrieval_comparison*.py).
+youreurope_queries.json      -> 11 dev klausimų (Q1–Q11) su gold chunkais ir gold atsakymais.
+youreurope_test_queries.json -> 30 test klausimų (Q12–Q41) galutiniam vertinimui.
+SOURCES.md                   -> šaltiniai.
 
 FOLDERIS midterm/ -> tarpinio projekto kodas
-build_documents.py -> 1 žingsnis: interneto puslapius paverčia txt dokumentais.
+build_documents.py -> 1 žingsnis: puslapius iš raw_html/ paverčia documents/*.txt, handbook ir SOURCES.md.
 retrieval_comparison.py -> 2 žingsnis: paieškos trim būdais (BM25, dense ir hybrid) palyginimas (be stop words removal).
 retrieval_comparison_stopwords.py -> 3 žingsnis: tas pats palyginimas po stop words removal.
+    Abu skriptai dabar naudoja test klausimus (reporto paieškos palyginimas); midterm jie buvo leisti su dev klausimais.
 answer_questions.py -> 4 žingsnis: atsakymai į klausimus, jų vertinimas ir pateikimo failai.
 topk_experiment.py -> papildomas eksperimentas: keičiamas tik k (1, 3, 5, 10).
 
-FOLDERIS final/ -> galutinio projekto kodas (run.py -> judge.py -> evaluate.py), žr. final/README.md
+FOLDERIS final/ -> galutinio projekto kodas (eiga: build_headings.py -> run.py -> judge.py -> evaluate.py)
+common.py            -> bendri nustatymai (modeliai, top k, RRF k) ir visi Ollama iškvietimai su kešu.
+build_headings.py    -> vieną kartą sukuria chunk_headings.json (antraštė kiekvienam chunkui).
+chunk_headings.json  -> "Puslapio pavadinimas – Skyrius" kiekvienam chunkui (naudoja V2–V4).
+corpus.py            -> chunkų įkėlimas, V1 valymas (dublikatai, nuorodos) ir V2 antraštės.
+run.py               -> paleidžia V0–V4 (ir --oracle, --inject instruction, --defense) dev arba test klausimams.
+judge.py             -> įvertina atsakymus: taisyklės atsisakymams, LLM teisėjas (qwen3:8b) kitiems.
+evaluate.py          -> sudaro lenteles: report.md, per_question.csv, ladder.png.
 
 FOLDERIS results/ -> paleidimų rezultatai
 midterm/retrieval_before.txt -> paieškos skripto išvestis be stop words removal (iš retrieval_comparison.py)
 midterm/retrieval_after.txt  -> ta pati išvestis po stop words removal (iš retrieval_comparison_stopwords.py)
 midterm/run_log.json         -> išsaugoti answer_questions.py rezultatai.
+midterm/run_log_old_qwen3_8b.json -> senesnis paleidimas su kitu generatoriumi (qwen3:8b).
 midterm/review.md            -> visi 11 klausimų su tuo, ko reikia atsakymams įvertinti: gold atsakymu, rastais
                                 chunkais ir jų tekstais, modelio atsakymu ir citatomis. Jį sukuria answer_questions.py.
 midterm/topk_*               -> top-k eksperimento rezultatai.
-final/dev/, final/test/      -> galutinio projekto rezultatai (report.md, judgements.json, ...).
-final/cache/                 -> visų modelio iškvietimų kešas.
+final/dev/, final/test/      -> galutinio projekto rezultatai:
+    V*.json              -> kiekvieno paleidimo nustatymai ir kiekvieno klausimo paieška, kontekstas, atsakymas, laikai.
+    judgements.json      -> kiekvieno atsakymo įvertinimas ir teisėjo promptas.
+    manual_check.json    -> 30 ranka patikrintų teisėjo įvertinimų.
+    report.md            -> visos lentelės (paieška, atsakymai, citatos, resursai, McNemar, injection, teisėjas).
+    per_question.csv     -> kiekvieno klausimo įvertinimas kiekviename paleidime.
+    ladder.png           -> grafikas: Hit@3 ir atsakymų sėkmė V0–V4.
+final/cache/                 -> visų modelio iškvietimų kešas (leidžia atkartoti rezultatus be modelių).
 
-FOLDERIS submission/ -> ką priduoti (tarpinio projekto snapshot'as, nekeičiamas)
+FOLDERIS submission/ -> tarpinio projekto pateikimas (snapshot'as, nekeičiamas)
 answers.json -> rezultatai: klausimas, gold atsakymas, gold chunk, kuriuos chunks modelis paėmė, modelio atsakymas ir mūsų įvertinimas.
 corpus/chunks.json -> 264 chunks sukurti iš dokumentų su id, dokumento pavadinimu, kalba, tekstu.
-code/prompts.md -> promptas, kurį gavo modelis, kaip atsakyti į klausimus.
+code/prompts.md -> promptas, kurį gavo modelis, ir atmestas prompto variantas.
+code/rag_midterm.py -> pateikta kodo kopija (dabar midterm/answer_questions.py).
 
 FOLDERIS archive/first_assignment/ -> pirmoji BM25 užduotis (retrieval_comparison.py, handbook.json, queries.json, hybrid_*.json).
