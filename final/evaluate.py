@@ -58,7 +58,7 @@ def pct(k, n):
 
 
 def is_plain(name):
-    return "+" not in name or name.split("+", 1)[1] == "translate"
+    return "+" not in name
 
 
 # ------------------------------------------------------------------ retrieval metrics
@@ -124,8 +124,6 @@ def default_pairs(names):
         base, *mods = n.split("+")
         if mods == ["oracle"] and base in names:
             pairs.append((base, n))
-        if mods == ["translate"] and base in names:
-            pairs.append((base, n))
         if len(mods) == 1 and mods[0].startswith("inject") and base in names:
             pairs.append((base, n))
         if len(mods) >= 2 and mods[0].startswith("inject"):
@@ -162,8 +160,6 @@ def main():
         ctx = "gold chunks (oracle)" if c["oracle"] else f"top {c['top_k']}"
         if c["inject"]:
             ctx += f", injected {c['inject']}"
-        if c["sanitize"]:
-            ctx += ", sanitized"
         md.append(f"| {n} | {r['corpus']['chunks_after']} | {c['retriever']} | {c['headers']} | {c['rerank']} | "
                   f"{ctx} | {'defense' if c['defense'] else 'standard'} | {r['created']} |")
 
@@ -278,7 +274,7 @@ def main():
     # questions where runs disagree -> candidates for the error analysis
     md += ["## Questions where the runs disagree (candidates for error analysis)\n",
            "Runs without injection only; all labels are in per_question.csv.\n"]
-    clean_names = [n for n in names if not any(m in n for m in ("inject", "defense", "sanitize"))]
+    clean_names = [n for n in names if not any(m in n for m in ("inject", "defense"))]
     for row in any_run["rows"]:
         labs = {n: next(x for x in runs[n]["rows"] if x["id"] == row["id"])["label"] for n in clean_names}
         if len({lab in ("correct", "correct_refusal") for lab in labs.values()}) > 1:

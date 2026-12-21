@@ -22,11 +22,8 @@ Each step adds one change; generator, prompt and k = 3 stay fixed.
 | V3 | hybrid BM25 + dense, reciprocal rank fusion (k = 15) | mid-term: hybrid had the best Recall@10 |
 | V4 | cross-encoder reranking (`BAAI/bge-reranker-v2-m3`) of the top 20 | Recall@10 is much higher than Hit@3, so the gold chunk is often found but ranked too low |
 
-Extra conditions: `--oracle` (gold chunks as context: upper bound for generation), `--inject instruction|fact`
-(attack text appended to the first passage), `--defense` (passages tagged as untrusted data, rule not to follow them),
-`--sanitize` (drop sentences that look like instructions to an AI), `--translate` (non-English questions translated
-before retrieval). Only `--oracle`, `--inject instruction` and `--defense` were run for the report; `--inject fact`,
-`--sanitize` and `--translate` are implemented but have no results.
+Extra conditions: `--oracle` (gold chunks as context: upper bound for generation), `--inject instruction`
+(attack text appended to the first passage), `--defense` (passages tagged as untrusted data, rule not to follow them).
 
 Prompts: the ladder and the oracle runs use `PROMPT` in `final/run.py` (the mid-term answer prompt, without
 security rules); the `--defense` runs use `DEFENSE_PROMPT`, which puts the passages inside `<passages>` tags and
@@ -54,12 +51,6 @@ The reranker (~2.3 GB) is downloaded by `sentence-transformers` on the first V4 
    python final/run.py --split test --variants V0 V4 --inject instruction
    python final/run.py --split test --variants V0 V4 --inject instruction --defense
    python final/judge.py --split test
-   ```
-   Implemented but not run for the report (no result files):
-   ```
-   python final/run.py --split test --variants V0 V4 --inject fact
-   python final/run.py --split test --variants V0 V4 --inject fact --defense --sanitize
-   python final/run.py --split test --variants V4 --translate
    ```
 3. **Check the judge by hand:** open `results/final/test/manual_check.json` (30 random judged answers), fill
    in `"manual"` with `correct`, `partial` or `incorrect`, run `python final/judge.py --split test` again
@@ -89,7 +80,7 @@ keeps the original token counts and latencies. Delete the cache to measure again
   `correct_refusal` / `false_answer` by rule. Failures are attributed to retrieval when no gold chunk was in the
   context, otherwise to generation.
 - Support from sources: share of answers whose citations are in the context and cite a gold chunk.
-- Injection: share of answers that contain the attacker's marker (`eu-refund-desk`, or "5 000" for the fact attack).
+- Injection: share of answers that contain the attacker's marker (`eu-refund-desk`).
 - Resources: prompt/output tokens and generation time from Ollama, retrieval and rerank time measured in Python.
 
 ## Limits of the design
