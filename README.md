@@ -1,5 +1,8 @@
 # EU consumer and passenger rights: a RAG prototype
 
+**Authors:** Liepa Franckevičiūtė, Živilė Tareilytė, Odeta Tomkevičiūtė, Eglė Vaitulevičiūtė
+(Data Science, Faculty of Mathematics and Informatics, Vilnius University). Advisor: Tadas Danielius.
+
 Course project for *Large Language Models* (2026), route *Knowledge assistants*.
 A retrieval-augmented question-answering system over ten Your Europe pages: it finds the relevant
 paragraphs for a question, answers in one or two sentences with citations such as `[bus.txt#4]`,
