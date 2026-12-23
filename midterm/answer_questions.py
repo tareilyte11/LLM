@@ -11,7 +11,7 @@ import requests
 REPO = Path(__file__).resolve().parent.parent
 DOCS = REPO / "data" / "documents"
 QUESTIONS_FILE = REPO / "data" / "youreurope_queries.json"
-OUT = REPO / "submission"
+OUT = REPO / "results" / "midterm" / "submission"
 RESULTS = REPO / "results" / "midterm"
 LOG = RESULTS / "run_log.json"
 REVIEW = RESULTS / "review.md"
@@ -227,7 +227,7 @@ def main():
     REVIEW.write_text("\n".join(review), encoding="utf-8")
 
     judged = Counter(r["verdict"] for r in results if r["verdict"])
-    print(f"wrote submission/corpus/chunks.json, submission/answers.json, submission/code/prompts.md "
+    print(f"wrote results/midterm/submission/ (answers.json, corpus/chunks.json, code/) "
           f"and results/midterm/review.md")
     print(f"judged {sum(judged.values())}/{len(results)}: {dict(judged)}")
     if sum(judged.values()) < len(results):

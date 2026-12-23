@@ -50,7 +50,7 @@ final/dev/, final/test/      -> galutinio projekto rezultatai:
     ladder.png           -> grafikas: Hit@3 ir atsakymų sėkmė V0–V4.
 final/cache/                 -> visų modelio iškvietimų kešas (leidžia atkartoti rezultatus be modelių).
 
-FOLDERIS submission/ -> tarpinio projekto pateikimas (snapshot'as, nekeičiamas)
+FOLDERIS results/midterm/submission/ -> tarpinio projekto pateikimas (snapshot'as)
 answers.json -> rezultatai: klausimas, gold atsakymas, gold chunk, kuriuos chunks modelis paėmė, modelio atsakymas ir mūsų įvertinimas.
 corpus/chunks.json -> 264 chunks sukurti iš dokumentų su id, dokumento pavadinimu, kalba, tekstu.
 code/prompts.md -> promptas, kurį gavo modelis, ir atmestas prompto variantas.

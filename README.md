@@ -55,9 +55,9 @@ data/                         inputs shared by the mid-term and the final projec
   SOURCES.md                  URLs, page dates, licence
 midterm/                      mid-term code
 final/                        final-project code (see final/README.md)
-results/midterm/              mid-term outputs (retrieval logs, run log, review.md, top-k experiment)
+results/midterm/              mid-term outputs (retrieval logs, run log, review.md, top-k experiment,
+                              submission/: the files handed in for the mid-term)
 results/final/                final-project outputs (dev/, test/, cache/)
-submission/                   files handed in for the mid-term (snapshot, not edited)
 archive/first_assignment/     the first BM25 assignment, kept for reference
 ```
 
@@ -109,7 +109,7 @@ Answers generated again without the cache, or with another model version, may di
    The tuning experiments (BM25 `k1`, `b`, `epsilon`; embedding model and precision; RRF constant) were run on
    the dev questions by changing these constants in `retrieval_comparison.py`.
 3. `python midterm/answer_questions.py`: retrieves the top 3 chunks per question, generates the answers and writes
-   the files in `submission/` and `results/midterm/review.md`.
+   the files in `results/midterm/submission/` and `results/midterm/review.md`.
 4. `python midterm/topk_experiment.py`: the same system with k = 1, 3, 5, 10; writes
    `results/midterm/topk_summary.md` and `topk_review.md`.
 
